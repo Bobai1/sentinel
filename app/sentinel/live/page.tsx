@@ -11,6 +11,7 @@ import "../sentinel.css";
 export const metadata: Metadata = {
   title: "Sentinel Live — Detector Console",
   description: "Live Ethereum threat detection with dry-run response proposals.",
+  robots: { index: false, follow: false },
 };
 
 function snapshot(): SentinelSnapshot {
@@ -42,7 +43,7 @@ export default function SentinelLivePage() {
         <header className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5 py-6 md:px-8">
           <div className="flex items-center gap-3">
             <Link href="/sentinel" className="text-sm text-white/50 transition hover:text-white">
-              ← Concept
+              Sentinel
             </Link>
             <span className="text-white/20">/</span>
             <Link href="/sentinel/trace" className="text-sm text-white/50 transition hover:text-white">

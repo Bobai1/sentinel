@@ -7,6 +7,7 @@ import "../sentinel.css";
 export const metadata: Metadata = {
   title: "Sentinel — Sign in",
   description: "Access the Sentinel detector console.",
+  robots: { index: false, follow: false },
 };
 
 export default function SentinelLoginPage() {
@@ -17,7 +18,7 @@ export default function SentinelLoginPage() {
       <div className="relative z-10">
         <header className="mx-auto flex w-full max-w-[1200px] items-center px-5 py-6 md:px-8">
           <Link href="/sentinel" className="text-sm text-white/50 transition hover:text-white">
-            ← Concept
+            Sentinel
           </Link>
         </header>
         <main className="mx-auto max-w-[1200px] px-5 py-16 md:px-8">

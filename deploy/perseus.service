@@ -1,0 +1,26 @@
+[Unit]
+Description=Perseus site and Sentinel monitor
+After=network.target
+
+[Service]
+Type=simple
+User=perseus
+Group=perseus
+WorkingDirectory=/opt/perseus-sentinel
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=HOSTNAME=127.0.0.1
+Environment=SENTINEL_DATA_DIR=/var/lib/perseus
+Environment=SENTINEL_DETECTOR=1
+Environment=SENTINEL_POLL_MS=30000
+Environment=SENTINEL_TRON_POLL_MS=30000
+Environment=NODE_HEAP_MB=384
+ExecStart=/opt/perseus-sentinel/start.sh
+Restart=on-failure
+RestartSec=5
+# Leave headroom on a 1 GB VPS for nginx and the OS.
+MemoryMax=700M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

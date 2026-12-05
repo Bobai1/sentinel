@@ -1,22 +1,28 @@
-# Sentinel
+# Perseus + Sentinel
 
-Sentinel is an always-on on-chain monitor. It watches Ethereum and Tron for fund flows involving tracked wallets, follows those flows across hops, and flags arrivals at labelled exchange endpoints as KYC leads.
+One Next.js app. The Perseus marketing site is the root. Sentinel, the on-chain monitor, stays at `/sentinel`.
 
-This is a standalone project. It is completely separate from HelloPanda: its own repo, its own deploy configuration, its own database, and its own detector process.
+## Perseus
 
-## What it does today
+Public pages: `/`, `/services` and each service, `/case-studies` and each study, `/team`, `/why-perseus`, `/contact`, `/security`, and `/.well-known/security.txt`.
 
-- Reads new Ethereum blocks via a configurable JSON-RPC endpoint.
-- Reads Tron blocks and TRC-20 transfers via TronGrid.
-- Detects large native transfers, unlimited approvals, watched addresses, and funded contract deployments on Ethereum.
-- Follows ETH / TRX / stablecoin outflows up to three hops.
-- Flags flows that land on labelled exchange endpoints as `KYC_LEAD` alerts.
-- Exposes a live dashboard at `/sentinel/live` and a wallet tracing console at `/sentinel/trace`.
-- Includes a historical Tron backtrace and wallet dossiers with funding sources and destinations.
+The contact form posts to `POST /api/contact`. The handler checks the fields, rate-limits by IP, and sends the message through the Resend HTTP API. `RESEND_API_KEY`, `CONTACT_TO` (default `info@perseus.ltd`), and `CONTACT_FROM` (default `Perseus Website <security@perseus.ltd>`) configure it. If the key is missing the route returns a clear error and the form falls back to a mailto draft.
 
-Everything is read-only. No keys are loaded and no transactions are broadcast.
+## Sentinel
 
-## Running locally
+Sentinel is a read-only on-chain monitor for Ethereum and Tron. It follows fund flows across hops and flags arrivals at labelled exchange endpoints as KYC leads. The live dashboard is `/sentinel/live`. Wallet tracing, including Tron, is `/sentinel/trace`. Wallet dossiers and a historical Tron backtrace are part of that console. No keys are loaded and no transactions are broadcast.
+
+`/sentinel` is the product page and the health check. Polling intervals are `SENTINEL_POLL_MS` (floor 4s) and `SENTINEL_TRON_POLL_MS` (floor 8s). `SENTINEL_DETECTOR=0` stops the loops. SQLite lives in `SENTINEL_DATA_DIR`, default `./data`.
+
+On a 1 GB host, cap the heap:
+
+```bash
+node --max-old-space-size=384 server.js
+```
+
+or `NODE_OPTIONS=--max-old-space-size=384`. The standalone start script reads `NODE_HEAP_MB` (default 384).
+
+## Run locally
 
 ```bash
 npm install
@@ -24,12 +30,10 @@ cp .env.example .env
 npm run dev
 ```
 
-Set `SENTINEL_RPC_URL` and `SENTINEL_TRON_RPC_URL` to your providers. The defaults are public endpoints and are rate-limited.
+`npm run build` then `npm start` copies static assets into the standalone bundle and runs `node server.js`. `npm run typecheck` runs `tsc --noEmit`.
 
-## Deploying
+## Deploy
 
-`render.yaml` defines a single always-on Docker web service with a persistent disk for SQLite. Deploy it as a Blueprint in Render. It does not depend on any other service.
+Render still builds the Dockerfile from `render.yaml` (service name `sentinel`, health check `/sentinel`, disk at `/app/data`). Merging to `main` autodeploys.
 
-## Environment
-
-See `.env.example`. No variable is required to view the demo console; all detectors degrade gracefully if endpoints are unavailable.
+The small VPS path is a prebuilt standalone bundle. See `deploy/DEPLOY.md`.
