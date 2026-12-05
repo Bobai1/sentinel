@@ -7,9 +7,9 @@ body:has(.sentinel-shell) button[aria-label="Report bugs"] {
 
 .sn-sentinelShell {
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
   overflow: hidden;
-  background: #05080c;
+  background: #080a0e;
   color: #e6f1f4;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
