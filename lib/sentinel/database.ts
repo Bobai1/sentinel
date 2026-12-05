@@ -20,12 +20,18 @@ export type SentinelAlert = {
   detected_at: string;
 };
 
+export function sentinelDataDir() {
+  const configured = process.env.SENTINEL_DATA_DIR?.trim();
+  if (configured) return path.resolve(configured);
+  return path.join(process.cwd(), "data");
+}
+
 function createDatabase() {
   // Build workers must not contend for the file lock.
-  if (process.env.HELLOPANDA_BUILD === "1") {
+  if (process.env.HELLOPANDA_BUILD === "1" || process.env.NEXT_PHASE === "phase-production-build") {
     return new Database(":memory:");
   }
-  const databasePath = path.join(process.cwd(), "data", "sentinel.sqlite");
+  const databasePath = path.join(sentinelDataDir(), "sentinel.sqlite");
   mkdirSync(path.dirname(databasePath), { recursive: true });
   const instance = new Database(databasePath);
   instance.pragma("journal_mode = WAL");

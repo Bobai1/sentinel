@@ -11,7 +11,7 @@ body:has(.sentinel-shell) button[aria-label="Report bugs"] {
   overflow: hidden;
   background: #05080c;
   color: #e6f1f4;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: inherit;
 }
 
 .sn-bgGrid {

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Perseus">
+  <rect width="32" height="32" rx="8" fill="#2c62e0"/>
+  <circle cx="16" cy="16" r="7.2" fill="none" stroke="#f4f7ff" stroke-width="1.6"/>
+  <circle cx="21.6" cy="12.1" r="1.7" fill="#f4f7ff"/>
+</svg>

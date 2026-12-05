@@ -1,5 +1,300 @@
-import { redirect } from "next/navigation";
+import Link from "next/link";
+import { StudyMark } from "@/components/perseus/mark";
+import { pageMetadata } from "@/lib/perseus/metadata";
+import {
+  additionalServices,
+  caseStudies,
+  securityServices,
+  sentinelCapabilities,
+  team,
+  testimonials,
+} from "@/lib/perseus/content";
+import { SITE } from "@/lib/perseus/site";
 
-export default function Home() {
-  redirect("/sentinel");
+export const metadata = pageMetadata({
+  title: "Perseus — Blockchain security for systems that hold value",
+  description:
+    "Perseus is a blockchain security and consulting firm. Smart contract audits, security reviews and penetration testing of web3 and web2 systems, incident response, and ongoing monitoring.",
+  path: "/",
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Perseus",
+  url: SITE.url,
+  email: SITE.email,
+  description:
+    "Blockchain security and consulting: smart contract audits, security reviews, incident response, and monitoring.",
+  sameAs: [SITE.twitter, SITE.linkedin],
+};
+
+export default function HomePage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <section className="relative overflow-hidden">
+        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="kicker">Blockchain security</p>
+            <h1 className="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
+              Security for systems that hold real value.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
+              Smart contract audits, security reviews and penetration testing of web3 and web2
+              systems, incident response, and the monitoring that makes a bug bounty ready to
+              open.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact?service=smart-contract-audits" className="btn btn-primary">
+                Request an audit
+              </Link>
+              <Link href="/services" className="btn btn-ghost">
+                View security services
+              </Link>
+            </div>
+          </div>
+          <aside className="panel p-6 sm:p-8 lg:col-span-5" aria-label="Security practice">
+            <p className="kicker">The practice</p>
+            <ol className="mt-5 divide-y divide-line">
+              {securityServices.map((service, index) => (
+                <li key={service.id} className="flex gap-4 py-3.5">
+                  <span className="font-mono text-xs text-faint">{String(index + 1).padStart(2, "0")}</span>
+                  <span>
+                    <Link
+                      href={`/services/${service.id}`}
+                      className="font-semibold text-text no-underline hover:text-accent"
+                    >
+                      {service.name}
+                    </Link>
+                    <span className="mt-0.5 block text-sm text-muted">{service.tagline}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
+              <span className="block text-base font-semibold text-text">$10 Billion+ in Assets Secured</span>
+              From smart contract audits to complete infrastructure deployments, we secure and
+              scale blockchain applications.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-raised/40">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-3 sm:px-8">
+          <div>
+            <p className="text-3xl font-semibold tracking-tight">$10B+</p>
+            <p className="mt-1 text-sm text-muted">Assets Secured</p>
+          </div>
+          <div>
+            <p className="text-3xl font-semibold tracking-tight">500+</p>
+            <p className="mt-1 text-sm text-muted">Smart Contracts Audited</p>
+          </div>
+          <div>
+            <p className="text-sm font-semibold tracking-wide text-accent uppercase">Disclosure</p>
+            <p className="mt-2 text-sm text-muted">
+              <a className="text-link" href="mailto:security@perseus.ltd">
+                security@perseus.ltd
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="kicker">Security services</p>
+            <h2 className="display mt-3 text-4xl">What we lead with</h2>
+          </div>
+          <Link href="/services" className="text-link font-semibold">
+            All services
+          </Link>
+        </div>
+        <div className="mt-8 border-t border-line">
+          {securityServices.map((service, index) => (
+            <article key={service.id} className="grid gap-4 border-b border-line py-8 md:grid-cols-12">
+              <p className="font-mono text-sm text-faint md:col-span-1">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="text-2xl font-semibold tracking-tight md:col-span-4">
+                <Link href={`/services/${service.id}`} className="text-text no-underline hover:text-accent">
+                  {service.name}
+                </Link>
+              </h3>
+              <p className="text-muted md:col-span-5">{service.description}</p>
+              <p className="md:col-span-2 md:text-right">
+                <Link href={`/services/${service.id}`} className="text-link text-sm font-semibold">
+                  Explore
+                </Link>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="sentinel" className="border-y border-line bg-raised/30">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="kicker">Featured product</p>
+            <h2 className="display mt-3 text-4xl">Sentinel</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              Sentinel is Perseus&apos;s read-only on-chain monitor for Ethereum and Tron. It watches
+              fund flows involving tracked wallets, follows those flows across hops, and flags
+              arrivals at labelled exchange endpoints as KYC leads.
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">
+              It is the system behind Monitoring &amp; Bug Bounty Readiness: a live dashboard,
+              wallet tracing, Tron backtrace, and wallet dossiers. No keys are loaded and nothing
+              is broadcast.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/sentinel" className="btn btn-primary">
+                Launch Sentinel
+              </Link>
+              <Link href="/services/monitoring" className="btn btn-ghost">
+                Monitoring service
+              </Link>
+            </div>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+            {sentinelCapabilities.map((item) => (
+              <li key={item.title} className="panel p-5">
+                <h3 className="font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-raised/30">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <p className="kicker">Client testimonials</p>
+          <h2 className="display mt-3 max-w-2xl text-4xl">
+            Hear from teams we&apos;ve helped secure and scale their blockchain projects
+          </h2>
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {testimonials.map((item) => (
+              <figure key={item.id} className="panel flex h-full flex-col p-6">
+                <blockquote className="text-base leading-relaxed text-text">
+                  <p>“{item.quote}”</p>
+                </blockquote>
+                <figcaption className="mt-auto border-t border-line pt-4 text-sm">
+                  <span className="block font-semibold">{item.author}</span>
+                  <span className="text-muted">
+                    {item.authorTitle}, {item.company}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="kicker">Also offered</p>
+          <h2 className="display mt-3 text-4xl">The rest of the practice</h2>
+          <p className="mt-4 text-lg text-muted">
+            Perseus still designs and ships blockchain systems — tokenization, custody, payments,
+            ramps, and ATMs. These sit beside the security work. They are not the headline.
+          </p>
+        </div>
+        <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          {additionalServices.map((service) => (
+            <li key={service.id} className="bg-bg p-5">
+              <h3 className="font-semibold">
+                <Link href={`/services/${service.id}`} className="text-text no-underline hover:text-accent">
+                  {service.name}
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{service.tagline}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="kicker">Selected workstreams</p>
+              <h2 className="display mt-3 text-4xl">Featured work</h2>
+              <p className="mt-3 max-w-2xl text-muted">
+                Real results from real projects—see how we help teams build secure, scalable
+                blockchain solutions.
+              </p>
+            </div>
+            <Link href="/case-studies" className="text-link font-semibold">
+              View all case studies
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-8 lg:grid-cols-3">
+            {caseStudies.slice(0, 3).map((study, index) => (
+              <article key={study.id}>
+                <StudyMark index={index} title={study.title} />
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {study.serviceTags.map((tag) => (
+                    <span key={tag} className="rounded-full border border-line px-2.5 py-1 text-xs text-muted">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="mt-3 text-xl font-semibold tracking-tight">
+                  <Link href={`/case-studies/${study.id}`} className="text-text no-underline hover:text-accent">
+                    {study.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{study.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="kicker">Team</p>
+              <h2 className="display mt-3 text-4xl">Meet the team</h2>
+            </div>
+            <Link href="/team" className="text-link font-semibold">
+              Full bios
+            </Link>
+          </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {team.map((person) => (
+              <li key={person.id} className="panel p-5">
+                <p className="font-mono text-xs text-faint" aria-hidden="true">
+                  {person.name
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")}
+                </p>
+                <h3 className="mt-3 font-semibold">{person.name}</h3>
+                <p className="mt-1 text-sm text-muted">{person.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-5 py-20 sm:px-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <h2 className="display max-w-xl text-4xl sm:text-5xl">Let&apos;s build something secure.</h2>
+            <p className="mt-4 max-w-xl text-lg text-muted">
+              Ready to start your blockchain project? Tell us about your needs and we&apos;ll be in
+              touch within 24 hours.
+            </p>
+          </div>
+          <Link href="/contact" className="btn btn-primary">
+            Start a conversation
+          </Link>
+        </div>
+      </section>
+    </>
+  );
 }
