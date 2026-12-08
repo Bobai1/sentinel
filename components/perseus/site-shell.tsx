@@ -12,6 +12,8 @@ const links = [
   { href: "/team", label: "Team" },
   { href: "/why-perseus", label: "Why Perseus" },
   { href: "/sentinel", label: "Sentinel" },
+  { href: "/hackenomics", label: "Hackenomics" },
+  { href: "/research", label: "Research" },
   { href: "/security", label: "Disclosure" },
 ];
 
@@ -143,6 +145,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <li>
                 <Link className="text-muted no-underline hover:text-text" href="/services/monitoring">
                   Monitoring &amp; bounty readiness
+                </Link>
+              </li>
+              <li>
+                <Link className="text-muted no-underline hover:text-text" href="/research">
+                  Research
+                </Link>
+              </li>
+              <li>
+                <Link className="text-muted no-underline hover:text-text" href="/hackenomics">
+                  Hackenomics
                 </Link>
               </li>
             </ul>

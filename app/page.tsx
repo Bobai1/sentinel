@@ -21,12 +21,44 @@ export const metadata = pageMetadata({
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Perseus",
-  url: SITE.url,
-  email: SITE.email,
+  "@id": "https://perseus.ltd/#organization",
+  name: "Perseus Ltd",
+  url: "https://perseus.ltd/",
+  logo: "https://perseus.ltd/logo.png",
   description:
     "Blockchain security and consulting: smart contract audits, security reviews, incident response, and monitoring.",
-  sameAs: [SITE.twitter, SITE.linkedin],
+  email: "security@perseus.ltd",
+  sameAs: [
+    "https://x.com/PerseusLtdSec",
+    "https://www.linkedin.com/company/perseusltd",
+    "https://medium.com/@PerseusSecurity",
+    "https://www.reddit.com/user/PerseusSecurity",
+    "https://www.facebook.com/people/Perseus/61597085260025/",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: "security@perseus.ltd",
+    url: "https://perseus.ltd/contact",
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Smart Contract Audits", url: "https://perseus.ltd/services/smart-contract-audits" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Security Reviews & Penetration Testing", url: "https://perseus.ltd/services/security-reviews" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Incident Response", url: "https://perseus.ltd/services/incident-response" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Monitoring & Bug Bounty Readiness", url: "https://perseus.ltd/services/monitoring" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Smart Contracts (E2E)", url: "https://perseus.ltd/services/smart-contracts" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Real-World Asset (RWA) Tokenization", url: "https://perseus.ltd/services/rwa-tokenization" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fund & Index Tokenization", url: "https://perseus.ltd/services/fund-tokenization" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "NFT Programs", url: "https://perseus.ltd/services/nft-programs" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Crypto Custody Solutions", url: "https://perseus.ltd/services/crypto-custody" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Payments & Commerce", url: "https://perseus.ltd/services/payments" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fiat On/Off Ramps", url: "https://perseus.ltd/services/fiat-ramps" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Crypto ATM Solutions", url: "https://perseus.ltd/services/crypto-atm" } },
+    ],
+  },
 };
 
 export default function HomePage() {

@@ -1,7 +1,45 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { SiteShell } from "@/components/perseus/site-shell";
 import { SITE } from "@/lib/perseus/site";
 import "./globals.css";
+
+const host = "https://perseus.ltd";
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": host + "/#organization",
+  name: "Perseus Ltd",
+  legalName: "Perseus Ltd",
+  url: host + "/",
+  logo: host + "/logo.png",
+  description:
+    "Blockchain security and consulting: smart contract audits, security reviews, incident response, and monitoring.",
+  email: "security@perseus.ltd",
+  sameAs: [
+    "https://x.com/PerseusLtdSec",
+    "https://www.linkedin.com/company/perseusltd",
+    "https://medium.com/@PerseusSecurity",
+    "https://www.reddit.com/user/PerseusSecurity",
+    "https://www.facebook.com/people/Perseus/61597085260025/",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: "security@perseus.ltd",
+    url: host + "/contact",
+  },
+};
+
+const siteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": host + "/#website",
+  url: host + "/",
+  name: "Perseus",
+  publisher: { "@id": host + "/#organization" },
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -42,7 +80,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" id="ld-org" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+        <script type="application/ld+json" id="ld-site" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
         <SiteShell>{children}</SiteShell>
+        <Script src="/perseus-live.js" strategy="afterInteractive" />
       </body>
     </html>
   );

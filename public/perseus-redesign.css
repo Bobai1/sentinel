@@ -1,0 +1,829 @@
+/* =====================================================================
+   PERSEUS — Redesign Overlay v2 ("Aegis")
+   ---------------------------------------------------------------------
+   Pairs with perseus-redesign.js. Every visual rule that touches the
+   existing site is scoped under `html.perseus-redesign`, so with the
+   class absent the site renders exactly as normal. The only unscoped
+   rules target the overlay's own `.psx-toggle` control (it must be
+   visible while the redesign is OFF so it can be turned on).
+   Fonts: Manrope (via --font-sans) + IBM Plex Mono (via --font-mono).
+   ===================================================================== */
+
+/* ---------- 0. Tokens ------------------------------------------------ */
+html.perseus-redesign {
+  --psx-bg: #080a0e;
+  --psx-bg-2: #0b0f1a;
+  --psx-navy: #0d1530;
+  --psx-gold: #e8c07a;
+  --psx-gold-hi: #f6dca4;
+  --psx-gold-deep: #b98a3e;
+  --psx-violet: #8b6cff;
+  --psx-blue: #5b8cff;
+  --psx-text: #eef1f7;
+  --psx-muted: #a3acbf;
+  --psx-faint: #6f7a90;
+  --psx-line: rgba(255, 255, 255, 0.07);
+  --psx-glass: rgba(14, 18, 30, 0.55);
+  --psx-glass-hi: rgba(22, 28, 46, 0.68);
+  --psx-sans: var(--font-sans, "Manrope Variable"), "Manrope", "Segoe UI", system-ui, sans-serif;
+  --psx-mono: var(--font-mono, "IBM Plex Mono"), "IBM Plex Mono", ui-monospace, monospace;
+  --psx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --psx-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --psx-grad-gv: linear-gradient(100deg, var(--psx-gold-hi) 0%, var(--psx-gold) 32%, #c9a0ff 66%, var(--psx-violet) 100%);
+  --psx-grad-hair: linear-gradient(135deg, rgba(246, 220, 164, 0.75), rgba(232, 192, 122, 0.12) 30%, rgba(139, 108, 255, 0.10) 65%, rgba(139, 108, 255, 0.7));
+  --psx-sy: 0;          /* scroll progress through hero (0..1), set by JS */
+  --psx-px: 0;          /* pointer x (-1..1), set by JS */
+  --psx-py: 0;          /* pointer y (-1..1), set by JS */
+  /* Same shell as /hacks, /report, /api: gutter + 2200px wrap */
+  --psx-gutter: clamp(16px, 2.4vw, 48px);
+  --psx-wrap: 2200px;
+  background: var(--psx-bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html.perseus-redesign body {
+  background: var(--psx-bg);
+  color: var(--psx-text);
+  font-family: var(--psx-sans);
+  overflow-x: hidden;
+}
+
+html.perseus-redesign ::selection { background: rgba(139, 108, 255, 0.45); color: #fff; }
+
+/* ---------- 1. Background FX layers (injected by JS) ------------------ */
+html.perseus-redesign .psx-bgfx {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  z-index: 0; pointer-events: none; display: block;
+  opacity: 0; transition: opacity 1.4s var(--psx-ease);
+}
+html.perseus-redesign .psx-bgfx.psx-ready { opacity: 1; }
+
+/* Film grain + scanline sheen, fixed above the nebula */
+html.perseus-redesign .psx-grain {
+  position: fixed; inset: -50%; z-index: 1; pointer-events: none;
+  opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: psx-grain 1.2s steps(6) infinite;
+}
+@keyframes psx-grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); } 60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+
+/* Everything the site renders floats above the fixed FX */
+html.perseus-redesign #content,
+html.perseus-redesign main,
+html.perseus-redesign footer { position: relative; z-index: 2; }
+
+/* Neutralise flat section fills so the nebula reads through */
+html.perseus-redesign #content > section,
+html.perseus-redesign main > section { background: transparent !important; border-color: transparent !important; }
+
+/* ---------- 2. Header — floating glass bar ---------------------------- */
+html.perseus-redesign header.sticky,
+html.perseus-redesign body > header {
+  z-index: 50;
+  background: rgba(8, 10, 14, 0.42) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid transparent !important;
+  border-image: linear-gradient(90deg, transparent, rgba(232, 192, 122, 0.35), rgba(139, 108, 255, 0.35), transparent) 1 !important;
+  transition: background 0.4s var(--psx-ease);
+}
+html.perseus-redesign.psx-scrolled body > header { background: rgba(8, 10, 14, 0.72) !important; }
+html.perseus-redesign header svg image { filter: drop-shadow(0 0 8px rgba(232, 192, 122, 0.55)); }
+
+/* Nav links — gold underline sweep */
+html.perseus-redesign .nav-link {
+  position: relative; color: var(--psx-muted);
+  transition: color 0.3s var(--psx-ease);
+}
+html.perseus-redesign .nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1.5px;
+  background: linear-gradient(90deg, var(--psx-gold-hi), var(--psx-gold), var(--psx-violet));
+  box-shadow: 0 0 10px rgba(232, 192, 122, 0.7);
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 0.5s var(--psx-ease);
+}
+html.perseus-redesign .nav-link:hover,
+html.perseus-redesign .nav-link:focus-visible,
+html.perseus-redesign .nav-link[aria-current="page"] { color: var(--psx-text); }
+html.perseus-redesign .nav-link:hover::after,
+html.perseus-redesign .nav-link:focus-visible::after,
+html.perseus-redesign .nav-link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left center; }
+
+/* ---------- 3. Type ---------------------------------------------------- */
+html.perseus-redesign .display { font-family: var(--psx-sans); }
+html.perseus-redesign h2.display,
+html.perseus-redesign #content h2 {
+  font-weight: 750; letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #e9e4ff 55%, var(--psx-gold-hi) 120%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html.perseus-redesign .text-muted { color: var(--psx-muted) !important; }
+html.perseus-redesign .text-faint { color: var(--psx-faint) !important; }
+
+/* Kicker — mono label with live signal dot + rule */
+html.perseus-redesign .kicker {
+  font-family: var(--psx-mono);
+  letter-spacing: 0.24em; font-size: 0.72rem; font-weight: 500;
+  color: var(--psx-gold-hi);
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  text-shadow: 0 0 18px rgba(232, 192, 122, 0.45);
+}
+html.perseus-redesign .kicker::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--psx-gold);
+  box-shadow: 0 0 0 3px rgba(232, 192, 122, 0.16), 0 0 14px var(--psx-gold);
+  animation: psx-pulse 2.4s var(--psx-ease-io) infinite;
+}
+html.perseus-redesign .kicker::after {
+  content: ""; width: 42px; height: 1px; flex: none;
+  background: linear-gradient(90deg, rgba(232, 192, 122, 0.8), transparent);
+}
+@keyframes psx-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(232, 192, 122, 0.16), 0 0 14px var(--psx-gold); }
+  50% { box-shadow: 0 0 0 7px rgba(232, 192, 122, 0), 0 0 22px var(--psx-gold); }
+}
+
+/* Links */
+html.perseus-redesign .text-link {
+  color: var(--psx-gold-hi); text-decoration: none;
+  background: linear-gradient(90deg, var(--psx-gold), var(--psx-violet)) left bottom / 0% 1px no-repeat;
+  transition: background-size 0.5s var(--psx-ease), color 0.3s;
+}
+html.perseus-redesign .text-link:hover { background-size: 100% 1px; color: #fff; }
+html.perseus-redesign a.hover\:text-accent:hover { color: var(--psx-gold-hi) !important; }
+
+/* Focus rings */
+html.perseus-redesign :focus-visible {
+  outline: 2px solid var(--psx-gold) !important; outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(139, 108, 255, 0.28) !important;
+  border-radius: 10px;
+}
+
+/* ---------- 4. Buttons -------------------------------------------------- */
+html.perseus-redesign .btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  font-family: var(--psx-sans); font-weight: 700; letter-spacing: -0.01em;
+  min-height: 3rem; padding: 0.8rem 1.45rem;
+  transform: translate3d(var(--psx-mx, 0px), var(--psx-my, 0px), 0);
+  transition: transform 0.45s var(--psx-ease), box-shadow 0.45s var(--psx-ease),
+              background-color 0.3s, color 0.3s, border-color 0.3s;
+  will-change: transform;
+}
+html.perseus-redesign .btn-primary {
+  color: #0b0c10 !important;
+  background: linear-gradient(115deg, var(--psx-gold-hi) 0%, var(--psx-gold) 42%, var(--psx-gold-deep) 78%, #a47bff 118%) !important;
+  background-size: 160% 100% !important; background-position: 0% 50% !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px rgba(246, 220, 164, 0.55) inset,
+              0 10px 30px -8px rgba(232, 192, 122, 0.55),
+              0 0 42px -6px rgba(139, 108, 255, 0.55);
+}
+html.perseus-redesign .btn-primary::after { /* sheen sweep */
+  content: ""; position: absolute; inset: -2px; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.75) 48%, rgba(255, 255, 255, 0) 60%);
+  transform: translateX(-120%);
+  animation: psx-sheen 5.5s var(--psx-ease-io) 2.4s infinite;
+}
+html.perseus-redesign .btn-primary:hover {
+  background-position: 100% 50% !important;
+  box-shadow: 0 0 0 1px rgba(246, 220, 164, 0.8) inset,
+              0 16px 42px -8px rgba(232, 192, 122, 0.75),
+              0 0 70px -4px rgba(139, 108, 255, 0.8);
+}
+html.perseus-redesign .btn-primary:hover::after { animation: psx-sheen 0.9s var(--psx-ease) 1; }
+@keyframes psx-sheen { 0% { transform: translateX(-120%); } 38%, 100% { transform: translateX(120%); } }
+
+html.perseus-redesign .btn-ghost {
+  color: var(--psx-text) !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html.perseus-redesign .btn-ghost:hover {
+  border-color: rgba(91, 140, 255, 0.7) !important;
+  background: rgba(91, 140, 255, 0.10) !important;
+  box-shadow: 0 0 28px -4px rgba(91, 140, 255, 0.6), 0 0 0 1px rgba(91, 140, 255, 0.35) inset;
+}
+html.perseus-redesign .psx-arrow { display: inline-block; transition: transform 0.4s var(--psx-ease); }
+html.perseus-redesign .btn:hover .psx-arrow { transform: translateX(4px); }
+
+/* ---------- 5. HERO ------------------------------------------------------ */
+html.perseus-redesign .psx-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: calc(100vh - 4rem); min-height: calc(100svh - 4rem);
+  display: flex; align-items: center;
+}
+html.perseus-redesign .psx-hero.psx-hero-sub {
+  min-height: 58vh; min-height: 58svh;
+  width: 100%;
+  background: transparent !important;
+  border-color: transparent !important;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+html.perseus-redesign .psx-hero .hero-grid { display: none !important; }
+
+/* FX stack inside hero */
+html.perseus-redesign .psx-hero-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+html.perseus-redesign .psx-net { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0.85; }
+html.perseus-redesign .psx-floor { /* perspective grid horizon */
+  position: absolute; left: -50%; right: -50%; bottom: -8%; height: 62%;
+  transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
+  background-image:
+    linear-gradient(rgba(91, 140, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 108, 255, 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 80%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.55) 35%, transparent 80%);
+  animation: psx-floor 6s linear infinite; opacity: 0.55;
+}
+@keyframes psx-floor { to { background-position: 0 64px, 0 0; } }
+html.perseus-redesign .psx-beams { position: absolute; inset: 0; mix-blend-mode: screen; }
+html.perseus-redesign .psx-beams i {
+  position: absolute; top: -30%; width: 2px; height: 160%;
+  background: linear-gradient(to bottom, transparent, rgba(246, 220, 164, 0.0) 20%, rgba(246, 220, 164, 0.55) 50%, transparent 80%);
+  filter: blur(1px); transform: rotate(24deg); opacity: 0;
+  animation: psx-beam 9s var(--psx-ease-io) infinite;
+}
+html.perseus-redesign .psx-beams i:nth-child(1) { left: 18%; animation-delay: 0.8s; }
+html.perseus-redesign .psx-beams i:nth-child(2) { left: 52%; animation-delay: 3.6s;
+  background: linear-gradient(to bottom, transparent, rgba(139, 108, 255, 0.6) 50%, transparent 80%); }
+html.perseus-redesign .psx-beams i:nth-child(3) { left: 84%; animation-delay: 6.1s;
+  background: linear-gradient(to bottom, transparent, rgba(91, 140, 255, 0.6) 50%, transparent 80%); }
+@keyframes psx-beam {
+  0% { opacity: 0; transform: translateY(-20%) rotate(24deg); }
+  15% { opacity: 1; } 45% { opacity: 0; transform: translateY(20%) rotate(24deg); } 100% { opacity: 0; }
+}
+html.perseus-redesign .psx-vignette {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(8, 10, 14, 0.75) 100%),
+    linear-gradient(to bottom, transparent 75%, rgba(8, 10, 14, 0.35) 100%);
+}
+
+/* Hero grid: copy left, focal right, practice rail across the bottom */
+html.perseus-redesign .psx-hero-inner {
+  position: relative; z-index: 2; width: 100%;
+  display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center; column-gap: 2rem; row-gap: 3rem;
+  padding-top: 4.5rem !important; padding-bottom: 3.5rem !important;
+  max-width: var(--psx-wrap) !important;
+}
+html.perseus-redesign .psx-hero-copy {
+  grid-column: 1 / 8; grid-row: 1; position: relative; z-index: 3;
+  transform: translate3d(0, calc(var(--psx-sy) * 90px), 0);
+  opacity: calc(1 - var(--psx-sy) * 0.9);
+}
+/* Sub-page title wrapper is a direct flex child of the full-bleed
+   header (not a 12-col grid item). Stretch it full width, keep a
+   site-aligned max width, and let the intro measure stay readable. */
+html.perseus-redesign .psx-hero-sub > .psx-hero-copy {
+  display: block !important;
+  grid-column: auto; grid-row: auto;
+  width: 100%;
+  max-width: var(--psx-wrap) !important;
+  margin-left: auto; margin-right: auto;
+  flex: 1 1 auto;
+  min-width: 0;          /* allow text to wrap inside the flex parent */
+  box-sizing: border-box;
+  transform: none;       /* no home-hero scroll fade on short sub heroes */
+  opacity: 1;
+}
+html.perseus-redesign .psx-hero-sub h1 { max-width: 100%; overflow-wrap: break-word; }
+html.perseus-redesign .psx-hero-sub .psx-hero-copy > p:not(.kicker) { max-width: 44rem; }
+/* Don't leave sub-page body copy at opacity 0 (psx-up uses
+   animation-fill-mode: both and a 0.75s delay). Show it immediately. */
+html.perseus-redesign .psx-hero-sub.psx-enter .psx-hero-copy > *:not(h1) {
+  animation: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Hero kicker becomes a glass badge */
+html.perseus-redesign .psx-hero-copy > .kicker {
+  padding: 0.5rem 0.95rem 0.5rem 0.8rem; border-radius: 999px;
+  background: rgba(232, 192, 122, 0.06);
+  border: 1px solid rgba(232, 192, 122, 0.28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 0 30px -10px rgba(232, 192, 122, 0.6) inset;
+}
+html.perseus-redesign .psx-hero-copy > .kicker::after { display: none; }
+
+/* The headline */
+html.perseus-redesign .psx-hero h1 {
+  font-family: var(--psx-sans);
+  font-size: clamp(2.9rem, 7.4vw, 6.9rem) !important;
+  line-height: 0.96 !important; font-weight: 800 !important; letter-spacing: -0.052em !important;
+  margin-top: 1.6rem !important; color: var(--psx-text);
+  filter: drop-shadow(0 0 28px rgba(139, 108, 255, 0.28)) drop-shadow(0 0 60px rgba(232, 192, 122, 0.14));
+  perspective: 900px;
+}
+html.perseus-redesign .psx-hero.psx-hero-sub h1 { font-size: clamp(2.6rem, 6vw, 5.2rem) !important; }
+html.perseus-redesign .psx-w {
+  display: inline-block; white-space: pre;
+  background-image: var(--psx-grad-gv);
+  background-size: var(--psx-bw, 400%) 100%;
+  background-position: var(--psx-bx, 0%) 50%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: 0.08em; margin-bottom: -0.08em;
+  transform-origin: 50% 100%;
+  opacity: 0; transform: translate3d(0, 0.4em, 0) rotateX(-40deg); filter: blur(5px);
+  transition: opacity 0.5s var(--psx-ease), transform 0.6s var(--psx-ease), filter 0.5s var(--psx-ease);
+  transition-delay: calc(var(--psx-i, 0) * 45ms + 40ms);
+}
+html.perseus-redesign .psx-in .psx-w { opacity: 1; transform: none; filter: none; }
+
+/* Sub-copy, CTAs: cinematic fade-up after the headline */
+html.perseus-redesign .psx-hero-copy > p:not(.kicker) {
+  color: #b8c0d2 !important; font-size: clamp(1.05rem, 1.35vw, 1.28rem) !important; max-width: 36rem;
+}
+html.perseus-redesign .psx-enter .psx-hero-copy > * {
+  animation: psx-up 1.1s var(--psx-ease) both;
+}
+html.perseus-redesign .psx-enter .psx-hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
+html.perseus-redesign .psx-enter .psx-hero-copy > h1 { animation: none; }
+html.perseus-redesign .psx-enter .psx-hero-copy > *:nth-child(3) { animation-delay: 0.75s; }
+html.perseus-redesign .psx-enter .psx-hero-copy > *:nth-child(4) { animation-delay: 0.95s; }
+html.perseus-redesign .psx-enter .psx-hero-copy > *:nth-child(n+5) { animation-delay: 1.1s; }
+@keyframes psx-up { from { opacity: 0; transform: translate3d(0, 26px, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Trust micro-row injected under CTAs */
+html.perseus-redesign .psx-trust {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 2.2rem;
+  font-family: var(--psx-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--psx-faint);
+}
+html.perseus-redesign .psx-trust span { display: inline-flex; align-items: center; gap: 0.5rem; }
+html.perseus-redesign .psx-trust span::before {
+  content: ""; width: 5px; height: 5px; border-radius: 1px; transform: rotate(45deg);
+  background: var(--psx-violet); box-shadow: 0 0 10px var(--psx-violet);
+}
+
+/* ---------- 6. The focal element: 3D "Aegis" shield ------------------- */
+html.perseus-redesign .psx-focal {
+  grid-column: 8 / 13; grid-row: 1; justify-self: center; align-self: center;
+  position: relative; z-index: 2;
+  width: min(30rem, 100%); aspect-ratio: 1 / 1.08;
+  perspective: 1100px; pointer-events: none;
+  transform: translate3d(0, calc(var(--psx-sy) * -60px), 0);
+  opacity: 0; animation: psx-focal-in 0.8s var(--psx-ease) 0.1s forwards;
+}
+@keyframes psx-focal-in { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.9); filter: blur(12px); } to { opacity: 1; filter: none; } }
+html.perseus-redesign .psx-tiltwrap {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateY(calc(var(--psx-px) * 16deg - 8deg)) rotateX(calc(var(--psx-py) * -12deg + 6deg));
+  transition: transform 0.12s linear;
+}
+html.perseus-redesign .psx-float { position: absolute; inset: 0; transform-style: preserve-3d; animation: psx-float 8s ease-in-out infinite; }
+@keyframes psx-float { 0%, 100% { transform: translate3d(0, -8px, 0); } 50% { transform: translate3d(0, 10px, 0); } }
+
+html.perseus-redesign .psx-halo {
+  position: absolute; inset: 4%; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(139, 108, 255, 0.55), rgba(91, 140, 255, 0.35), rgba(232, 192, 122, 0.55), rgba(139, 108, 255, 0.55));
+  filter: blur(60px); opacity: 0.55; transform: translateZ(-140px) scale(1.05);
+  animation: psx-spin 18s linear infinite;
+}
+html.perseus-redesign .psx-ring {
+  position: absolute; left: 50%; top: 50%; border-radius: 50%;
+  transform-style: preserve-3d;
+}
+html.perseus-redesign .psx-ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(139, 108, 255, 0.45);
+  box-shadow: 0 0 24px rgba(139, 108, 255, 0.35), inset 0 0 24px rgba(91, 140, 255, 0.2);
+}
+html.perseus-redesign .psx-ring::after { /* orbiting spark */
+  content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: #fff;
+  box-shadow: 0 0 10px #fff, 0 0 22px var(--psx-gold), 0 0 40px var(--psx-gold);
+}
+html.perseus-redesign .psx-ring.r1 { width: 104%; height: 104%; margin: -52% 0 0 -52%; transform: rotateX(72deg) rotateZ(0deg); animation: psx-orbit1 14s linear infinite; }
+html.perseus-redesign .psx-ring.r2 { width: 86%; height: 86%; margin: -43% 0 0 -43%; transform: rotateY(68deg); animation: psx-orbit2 19s linear infinite; }
+html.perseus-redesign .psx-ring.r2::before { border-color: rgba(232, 192, 122, 0.45); border-style: dashed; box-shadow: 0 0 20px rgba(232, 192, 122, 0.25); }
+html.perseus-redesign .psx-ring.r2::after { background: var(--psx-violet); box-shadow: 0 0 12px var(--psx-violet), 0 0 30px var(--psx-violet); }
+html.perseus-redesign .psx-ring.r3 { width: 122%; height: 122%; margin: -61% 0 0 -61%; transform: rotateX(78deg) rotateY(-18deg); animation: psx-orbit3 26s linear infinite reverse; }
+html.perseus-redesign .psx-ring.r3::before { border-color: rgba(91, 140, 255, 0.28); }
+html.perseus-redesign .psx-ring.r3::after { background: var(--psx-blue); box-shadow: 0 0 12px var(--psx-blue), 0 0 30px var(--psx-blue); }
+@keyframes psx-orbit1 { to { transform: rotateX(72deg) rotateZ(360deg); } }
+@keyframes psx-orbit2 { to { transform: rotateY(68deg) rotateZ(360deg); } }
+@keyframes psx-orbit3 { to { transform: rotateX(78deg) rotateY(-18deg) rotateZ(360deg); } }
+@keyframes psx-spin { to { transform: translateZ(-140px) scale(1.05) rotate(360deg); } }
+
+/* Shield layers (each an SVG) stacked in Z for parallax depth */
+html.perseus-redesign .psx-layer { position: absolute; inset: 12% 18%; transform-style: preserve-3d; }
+html.perseus-redesign .psx-layer svg { width: 100%; height: 100%; overflow: visible; display: block; }
+html.perseus-redesign .psx-l-back { transform: translateZ(-70px); filter: blur(6px); opacity: 0.9; }
+html.perseus-redesign .psx-l-body { transform: translateZ(0); filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 40px rgba(139, 108, 255, 0.35)); }
+html.perseus-redesign .psx-l-front { transform: translateZ(46px); filter: drop-shadow(0 0 12px rgba(232, 192, 122, 0.65)); }
+html.perseus-redesign .psx-l-core { transform: translateZ(84px); }
+
+/* Conic sheen masked to the shield silhouette */
+html.perseus-redesign .psx-sheen {
+  position: absolute; inset: 12% 18%; transform: translateZ(8px); overflow: hidden;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M100 10 L182 40 V112 C182 166 148 204 100 230 C52 204 18 166 18 112 V40 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M100 10 L182 40 V112 C182 166 148 204 100 230 C52 204 18 166 18 112 V40 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mix-blend-mode: screen; opacity: 0.55;
+}
+html.perseus-redesign .psx-sheen i {
+  position: absolute; left: -50%; top: -50%; width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(246, 220, 164, 0.0) 40deg, rgba(246, 220, 164, 0.55) 70deg, transparent 110deg,
+                             transparent 200deg, rgba(139, 108, 255, 0.55) 250deg, transparent 300deg);
+  animation: psx-sheenspin 7s linear infinite;
+}
+@keyframes psx-sheenspin { to { transform: rotate(360deg); } }
+
+/* Scan line sweeping the shield face (SVG element) */
+html.perseus-redesign .psx-scan { animation: psx-scan 4.2s var(--psx-ease-io) infinite; transform-box: fill-box; }
+@keyframes psx-scan { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(190px); opacity: 0; } }
+html.perseus-redesign .psx-circuit path { stroke-dasharray: 6 10; animation: psx-dash 3.5s linear infinite; }
+@keyframes psx-dash { to { stroke-dashoffset: -64; } }
+html.perseus-redesign .psx-corepulse { animation: psx-corepulse 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes psx-corepulse { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+
+/* Floating glass chips orbiting the shield */
+html.perseus-redesign .psx-chip {
+  position: absolute; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 0.8rem; border-radius: 0.8rem;
+  font-family: var(--psx-mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--psx-text); white-space: nowrap;
+  background: rgba(14, 18, 30, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(139, 108, 255, 0.12) inset;
+  animation: psx-bob 6s ease-in-out infinite;
+}
+html.perseus-redesign .psx-chip b { width: 7px; height: 7px; border-radius: 50%; background: var(--psx-gold); box-shadow: 0 0 10px var(--psx-gold); }
+html.perseus-redesign .psx-chip.c1 { left: -4%; top: 18%; transform: translateZ(110px); }
+html.perseus-redesign .psx-chip.c2 { right: -6%; top: 30%; transform: translateZ(70px); animation-delay: -1.5s; }
+html.perseus-redesign .psx-chip.c2 b { background: var(--psx-violet); box-shadow: 0 0 10px var(--psx-violet); }
+html.perseus-redesign .psx-chip.c3 { left: 2%; bottom: 20%; transform: translateZ(90px); animation-delay: -3s; }
+html.perseus-redesign .psx-chip.c3 b { background: var(--psx-blue); box-shadow: 0 0 10px var(--psx-blue); }
+html.perseus-redesign .psx-chip.c4 { right: -2%; bottom: 10%; transform: translateZ(130px); animation-delay: -4.5s; }
+html.perseus-redesign .psx-chip.c4 b { background: #7dffc4; box-shadow: 0 0 10px #7dffc4; }
+@keyframes psx-bob { 0%, 100% { margin-top: -6px; } 50% { margin-top: 6px; } }
+
+/* Practice rail (the hero aside, laid out across the bottom) */
+html.perseus-redesign .psx-hero aside.panel,
+html.perseus-redesign .psx-rail {
+  grid-column: 1 / -1 !important; grid-row: 2; padding: 0.5rem !important;
+  border-radius: 1.4rem !important;
+}
+html.perseus-redesign .psx-rail > .kicker { display: none; }
+html.perseus-redesign .psx-rail ol {
+  margin: 0 !important; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem;
+  border: 0 !important;
+}
+html.perseus-redesign .psx-rail ol > li {
+  border: 0 !important; padding: 1.1rem 1.1rem !important; border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.4s var(--psx-ease), transform 0.5s var(--psx-ease);
+}
+html.perseus-redesign .psx-rail ol > li:hover { background: rgba(139, 108, 255, 0.08); transform: translateY(-3px); }
+html.perseus-redesign .psx-rail ol > li > span:first-child { color: var(--psx-gold) !important; text-shadow: 0 0 12px rgba(232, 192, 122, 0.6); }
+html.perseus-redesign .psx-rail > p:last-child { display: none; }
+
+/* ---------- 7. Glass cards ------------------------------------------------ */
+html.perseus-redesign .psx-glass {
+  position: relative; isolation: isolate;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.0) 38%), var(--psx-glass) !important;
+  border: 1px solid transparent !important;
+  border-radius: 1.25rem !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  transform: perspective(1000px) rotateX(var(--psx-rx, 0deg)) rotateY(var(--psx-ry, 0deg)) translate3d(0, var(--psx-lift, 0px), 0);
+  transition: transform 0.6s var(--psx-ease), box-shadow 0.5s var(--psx-ease), background 0.5s;
+  transform-style: preserve-3d;
+}
+html.perseus-redesign .psx-glass::before { /* gradient hairline border */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1; pointer-events: none;
+  background: var(--psx-grad-hair);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.55; transition: opacity 0.5s;
+}
+html.perseus-redesign .psx-glass::after { /* cursor-reactive glow */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: radial-gradient(420px circle at var(--psx-gx, 50%) var(--psx-gy, -20%), rgba(139, 108, 255, 0.20), rgba(232, 192, 122, 0.07) 35%, transparent 60%);
+  opacity: 0; transition: opacity 0.5s;
+}
+html.perseus-redesign .psx-glass:hover {
+  --psx-lift: -6px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 34px 80px -30px rgba(0, 0, 0, 0.95),
+              0 0 50px -12px rgba(139, 108, 255, 0.45), 0 0 30px -14px rgba(232, 192, 122, 0.5);
+}
+html.perseus-redesign .psx-glass:hover::before { opacity: 1; }
+html.perseus-redesign .psx-glass:hover::after { opacity: 1; }
+html.perseus-redesign .psx-glass.psx-tilting { transition: transform 0.12s linear, box-shadow 0.5s var(--psx-ease); }
+
+/* Service cards: rows → 2x2 grid of tall glass tiles */
+html.perseus-redesign .psx-svc-grid {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem;
+  border-top: 0 !important; margin-top: 2.5rem !important;
+}
+html.perseus-redesign .psx-svc {
+  display: flex !important; flex-direction: column; gap: 0.9rem;
+  padding: 2rem !important; border-bottom: 0 !important; min-height: 19rem;
+}
+html.perseus-redesign .psx-svc > * { grid-column: auto !important; text-align: left !important; }
+html.perseus-redesign .psx-svc > p:first-of-type.font-mono {
+  font-size: 0.72rem !important; letter-spacing: 0.2em; color: var(--psx-gold) !important; order: 0;
+}
+html.perseus-redesign .psx-svc h3 { font-size: 1.6rem !important; letter-spacing: -0.03em; }
+html.perseus-redesign .psx-svc > p:last-child { margin-top: auto; }
+html.perseus-redesign .psx-svc > p:last-child a::after { content: "  →"; }
+html.perseus-redesign .psx-ico {
+  width: 3.1rem; height: 3.1rem; border-radius: 0.9rem; display: grid; place-items: center; flex: none;
+  background: linear-gradient(140deg, rgba(232, 192, 122, 0.22), rgba(139, 108, 255, 0.18));
+  border: 1px solid rgba(246, 220, 164, 0.3);
+  box-shadow: 0 0 30px -8px rgba(139, 108, 255, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  transform: translateZ(30px);
+}
+html.perseus-redesign .psx-ico svg { width: 1.45rem; height: 1.45rem; stroke: var(--psx-gold-hi); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(232, 192, 122, 0.7)); }
+html.perseus-redesign .psx-svc-top { display: flex; align-items: center; justify-content: space-between; }
+
+/* "Also offered" list → tiles */
+html.perseus-redesign .psx-tiles { gap: 0.9rem !important; background: transparent !important; border: 0 !important; overflow: visible !important; }
+html.perseus-redesign .psx-tiles > li { background-color: transparent !important; }
+
+/* Featured work */
+html.perseus-redesign .psx-work { padding: 1rem 1rem 1.5rem !important; }
+html.perseus-redesign .psx-work .mark {
+  border-radius: 0.9rem; overflow: hidden; border: 1px solid var(--psx-line);
+  background: radial-gradient(80% 120% at 80% 10%, rgba(139, 108, 255, 0.22), transparent 60%),
+              radial-gradient(60% 90% at 10% 100%, rgba(232, 192, 122, 0.16), transparent 60%), rgba(8, 10, 14, 0.6);
+}
+html.perseus-redesign .psx-work .mark svg path { stroke: #9fb6ff; stroke-dasharray: 5 7; animation: psx-dash 6s linear infinite; }
+html.perseus-redesign .psx-work .mark svg circle { stroke: var(--psx-gold); filter: drop-shadow(0 0 6px var(--psx-gold)); }
+html.perseus-redesign .psx-work .rounded-full { border-color: rgba(139, 108, 255, 0.35) !important; background: rgba(139, 108, 255, 0.08); color: #cfc4ff !important; }
+
+/* Team initials */
+html.perseus-redesign .psx-team-ini {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid !important; place-items: center;
+  background: conic-gradient(from 210deg, var(--psx-gold), var(--psx-violet), var(--psx-blue), var(--psx-gold));
+  color: #0b0c10 !important; font-weight: 600; box-shadow: 0 0 22px -4px rgba(139, 108, 255, 0.7);
+}
+
+/* ---------- 8. Stats band ------------------------------------------------ */
+html.perseus-redesign .psx-stats > div {
+  border-radius: 1.6rem; margin-top: 1rem; margin-bottom: 1rem;
+  background: linear-gradient(90deg, rgba(232, 192, 122, 0.06), rgba(139, 108, 255, 0.06) 60%, rgba(91, 140, 255, 0.05)), rgba(12, 15, 25, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 0 80px -40px rgba(139, 108, 255, 0.7);
+  padding-top: 2.4rem !important; padding-bottom: 2.4rem !important;
+}
+html.perseus-redesign .psx-stat {
+  font-size: clamp(2.6rem, 5vw, 4.2rem) !important; font-weight: 800 !important; letter-spacing: -0.05em !important;
+  line-height: 1 !important; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff3d6 0%, var(--psx-gold) 55%, var(--psx-gold-deep) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 24px rgba(232, 192, 122, 0.4));
+}
+html.perseus-redesign .psx-stat + p {
+  font-family: var(--psx-mono); text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem !important; margin-top: 0.7rem !important;
+}
+
+/* ---------- 9. Section dividers: animated light beams ------------------- */
+html.perseus-redesign .psx-sec { position: relative; }
+html.perseus-redesign .psx-sec::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: min(72rem, 92%); height: 1px; transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent) -30% 0 / 22% 100% no-repeat,
+    linear-gradient(90deg, transparent, rgba(232, 192, 122, 0.45) 30%, rgba(139, 108, 255, 0.45) 70%, transparent);
+  animation: psx-beamrun 7s var(--psx-ease-io) infinite;
+  pointer-events: none; z-index: 1;
+}
+html.perseus-redesign .psx-sec::after { /* soft bloom under the beam */
+  content: ""; position: absolute; left: 50%; top: -60px; width: min(40rem, 70%); height: 120px; transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(139, 108, 255, 0.14), transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+@keyframes psx-beamrun { 0% { background-position: -30% 0, 0 0; } 60%, 100% { background-position: 130% 0, 0 0; } }
+
+/* Section-level light blooms for depth */
+html.perseus-redesign .psx-bloom-l { background: radial-gradient(40rem 26rem at 0% 30%, rgba(139, 108, 255, 0.10), transparent 70%) !important; }
+html.perseus-redesign .psx-bloom-r { background: radial-gradient(40rem 26rem at 100% 40%, rgba(91, 140, 255, 0.09), transparent 70%) !important; }
+
+/* Sentinel radar ornament */
+html.perseus-redesign .psx-radar {
+  position: relative; width: 11rem; height: 11rem; margin-top: 2.5rem; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 22%, rgba(91, 140, 255, 0.28) 22.4% 23%, transparent 23.4% 46%, rgba(91, 140, 255, 0.22) 46.4% 47%, transparent 47.4% 70%, rgba(91, 140, 255, 0.18) 70.4% 71%, transparent 71.4%),
+    radial-gradient(circle, rgba(91, 140, 255, 0.10), transparent 70%);
+  border: 1px solid rgba(91, 140, 255, 0.3);
+  box-shadow: 0 0 60px -20px rgba(91, 140, 255, 0.8);
+  overflow: hidden;
+}
+html.perseus-redesign .psx-radar::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(139, 108, 255, 0.55), transparent 70deg);
+  animation: psx-sheenspin 3.6s linear infinite;
+}
+html.perseus-redesign .psx-radar i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--psx-gold); box-shadow: 0 0 12px var(--psx-gold); animation: psx-blip 3.6s ease-out infinite; }
+html.perseus-redesign .psx-radar i:nth-child(1) { left: 66%; top: 28%; }
+html.perseus-redesign .psx-radar i:nth-child(2) { left: 30%; top: 62%; animation-delay: 1.4s; background: var(--psx-violet); box-shadow: 0 0 12px var(--psx-violet); }
+html.perseus-redesign .psx-radar i:nth-child(3) { left: 72%; top: 70%; animation-delay: 2.5s; background: var(--psx-blue); box-shadow: 0 0 12px var(--psx-blue); }
+@keyframes psx-blip { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 12% { opacity: 1; transform: scale(1.4); } 50% { opacity: 0.5; transform: scale(1); } }
+
+/* Closing CTA becomes a luminous slab */
+html.perseus-redesign .psx-cta > div {
+  position: relative; overflow: hidden; border-radius: 2rem; margin-top: 3rem; margin-bottom: 5rem;
+  padding: 4rem 3rem !important;
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(139, 108, 255, 0.28), transparent 60%),
+    radial-gradient(60% 120% at 100% 100%, rgba(232, 192, 122, 0.22), transparent 60%),
+    radial-gradient(40% 80% at 70% 0%, rgba(91, 140, 255, 0.18), transparent 60%),
+    rgba(12, 15, 25, 0.7);
+  border: 1px solid rgba(246, 220, 164, 0.18);
+  box-shadow: 0 40px 120px -50px rgba(139, 108, 255, 0.9);
+}
+html.perseus-redesign .psx-cta h2 { font-size: clamp(2.4rem, 5vw, 4rem) !important; }
+
+/* Footer */
+html.perseus-redesign footer { background: linear-gradient(to bottom, transparent, rgba(8, 10, 14, 0.9) 40%) !important; border-color: transparent !important; }
+html.perseus-redesign footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 192, 122, 0.4), rgba(139, 108, 255, 0.4), transparent);
+}
+html.perseus-redesign footer .border-line,
+html.perseus-redesign footer .border-t { border-color: rgba(255, 255, 255, 0.06) !important; }
+
+/* Mobile dialog menu */
+html.perseus-redesign #nav-dialog { background: rgba(8, 10, 14, 0.92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+
+/* ---------- 10. Scroll reveal --------------------------------------------- */
+html.perseus-redesign .psx-rv {
+  opacity: 0; transform: translate3d(0, 34px, 0) scale(0.985); filter: blur(6px);
+  transition: opacity 1s var(--psx-ease), transform 1.1s var(--psx-ease), filter 1s var(--psx-ease),
+              box-shadow 0.5s var(--psx-ease), background 0.5s;
+  transition-delay: var(--psx-d, 0ms);
+}
+html.perseus-redesign .psx-rv.psx-vis { opacity: 1; transform: none; filter: none; }
+/* revealed glass cards return to their tilt transform */
+html.perseus-redesign .psx-glass.psx-rv.psx-vis {
+  transform: perspective(1000px) rotateX(var(--psx-rx, 0deg)) rotateY(var(--psx-ry, 0deg)) translate3d(0, var(--psx-lift, 0px), 0);
+}
+html.perseus-redesign .psx-glass.psx-rv.psx-vis.psx-settled { transition-delay: 0ms; }
+
+/* ---------- 11. Responsive ------------------------------------------------- */
+@media (max-width: 1023px) {
+  html.perseus-redesign .psx-hero-copy { grid-column: 1 / -1; grid-row: 2; }
+  html.perseus-redesign .psx-hero-sub > .psx-hero-copy { grid-column: auto; grid-row: auto; }
+  html.perseus-redesign .psx-focal { grid-column: 1 / -1; grid-row: 1; width: min(19rem, 72vw); margin-bottom: -1rem; }
+  html.perseus-redesign .psx-hero aside.panel, html.perseus-redesign .psx-rail { grid-row: 3; }
+  html.perseus-redesign .psx-rail ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.perseus-redesign .psx-hero-inner { padding-top: 2.5rem !important; row-gap: 2rem; }
+  html.perseus-redesign .psx-chip { font-size: 0.56rem; padding: 0.4rem 0.6rem; }
+}
+@media (max-width: 720px) {
+  html.perseus-redesign .psx-svc-grid { grid-template-columns: 1fr; }
+  html.perseus-redesign .psx-svc { min-height: 0; padding: 1.5rem !important; }
+  html.perseus-redesign .psx-rail ol { grid-template-columns: 1fr; }
+  html.perseus-redesign .psx-cta > div { padding: 2.5rem 1.5rem !important; border-radius: 1.4rem; }
+  html.perseus-redesign .psx-chip.c2, html.perseus-redesign .psx-chip.c4 { display: none; }
+  html.perseus-redesign .psx-floor { opacity: 0.35; }
+}
+
+/* ---------- 12. Reduced motion: keep the look, drop the motion ------------ */
+@media (prefers-reduced-motion: reduce) {
+  html.perseus-redesign *, html.perseus-redesign *::before, html.perseus-redesign *::after {
+    animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important;
+  }
+  html.perseus-redesign .psx-grain { display: none; }
+  html.perseus-redesign .psx-rv, html.perseus-redesign .psx-w { opacity: 1 !important; transform: none !important; filter: none !important; }
+  html.perseus-redesign .psx-focal { opacity: 1; animation: none !important; transform: none !important; }
+  html.perseus-redesign .psx-tiltwrap { transform: rotateY(-10deg) rotateX(6deg) !important; }
+  html.perseus-redesign .psx-hero-copy { transform: none !important; opacity: 1 !important; }
+  html.perseus-redesign .psx-glass, html.perseus-redesign .btn { transform: none !important; }
+  html.perseus-redesign .psx-beams { display: none; }
+}
+
+/* ---------- 13. Preview toggle (overlay's own control; visible ON or OFF) -- */
+.psx-toggle {
+  position: fixed; left: 16px; bottom: 16px; z-index: 2147483000;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 10px; border-radius: 999px; cursor: pointer;
+  font: 600 12px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #e9edf5; background: rgba(10, 12, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.8);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.psx-toggle:hover { transform: translateY(-1px); border-color: rgba(232, 192, 122, 0.6); }
+.psx-toggle:focus-visible { outline: 2px solid #e8c07a; outline-offset: 3px; }
+.psx-toggle .psx-toggle-dot { width: 8px; height: 8px; border-radius: 50%; background: #5d667a; transition: background 0.25s, box-shadow 0.25s; }
+.psx-toggle .psx-toggle-state { padding: 3px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #9aa3b5; font-size: 10px; }
+.psx-toggle[aria-pressed="true"] { border-color: rgba(232, 192, 122, 0.55); box-shadow: 0 0 24px -6px rgba(139, 108, 255, 0.7); }
+.psx-toggle[aria-pressed="true"] .psx-toggle-dot { background: #e8c07a; box-shadow: 0 0 10px #e8c07a; }
+.psx-toggle[aria-pressed="true"] .psx-toggle-state { background: linear-gradient(90deg, #f6dca4, #e8c07a); color: #0b0c10; }
+
+/* --- Footer social icons: base utility sizing missing; constrain them --- */
+html.perseus-redesign footer a svg { width: 1.05rem !important; height: 1.05rem !important; flex: 0 0 auto; }
+html.perseus-redesign footer a svg[viewBox="0 0 32 32"], html.perseus-redesign footer a svg image { width: 1.05rem; height: 1.05rem; }
+
+/* --- Falling hex/code streams in the home hero --- */
+html.perseus-redesign .psx-rain {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+  opacity: 0.8; mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 38%, rgba(0,0,0,.85) 62%, #000 100%), linear-gradient(180deg, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.3) 38%, rgba(0,0,0,.85) 62%, #000 100%), linear-gradient(180deg, #000 70%, transparent 100%);
+}
+@media (max-width: 700px) { html.perseus-redesign .psx-rain { opacity: 0.4; } }
+
+
+/* ---------- 13. Full-viewport shell (match /hacks .wrap) ----------------
+   Containers that were Tailwind max-w-6xl / 3xl become
+   width: 100%; max-width: 2200px; padding-inline: gutter.
+   Typography measure stays ~72ch. 1024/390 already fill the
+   viewport minus padding, so they are unchanged in practice.
+   --------------------------------------------------------------------- */
+html.perseus-redesign header.sticky > .mx-auto,
+html.perseus-redesign .max-w-6xl,
+html.perseus-redesign #content > .mx-auto,
+html.perseus-redesign #content > header > .mx-auto,
+html.perseus-redesign #content > section.mx-auto,
+html.perseus-redesign #content > section > .mx-auto,
+html.perseus-redesign #content > article > header > .mx-auto,
+html.perseus-redesign #content > article > .mx-auto,
+html.perseus-redesign #content > article > aside > .mx-auto,
+html.perseus-redesign footer > .mx-auto,
+html.perseus-redesign footer .max-w-6xl,
+html.perseus-redesign .psx-hero-inner,
+html.perseus-redesign .psx-hero-sub > .psx-hero-copy {
+  width: 100% !important;
+  max-width: var(--psx-wrap) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: var(--psx-gutter) !important;
+  padding-right: var(--psx-gutter) !important;
+  box-sizing: border-box;
+}
+
+/* Long-form running text keeps a readable measure, left-aligned
+   with the hero / nav. Background and section frame stay full-bleed. */
+html.perseus-redesign #content > div.max-w-3xl > section > :is(p, ul, ol, h2),
+html.perseus-redesign #content article > div.mx-auto > :is(p, ul, ol),
+html.perseus-redesign #content article > div.mx-auto > section > :is(p, ul, ol, h2) {
+  max-width: 72ch;
+}
+
+/* /security (and any other single-column max-w-3xl body): on wide
+   screens, prose + sticky side panel so the extra width is used. */
+@media (min-width: 1400px) {
+  html.perseus-redesign #content > div.max-w-3xl {
+    display: grid;
+    grid-template-columns: minmax(20rem, 72ch) minmax(16rem, 22rem);
+    justify-content: start;
+    column-gap: 4.5rem;
+    row-gap: 2.25rem;
+    align-items: start;
+  }
+  html.perseus-redesign #content > div.max-w-3xl > * {
+    grid-column: 1;
+    max-width: 72ch;
+  }
+  html.perseus-redesign #content > div.max-w-3xl > .panel,
+  html.perseus-redesign #content > div.max-w-3xl > section.panel {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 6rem;
+    max-width: none;
+    width: 100%;
+    margin-top: 0 !important;
+    align-self: start;
+  }
+}
+
+/* Home shield / focal scales into the wider hero. Rain/network
+   canvases already size to the hero box. */
+@media (min-width: 1440px) {
+  html.perseus-redesign .psx-focal { width: min(38rem, 100%); }
+}
+@media (min-width: 1920px) {
+  html.perseus-redesign .psx-hero-copy { grid-column: 1 / 7; }
+  html.perseus-redesign .psx-focal { grid-column: 7 / 13; width: min(44rem, 100%); }
+}
+
+/* Grids add columns only on wide screens; existing 1023/720
+   breakpoints keep 2-col / 1-col layouts. */
+@media (min-width: 1440px) {
+  html.perseus-redesign .psx-svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html.perseus-redesign .psx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html.perseus-redesign #content .md\:grid-cols-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1800px) {
+  html.perseus-redesign .psx-svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  html.perseus-redesign #content .md\:grid-cols-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* 4 service cards: stay at 4 columns even above 2200px so the row fills the wrap. */

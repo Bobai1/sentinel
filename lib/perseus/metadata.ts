@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE } from "./site";
 
 export function pageMetadata({
   title,
@@ -21,6 +22,7 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: SITE.twitterHandle,
       title,
       description,
     },

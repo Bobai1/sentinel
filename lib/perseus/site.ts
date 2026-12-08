@@ -3,8 +3,8 @@ export const SITE = {
   url: "https://perseus.ltd",
   email: "info@perseus.ltd",
   securityEmail: "security@perseus.ltd",
-  twitter: "https://twitter.com/Perseusaudit",
-  twitterHandle: "@Perseusaudit",
+  twitter: "https://x.com/PerseusLtdSec",
+  twitterHandle: "@PerseusLtdSec",
   linkedin: "https://www.linkedin.com/company/perseusltd",
   linkedinLabel: "Perseus Ltd",
 } as const;
