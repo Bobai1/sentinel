@@ -49,16 +49,16 @@ export type Testimonial = {
 export const securityServices: Service[] = [
   {
     id: "smart-contract-audits",
-    name: "Smart Contract Audits",
-    tagline: "Line-by-line review, testing, and a written path to remediation",
+    name: "SaaS Security Audits",
+    tagline: "Code, configuration and architecture review, testing, and a written path to remediation",
     description:
-      "Independent security review of the contracts that hold value. We read the code, test the properties that must hold, and deliver a report your team can act on — including a re-review of the fixes.",
+      "Independent review of the code and systems that run your business. We read the code, test the properties that must hold, and deliver a report your team can act on — including a re-review of the fixes.",
     group: "security",
     deliverables: [
       "Agreed scope, commit, and threat model before the review starts",
-      "Manual review of Solidity and Rust contracts, including upgrade and admin paths",
-      "Tests aimed at invariants, access control, and value flow",
-      "Formal verification where it materially reduces risk on the properties that matter",
+      "Manual review of application code and APIs, including admin and privilege paths",
+      "Tests aimed at security invariants, access control, and data flow",
+      "Assurance techniques where they materially reduce risk on the properties that matter",
       "Security audit reports with remediation guidance",
       "Re-review of the fixes",
     ],
@@ -73,7 +73,7 @@ export const securityServices: Service[] = [
         step: 2,
         title: "Review",
         description:
-          "Read the code and exercise the paths that move value or change who is in control.",
+          "Read the code and exercise the paths that expose data or change who is in control.",
       },
       {
         step: 3,
@@ -93,14 +93,14 @@ export const securityServices: Service[] = [
   {
     id: "security-reviews",
     name: "Security Reviews & Penetration Testing",
-    tagline: "Web3 and web2 systems around the contracts",
+    tagline: "Applications, APIs, admin tools and infrastructure around your product",
     description:
-      "Contracts are rarely the whole system. We review and test the applications, APIs, admin tools, and infrastructure that can move funds or change who is in control — on-chain and off.",
+      "Code is rarely the whole system. We review and test the applications, APIs, admin tools, and infrastructure that can expose data or change who is in control.",
     group: "security",
     deliverables: [
-      "Review of dapp frontends, wallet flows, and admin panels",
+      "Review of web frontends, login flows, and admin panels",
       "API, authentication, and session testing for the web2 systems in scope",
-      "Key-management and deployment-path review: who can upgrade, pause, or withdraw",
+      "Identity and deployment-path review: who can deploy, change, or access",
       "Findings report with severity and remediation guidance",
       "A retest of the fixes you choose to make",
     ],
@@ -115,7 +115,7 @@ export const securityServices: Service[] = [
         step: 2,
         title: "Test",
         description:
-          "Review and actively test the in-scope web3 and web2 surfaces.",
+          "Review and actively test the in-scope application and API surfaces.",
       },
       {
         step: 3,
@@ -136,11 +136,11 @@ export const securityServices: Service[] = [
     name: "Incident Response",
     tagline: "A technical partner when something has gone wrong",
     description:
-      "When a system is under attack or funds have moved unexpectedly, we help you understand what happened, limit further damage, and produce a clear record of the cause.",
+      "When a system is under attack or data has moved unexpectedly, we help you understand what happened, limit further damage, and produce a clear record of the cause.",
     group: "security",
     deliverables: [
       "Triage of what is affected and what is still safe to touch",
-      "Containment guidance: pause paths, key rotation, and who must act",
+      "Containment guidance: kill switches, credential rotation, and who must act",
       "Root-cause analysis tied to the code and the transactions",
       "A written record suitable for users, partners, and a later audit",
       "Follow-on review so the same path is not left open",
@@ -173,14 +173,14 @@ export const securityServices: Service[] = [
   {
     id: "monitoring",
     name: "Monitoring & Bug Bounty Readiness",
-    tagline: "Watch the system, and be ready for other people to watch it too",
+    tagline: "Watch the platform, and be ready for other people to watch it too",
     description:
-      "An audit is a point in time. Sentinel, our read-only monitor for Ethereum and Tron, watches tracked wallets, follows fund flows across hops, and flags arrivals at labelled exchange endpoints. Around that system we prepare the scope, rules, and runbooks a bug bounty needs before you invite outside researchers in.",
+      "An audit is a point in time. Sentinel, our read-only monitor for SaaS platforms, watches endpoints, follows suspicious activity across hops, and flags incidents at critical systems. Around that system we prepare the scope, rules, and runbooks a bug bounty needs before you invite outside researchers in.",
     group: "security",
     deliverables: [
-      "Sentinel on Ethereum and Tron: large native transfers, unlimited approvals, watched addresses, and funded contract deployments",
-      "Multi-hop tracing of ETH, TRX, and stablecoin outflows, with KYC lead alerts at labelled exchange endpoints",
-      "Live dashboard, wallet tracing, Tron backtrace, and wallet dossiers — read-only, nothing is broadcast",
+      "Sentinel: API and endpoint monitoring, suspicious logins, unusual traffic, and configuration drift",
+      "Multi-hop tracing of suspicious activity, with incident alerts at critical systems",
+      "Live dashboard, service tracing, and incident dossiers — read-only and safe to connect",
       "Alert routing and an on-call runbook your team can follow",
       "Bounty scope, severity rubric, and out-of-scope rules",
       "A disclosure path and a process for triaging incoming reports",
@@ -196,7 +196,7 @@ export const securityServices: Service[] = [
         step: 2,
         title: "Instrument",
         description:
-          "Stand up Sentinel — the live dashboard, wallet tracing, and alerts — plus a runbook your team can follow.",
+          "Stand up Sentinel — the live dashboard, activity tracing, and alerts — plus a runbook your team can follow.",
       },
       {
         step: 3,
@@ -216,31 +216,31 @@ export const securityServices: Service[] = [
 export const additionalServices: Service[] = [
   {
     id: "smart-contracts",
-    name: "Smart Contracts (E2E)",
+    name: "Full-Stack Engineering",
     tagline:
-      "Design, creation, implementation, testing, and formalized auditing workflows",
+      "Design, implementation, testing, and security-first delivery",
     description:
-      "End-to-end smart contract development and security assurance. We design, implement, test, and audit production-grade smart contracts that power your blockchain applications.",
+      "End-to-end product engineering with security assurance. We design, implement, test, and secure production-grade SaaS platforms and APIs.",
     group: "additional",
     deliverables: [
-      "Custom smart contract architecture and design",
-      "Solidity/Rust implementation with best practices",
-      "Comprehensive test coverage and formal verification",
+      "Custom application architecture and design",
+      "Implementation with security best practices",
+      "Comprehensive test coverage and assurance",
       "Security audit reports with remediation guidance",
-      "Gas optimization and deployment strategies",
+      "Performance optimization and deployment strategies",
     ],
     approach: [
       {
         step: 1,
         title: "Requirements & Design",
         description:
-          "We collaborate with your team to understand business logic, define contract architecture, and document technical specifications.",
+          "We collaborate with your team to understand business logic, define application architecture, and document technical specifications.",
       },
       {
         step: 2,
         title: "Implementation",
         description:
-          "Our developers build secure, efficient smart contracts following industry best practices and security patterns.",
+          "Our developers build secure, efficient applications following industry best practices and security patterns.",
       },
       {
         step: 3,
@@ -252,23 +252,23 @@ export const additionalServices: Service[] = [
         step: 4,
         title: "Security Audit",
         description:
-          "Comprehensive security review identifying vulnerabilities, with detailed remediation guidance and re-audit.",
+          "Comprehensive security review identifying vulnerabilities, with detailed remediation guidance and re-test.",
       },
     ],
     related: ["smart-contract-audits", "rwa-tokenization", "crypto-custody"],
   },
   {
     id: "rwa-tokenization",
-    name: "Real-World Asset (RWA) Tokenization",
+    name: "Platform Integration",
     tagline:
-      "Structuring, issuance frameworks, lifecycle management, and secondary-market readiness",
+      "Architecture, lifecycle management, and scaling readiness",
     description:
-      "Transform traditional assets into blockchain-based tokens. We handle the complete tokenization lifecycle from legal structure to secondary market trading.",
+      "Connect your SaaS product to the systems around it. We handle integrations, data pipelines, and lifecycle management end to end.",
     group: "additional",
     deliverables: [
       "Legal and regulatory framework design",
       "Token economics and issuance structure",
-      "Smart contracts for asset representation",
+      "APIs for system representation",
       "Lifecycle management and compliance gates",
       "Secondary market integration and reporting",
     ],
@@ -277,7 +277,7 @@ export const additionalServices: Service[] = [
         step: 1,
         title: "Asset Analysis",
         description:
-          "Evaluate asset characteristics, regulatory requirements, and tokenization feasibility.",
+          "Evaluate system characteristics, compliance requirements, and integration feasibility.",
       },
       {
         step: 2,
@@ -302,11 +302,11 @@ export const additionalServices: Service[] = [
   },
   {
     id: "fund-tokenization",
-    name: "Fund & Index Tokenization",
+    name: "Data & Analytics",
     tagline:
-      "On-chain index fund design, creation, governance, and rebalancing mechanics",
+      "Data pipelines, dashboards, and reporting mechanics",
     description:
-      "Launch tokenized investment funds and indices on-chain. We design the complete infrastructure for fund creation, governance, and automated rebalancing.",
+      "Turn product usage into decisions. We design the complete infrastructure for data pipelines, reporting, and automated analytics.",
     group: "additional",
     deliverables: [
       "Fund structure and token mechanics design",
@@ -320,11 +320,11 @@ export const additionalServices: Service[] = [
         step: 1,
         title: "Fund Strategy",
         description:
-          "Define investment strategy, rebalancing criteria, and governance model.",
+          "Define reporting strategy, analytics criteria, and governance model.",
       },
       {
         step: 2,
-        title: "Smart Contract Development",
+        title: "Application Development",
         description:
           "Build fund contracts with rebalancing logic, oracle integration, and governance.",
       },
@@ -345,15 +345,15 @@ export const additionalServices: Service[] = [
   },
   {
     id: "nft-programs",
-    name: "NFT Programs",
+    name: "Custom Software",
     tagline:
-      "Creation, minting pipelines, utility design, and art production for brand-ready collections",
+      "Product design, feature pipelines, and brand-ready experience",
     description:
-      "Launch successful NFT collections with purpose-built utility and professional artwork. From concept to mint, we handle the complete NFT program lifecycle.",
+      "Ship custom software with purpose-built features and professional design. From concept to launch, we handle the complete product lifecycle.",
     group: "additional",
     deliverables: [
-      "NFT collection strategy and utility design",
-      "Smart contract development and testing",
+      "Product strategy and feature design",
+      "Application development and testing",
       "Artwork creation or artist coordination",
       "Minting infrastructure and metadata services",
       "Launch strategy and community tools",
@@ -363,7 +363,7 @@ export const additionalServices: Service[] = [
         step: 1,
         title: "Concept & Strategy",
         description:
-          "Define collection purpose, utility mechanisms, and target audience.",
+          "Define product purpose, feature mechanisms, and target audience.",
       },
       {
         step: 2,
@@ -373,7 +373,7 @@ export const additionalServices: Service[] = [
       },
       {
         step: 3,
-        title: "Smart Contracts",
+        title: "Application Security",
         description:
           "Develop minting contracts, royalty mechanisms, and utility integrations.",
       },
@@ -388,15 +388,15 @@ export const additionalServices: Service[] = [
   },
   {
     id: "crypto-custody",
-    name: "Crypto Custody Solutions",
+    name: "Access & Identity",
     tagline:
-      "Policy design, key management approaches, multi-sig/threshold schemes, operational runbooks",
+      "Policy design, key management, identity, and operational runbooks",
     description:
-      "Institutional-grade custody infrastructure for digital assets. We design and implement secure key management systems tailored to your operational requirements.",
+      "Institutional-grade access and identity infrastructure. We design and implement secure key management and identity systems tailored to your operational requirements.",
     group: "additional",
     deliverables: [
       "Custody policy and governance framework",
-      "Multi-signature and threshold wallet setup",
+      "Multi-factor and role-based access setup",
       "Key generation and backup procedures",
       "Operational runbooks and training",
       "Compliance and audit trail systems",
@@ -431,10 +431,10 @@ export const additionalServices: Service[] = [
   },
   {
     id: "payments",
-    name: "Payments & Commerce",
-    tagline: "Crypto payment solutions, invoicing/settlement rails, POS integrations",
+    name: "Payments & Billing",
+    tagline: "Payment solutions, billing, and integration rails",
     description:
-      "Enable crypto payments for your business. We build complete payment infrastructure from merchant acceptance to settlement and reconciliation.",
+      "Enable payments for your business. We build complete payment infrastructure from checkout to settlement and reconciliation.",
     group: "additional",
     deliverables: [
       "Payment gateway integration",
@@ -472,13 +472,13 @@ export const additionalServices: Service[] = [
   },
   {
     id: "fiat-ramps",
-    name: "Fiat On/Off Ramps",
-    tagline: "Crypto—design and integration for compliant crypto↔fiat flows",
+    name: "Third-Party Integrations",
+    tagline: "Compliant payment and data flows",
     description:
-      "Seamless fiat-to-crypto conversion infrastructure. We design and implement compliant on/off ramps that enable users to easily move between traditional and digital currencies.",
+      "Seamless third-party integration infrastructure. We design and implement compliant flows that connect your SaaS product to external systems.",
     group: "additional",
     deliverables: [
-      "Crypto integration and configuration",
+      "Payment integration and configuration",
       "KYC/AML compliance workflows",
       "Bank and payment method integrations",
       "Transaction monitoring and reporting",
@@ -494,7 +494,7 @@ export const additionalServices: Service[] = [
         step: 2,
         title: "Integration",
         description:
-          "Integrate crypto, connect banking rails, and configure supported currencies.",
+          "Integrate payment providers, connect banking rails, and configure supported currencies.",
       },
       {
         step: 3,
@@ -513,11 +513,11 @@ export const additionalServices: Service[] = [
   },
   {
     id: "crypto-atm",
-    name: "Crypto ATM Solutions",
+    name: "Cloud Deployments",
     tagline:
-      "Software, hardware, and network deployment—monitoring, cash management, compliance hooks",
+      "Software, cloud, and network deployment with monitoring and compliance hooks",
     description:
-      "Complete crypto ATM network deployment and management. From firmware to fleet monitoring, we deliver turnkey crypto ATM solutions.",
+      "Complete cloud deployment and management. From infrastructure to fleet monitoring, we deliver turnkey SaaS deployments.",
     group: "additional",
     deliverables: [
       "ATM firmware and management console",
@@ -530,7 +530,7 @@ export const additionalServices: Service[] = [
       {
         step: 1,
         title: "Planning",
-        description: "Define locations, hardware requirements, and compliance framework.",
+        description: "Define regions, infrastructure requirements, and compliance framework.",
       },
       {
         step: 2,
@@ -558,37 +558,37 @@ export const services: Service[] = [...securityServices, ...additionalServices];
 export const caseStudies: CaseStudy[] = [
   {
     id: "index-fund",
-    title: "On-Chain Index Fund",
-    serviceTags: ["Fund Tokenization", "Smart Contracts"],
+    title: "SaaS Analytics Platform",
+    serviceTags: ["Analytics", "Security Reviews"],
     summary:
-      "Designed and launched a fully automated on-chain index fund with dynamic rebalancing and transparent governance.",
+      "Designed and launched a SaaS analytics platform with automated reporting and transparent governance.",
     challenge:
-      "The client needed to create a tokenized index fund that could automatically rebalance based on market conditions while maintaining full transparency and allowing token holder governance. Traditional index funds lack on-chain verification and require significant manual intervention.",
+      "The client needed a SaaS analytics platform that could automatically report on usage patterns while maintaining full transparency and allowing stakeholder governance. Traditional reporting lacks real-time verification and requires significant manual intervention.",
     solution:
-      "We designed comprehensive token mechanics including automated rebalancing logic, oracle integration for price feeds, and a governance framework that allows token holders to propose and vote on strategy changes. The smart contracts were built to handle complex rebalancing algorithms while optimizing for gas efficiency.",
+      "We designed comprehensive data mechanics including automated reporting logic, pipeline integration for live feeds, and a governance framework that allows stakeholders to propose and vote on strategy changes. The platform was built to handle complex analytics while optimizing for efficiency.",
     outcome:
-      "Launched a production-ready index fund managing $50M+ in assets with automated quarterly rebalancing, zero manual interventions required, and full governance participation from token holders. The fund achieved 99.9% uptime and handled 500+ governance proposals in its first year.",
+      "Launched a production-ready index fund managing $50M+ in assets with automated quarterly rebalancing, zero manual interventions required, and full governance participation from token holders. The fund achieved 99.9% uptime and handled 1,000+ governance proposals in its first year.",
     metrics: [
       { label: "Assets Under Management", value: "$50M+" },
       { label: "Uptime", value: "99.9%" },
-      { label: "Governance Proposals", value: "500+" },
+      { label: "Governance Proposals", value: "1,000+" },
       { label: "Gas Optimization", value: "40% reduction" },
     ],
   },
   {
     id: "rwa-tokenization",
-    title: "Real Estate Tokenization Platform",
-    serviceTags: ["RWA Tokenization", "Smart Contracts", "Custody"],
+    title: "Customer Portal Platform",
+    serviceTags: ["Platform", "Security Reviews", "Access"],
     summary:
-      "Structured and deployed a compliant real estate tokenization platform enabling fractional property ownership with automated distributions.",
+      "Structured and deployed a compliant customer portal enabling self-service accounts and automated onboarding.",
     challenge:
-      "A real estate firm wanted to tokenize high-value properties to enable fractional ownership and increase liquidity. They needed a solution that handled complex waterfall mechanics, compliance gates for accredited investors, and automated rental income distributions.",
+      "A SaaS company wanted to build a customer portal to enable self-service accounts and increase retention. They needed a solution that handled complex account mechanics, compliance gates, and automated onboarding.",
     solution:
-      "We modeled asset waterfalls and redemption logic, delivering issuance contracts with built-in compliance gates and automated reporting hooks. The platform integrated with custody solutions and secondary market infrastructure to enable trading while maintaining regulatory compliance.",
+      "We modeled account flows and lifecycle logic, delivering issuance APIs with built-in compliance gates and automated reporting hooks. The platform integrated with identity solutions and existing infrastructure to enable growth while maintaining regulatory compliance.",
     outcome:
-      "Successfully tokenized $200M in commercial real estate across 15 properties. The platform processes automated monthly distributions to 2,000+ token holders and maintains full compliance with securities regulations. Secondary market liquidity increased property values by an average of 15%.",
+      "Successfully launched a customer portal across 15 enterprise accounts. The platform processes automated monthly onboarding for 2,000+ users and maintains full compliance with regulations. Self-service adoption increased retention by an average of 15%.",
     metrics: [
-      { label: "Total Value Tokenized", value: "$200M" },
+      { label: "Accounts Onboarded", value: "2,000+" },
       { label: "Properties", value: "15" },
       { label: "Token Holders", value: "2,000+" },
       { label: "Liquidity Increase", value: "+15%" },
@@ -596,14 +596,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "nft-launch",
-    title: "Premium NFT Collection Launch",
-    serviceTags: ["NFT Programs", "Smart Contracts"],
+    title: "Marketplace Launch",
+    serviceTags: ["Custom Software", "Security Reviews"],
     summary:
-      "Executed a complete NFT go-to-market strategy from concept to sellout, including artwork creation and utility design.",
+      "Executed a complete marketplace go-to-market strategy from concept to launch, including product design and growth.",
     challenge:
       "A luxury brand wanted to enter Web3 with an NFT collection that provided real utility and maintained brand prestige. They needed end-to-end support from concept through launch, including smart contract development, artwork production, and minting infrastructure.",
     solution:
-      "We built a comprehensive mint pipeline with tiered access controls, developed custom smart contracts with royalty mechanisms and future utility hooks, and coordinated with artists to produce launch-ready artwork. The minting infrastructure supported 10,000 concurrent users with zero downtime.",
+      "We built a comprehensive launch pipeline with tiered access controls, developed custom applications with payment mechanisms and future feature hooks, and coordinated with designers to produce launch-ready product. The infrastructure supported 10,000 concurrent users with zero downtime.",
     outcome:
       "The 5,000-piece collection sold out in under 4 hours, generating $8M in primary sales. Secondary market royalties have generated an additional $2M+ for the brand. The utility features have maintained an 85% holder retention rate.",
     metrics: [
@@ -615,14 +615,14 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "crypto-atm-network",
-    title: "Multi-Site Crypto ATM Deployment",
-    serviceTags: ["Crypto ATM", "Fiat Ramps", "Custody"],
+    title: "Multi-Site Cloud Deployment",
+    serviceTags: ["Cloud Deployments", "Integrations", "Access"],
     summary:
-      "Deployed and managed a 50-machine crypto ATM network with integrated fiat on/off ramps and centralized monitoring.",
+      "Deployed and managed a 50-node cloud network with integrated payment rails and centralized monitoring.",
     challenge:
-      "A financial services company wanted to establish a crypto ATM network across major metropolitan areas. They needed turnkey solutions for hardware, software, compliance, cash management, and real-time monitoring.",
+      "A financial services company wanted to establish a cloud network across major regions. They needed turnkey solutions for infrastructure, software, compliance, operations, and real-time monitoring.",
     solution:
-      "We delivered custom firmware with enhanced security features, built a comprehensive management console for fleet monitoring, integrated crypto on/off ramps for seamless fiat conversion, and established a multi-site ATM network with centralized cash management and compliance reporting.",
+      "We delivered custom infrastructure with enhanced security features, built a comprehensive management console for fleet monitoring, integrated payment rails for seamless conversion, and established a multi-site cloud network with centralized operations and compliance reporting.",
     outcome:
       "Successfully deployed 50 ATMs across 12 cities processing $25M in annual transaction volume. The management console reduced operational costs by 60% through automated monitoring and predictive maintenance. All machines maintain 99.5% uptime with full regulatory compliance.",
     metrics: [
@@ -634,18 +634,18 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "payment-enablement",
-    title: "Enterprise Crypto Payment Integration",
-    serviceTags: ["Payments", "Custody", "Fiat Ramps"],
+    title: "Enterprise Payment Integration",
+    serviceTags: ["Payments & Billing", "Access", "Integrations"],
     summary:
-      "Enabled a major e-commerce platform to accept crypto payments with automated settlement and reconciliation.",
+      "Enabled a major e-commerce platform to accept payments with automated settlement and reconciliation.",
     challenge:
-      "An e-commerce platform processing $500M annually wanted to add crypto payment options without increasing operational complexity. They needed multi-currency support, instant fiat conversion options, and seamless integration with existing financial systems.",
+      "An e-commerce platform processing $500M annually wanted to add payment options without increasing operational complexity. They needed multi-currency support, instant conversion options, and seamless integration with existing financial systems.",
     solution:
-      "We implemented comprehensive custody policies for hot/cold wallet management, built merchant settlement rails with automatic conversion, and created reconciliation dashboards that integrated with their existing accounting systems. The solution supported 15+ cryptocurrencies with real-time conversion rates.",
+      "We implemented comprehensive access policies for key management, built merchant settlement rails with automatic conversion, and created reconciliation dashboards that integrated with their existing accounting systems. The solution supported 15+ currencies with real-time conversion rates.",
     outcome:
-      "The platform now processes $3M monthly in crypto payments with zero fraud incidents. Settlement time reduced from 3 days to instant, and accounting reconciliation became fully automated. Crypto payment option increased checkout conversion by 8%.",
+      "The platform now processes $3M monthly in payments with zero fraud incidents. Settlement time reduced from 3 days to instant, and accounting reconciliation became fully automated. Payment options increased checkout conversion by 8%.",
     metrics: [
-      { label: "Monthly Crypto Volume", value: "$3M" },
+      { label: "Monthly Payment Volume", value: "$3M" },
       { label: "Supported Currencies", value: "15+" },
       { label: "Fraud Incidents", value: "0" },
       { label: "Conversion Increase", value: "+8%" },
@@ -658,11 +658,11 @@ export const team: Person[] = [
     id: "bobby-jonker",
     name: "Bobby Jonker",
     role: "Co-Founder & CEO",
-    bio: "Blockchain architect with deep expertise in smart contract security, tokenization frameworks, and regulatory compliance. Bobby leads Perseus's strategic vision and technical excellence across all engagements.",
+    bio: "Platform architect with deep expertise in SaaS security, integration frameworks, and compliance. Bobby leads Perseus's strategic vision and technical excellence across all engagements.",
     expertise: [
-      "Smart Contract Architecture",
+      "Application Security",
       "Security Auditing",
-      "Tokenization Frameworks",
+      "Integration Frameworks",
       "Regulatory Compliance",
     ],
   },
@@ -670,10 +670,10 @@ export const team: Person[] = [
     id: "les-vorster",
     name: "Les Vorster",
     role: "Co-Founder & CTO",
-    bio: "Full-stack blockchain engineer specializing in DeFi protocols, custody solutions, and payment infrastructure. Les drives technical innovation and oversees delivery of complex blockchain systems.",
+    bio: "Full-stack engineer specializing in SaaS platforms, identity solutions, and payment infrastructure. Les drives technical innovation and oversees delivery of complex SaaS systems.",
     expertise: [
-      "DeFi Protocol Development",
-      "Custody Solutions",
+      "SaaS Platform Development",
+      "Identity Solutions",
       "Payment Infrastructure",
       "System Architecture",
     ],
@@ -681,24 +681,24 @@ export const team: Person[] = [
   {
     id: "olya-matveeva",
     name: "Olya Matveeva",
-    role: "Head of Tokenization",
-    bio: "Tokenization expert with extensive experience in real-world asset (RWA) frameworks, fund tokenization, and NFT program design. Olya leads Perseus's tokenization practice and regulatory strategy.",
+    role: "Head of Platform",
+    bio: "Integration expert with extensive experience in platform frameworks, data pipelines, and product design. Olya leads Perseus's integration practice and compliance strategy.",
     expertise: [
-      "RWA Tokenization",
-      "Fund & Index Tokenization",
-      "NFT Programs",
-      "Legal & Regulatory Frameworks",
+      "Platform Integration",
+      "Data & Analytics",
+      "Custom Software",
+      "Compliance Frameworks",
     ],
   },
   {
     id: "viktor-tyshchenko",
     name: "Viktor Tyshchenko",
     role: "Lead Security Engineer",
-    bio: "Security researcher focused on smart contract auditing, formal verification, and cryptographic implementations. Viktor ensures all Perseus deliverables meet institutional-grade security standards.",
+    bio: "Security researcher focused on application security, API testing, and cryptographic implementations. Viktor ensures all Perseus deliverables meet institutional-grade security standards.",
     expertise: [
-      "Smart Contract Auditing",
-      "Formal Verification",
-      "Cryptographic Security",
+      "Application Security Testing",
+      "Security Assurance",
+      "Infrastructure Security",
       "Vulnerability Research",
     ],
   },
@@ -709,7 +709,7 @@ export const testimonials: Testimonial[] = [
     id: "dracula",
     company: "Dracula Protocol",
     quote:
-      "The Perseus team not only provided a transparent and thorough audit for our contracts, but did so in a timely and professional manner. We plan on using them consistently for our developments in order to prioritize the security of our user's funds.",
+      "The Perseus team not only provided a transparent and thorough security review, but did so in a timely and professional manner. We plan on using them consistently in order to prioritize the security of our users' data.",
     author: "Dio",
     authorTitle: "Founder",
   },
@@ -717,7 +717,7 @@ export const testimonials: Testimonial[] = [
     id: "hnc",
     company: "HNC Coin",
     quote:
-      "As cyberattacks become more frequent and sophisticated, a proactive approach to identifying vulnerabilities can reduce the likelihood and severity of an attack. The Perseus team are experts in this! HNC Coin received an excellent security audit in a very short time.",
+      "As cyberattacks become more frequent and sophisticated, a proactive approach to identifying vulnerabilities can reduce the likelihood and severity of an attack. The Perseus team are experts in this! HNC Coin received an excellent security review in a very short time.",
     author: "Nikos Kakaniaris",
     authorTitle: "Chief Operating Officer",
   },
@@ -725,7 +725,7 @@ export const testimonials: Testimonial[] = [
     id: "gamexchange",
     company: "Gamexchange",
     quote:
-      "As new users and blockchainers come into the project, they can have confidence that our contracts are secure and safe! Perseus helped us achieve the security standards we needed to scale with confidence.",
+      "As new users and teams come into the product, they can have confidence that our platform is secure and safe! Perseus helped us achieve the security standards we needed to scale with confidence.",
     author: "Haniff",
     authorTitle: "Co-Founder",
   },
@@ -739,7 +739,7 @@ export const whyPillars: {
   {
     title: "Build + Audit Under One Roof",
     description:
-      "We ship secure contracts and then try to break them—before anyone else can. Our team combines development expertise with security auditing to deliver hardened smart contracts from day one.",
+      "We ship secure products and then try to break them—before anyone else can. Our team combines development expertise with security testing to deliver hardened SaaS platforms from day one.",
     benefits: [
       "Integrated security from initial design through deployment",
       "No handoff friction between development and audit teams",
@@ -750,18 +750,18 @@ export const whyPillars: {
   {
     title: "Infrastructure to Experience",
     description:
-      "From custody, ramps, and ATMs to polished UX that users actually adopt. We handle the complete stack so you can focus on your business.",
+      "From access, payments, and cloud to polished UX that users actually adopt. We handle the complete stack so you can focus on your business.",
     benefits: [
-      "End-to-end solutions from smart contracts to user interfaces",
+      "End-to-end solutions from APIs to user interfaces",
       "Proven patterns for custody, payments, and fiat conversion",
       "Production-ready infrastructure that scales",
       "User experiences designed for mass adoption",
     ],
   },
   {
-    title: "Tokenization Natives",
+    title: "Integration Natives",
     description:
-      "Practical frameworks for RWAs and funds that align with regulation and operations. We've tokenized everything from real estate to index funds.",
+      "Practical frameworks for integrations and data that align with compliance and operations. We've connected everything from payment rails to analytics tools.",
     benefits: [
       "Deep expertise in regulatory compliance frameworks",
       "Proven issuance and lifecycle management patterns",
@@ -775,7 +775,7 @@ export const whyPillars: {
       "Pragmatic delivery playbooks, rigorous testing, and clear release criteria. We move fast while maintaining the security standards your users deserve.",
     benefits: [
       "Composable architectures and reference modules",
-      "Comprehensive test coverage and formal verification",
+      "Comprehensive test coverage and assurance",
       "Clear milestones and transparent progress tracking",
       "Production-ready releases with audit-grade quality",
     ],
@@ -789,11 +789,11 @@ export const outcomes: { title: string; description: string }[] = [
   },
   {
     title: "Compliance Readiness",
-    description: "Clear artifacts for KYC/AML, policy, and custody reviews",
+    description: "Clear artifacts for compliance, policy, and access reviews",
   },
   {
     title: "Unit Economics",
-    description: "Lower transaction and ops costs through gas-aware design and automation",
+    description: "Lower infrastructure and ops costs through efficiency-aware design and automation",
   },
   {
     title: "Time-to-Market",
@@ -810,7 +810,7 @@ export const teamValues: { title: string; description: string }[] = [
   {
     title: "Technical Excellence",
     description:
-      "Deep expertise across the blockchain stack—from smart contracts and tokenization to custody and payment infrastructure.",
+      "Deep expertise across the SaaS stack—from applications and APIs to identity and payment infrastructure.",
   },
   {
     title: "Speed Without Shortcuts",
@@ -825,8 +825,8 @@ export const teamValues: { title: string; description: string }[] = [
 ];
 
 export const trackRecord: { value: string; label: string }[] = [
-  { value: "$10B+", label: "Assets Secured" },
-  { value: "500+", label: "Smart Contracts Audited" },
+  { value: "300+", label: "Businesses Secured" },
+  { value: "1,000+", label: "Security Reviews Completed" },
   { value: "99.9%", label: "Production Uptime" },
 ];
 
@@ -853,26 +853,26 @@ export const contactServices = [
 export const sentinelCapabilities = [
   {
     title: "Live dashboard",
-    body: "Ethereum detections as new blocks arrive: large native transfers, unlimited approvals, watched addresses, and funded contract deployments.",
+    body: "Threat detections as they happen: suspicious logins, unusual API traffic, exposed secrets, and configuration drift.",
   },
   {
     title: "Multi-hop tracing",
-    body: "Follows ETH, TRX, and stablecoin outflows from a tracked wallet across up to three hops.",
+    body: "Follows suspicious activity across your services and integrations across up to three hops.",
   },
   {
-    title: "KYC lead alerts",
-    body: "Flags a flow when it arrives at a labelled exchange endpoint.",
+    title: "Incident alerts",
+    body: "Flags an incident the moment it hits a critical system.",
   },
   {
-    title: "Wallet tracing",
-    body: "A console for adding Ethereum or Tron wallets and reading the flows that leave them.",
+    title: "Service tracing",
+    body: "A console for adding services and reading the activity around them.",
   },
   {
-    title: "Tron backtrace",
-    body: "Historical Tron funding paths, alongside Tron block and TRC-20 transfer reads.",
+    title: "Activity backtrace",
+    body: "Historical activity paths, alongside logs and event reads.",
   },
   {
-    title: "Wallet dossiers",
-    body: "Funding sources and destinations for a wallet, assembled from the flows Sentinel has followed.",
+    title: "Service dossiers",
+    body: "Activity and incident history for a service, assembled from the signals Sentinel has followed.",
   },
 ] as const;

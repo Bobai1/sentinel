@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/perseus/metadata";
 export const metadata = pageMetadata({
   title: "Team — Perseus",
   description:
-    "Bobby Jonker, Les Vorster, Olya Matveeva, and Viktor Tyshchenko. Blockchain security, tokenization, custody, and infrastructure.",
+    "Bobby Jonker, Les Vorster, Olya Matveeva, and Viktor Tyshchenko. SaaS security, integrations, identity, and infrastructure.",
   path: "/team",
 });
 
@@ -19,17 +19,17 @@ export default function TeamPage() {
             Security-minded people, the same firm.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Perseus is a blockchain consulting firm that combines deep technical expertise with
+            Perseus is a SaaS security consulting firm that combines deep technical expertise with
             industry experience to deliver secure, scalable solutions. We excel in creating
             production-ready systems, forging strategic partnerships, and pushing the boundaries
-            of blockchain technology.
+            of modern software.
           </p>
         </div>
       </header>
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <h2 className="text-3xl font-semibold tracking-tight">What we bring to the table</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Our team delivers end-to-end blockchain solutions with a focus on security, compliance,
+          Our team delivers end-to-end SaaS solutions with a focus on security, compliance,
           and user adoption.
         </p>
         <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -45,7 +45,7 @@ export default function TeamPage() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
           <h2 className="text-3xl font-semibold tracking-tight">Meet the team</h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Passionate experts committed to transforming blockchain technology and driving
+            Passionate experts committed to advancing SaaS security and driving
             adoption at scale.
           </p>
           <ul className="mt-10 divide-y divide-line border-y border-line">
@@ -77,8 +77,7 @@ export default function TeamPage() {
           <div className="mt-12">
             <h2 className="text-2xl font-semibold">Ready to work together?</h2>
             <p className="mt-3 max-w-2xl text-muted">
-              Let&apos;s discuss how Perseus can help you build secure, scalable blockchain solutions
-              that drive real business value.
+              Let&apos;s discuss how Perseus can help you build secure, scalable SaaS products that drive real business value.
             </p>
             <Link href="/contact" className="btn btn-primary mt-6">
               Contact us

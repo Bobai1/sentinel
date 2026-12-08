@@ -92,7 +92,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               Start your project
             </Link>
             <p className="max-w-md self-center text-sm text-muted">
-              Ready to build your own success story? Let&apos;s discuss your blockchain project.
+              Ready to build your own success story? Let&apos;s discuss your SaaS project.
             </p>
           </div>
         </div>

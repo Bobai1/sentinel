@@ -15,7 +15,7 @@ const orgLd = {
   url: host + "/",
   logo: host + "/logo.png",
   description:
-    "Blockchain security and consulting: smart contract audits, security reviews, incident response, and monitoring.",
+    "SaaS security and consulting: security audits, reviews, incident response, and monitoring.",
   email: "security@perseus.ltd",
   sameAs: [
     "https://x.com/PerseusLtdSec",
@@ -44,11 +44,11 @@ const siteLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Perseus — Blockchain security for systems that hold value",
+    default: "Perseus — SaaS security for teams that ship",
     template: "%s",
   },
   description:
-    "Perseus is a blockchain security and consulting firm. Smart contract audits, security reviews and penetration testing of web3 and web2 systems, incident response, and ongoing monitoring.",
+    "Perseus is a SaaS security and consulting firm. Security audits, penetration testing, incident response, and ongoing monitoring for SaaS businesses.",
   applicationName: "Perseus",
   openGraph: {
     type: "website",

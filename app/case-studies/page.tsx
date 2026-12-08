@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/perseus/metadata";
 export const metadata = pageMetadata({
   title: "Case studies — Perseus",
   description:
-    "Selected workstreams: on-chain funds, real-estate tokenization, NFT launches, crypto ATM networks, and enterprise crypto payments.",
+    "Selected workstreams: analytics platforms, customer portals, marketplace launches, cloud deployments, and enterprise payments.",
   path: "/case-studies",
 });
 
@@ -18,7 +18,7 @@ export default function CaseStudiesPage() {
       <PageHeader
         kicker="Selected workstreams"
         title="Real results from real projects."
-        lede="See how we help teams build secure, scalable blockchain solutions. These are delivery engagements from the broader practice — the figures below are the ones already published for each project."
+        lede="See how we help teams build secure, scalable SaaS products. These are delivery engagements from the broader practice — the figures below are the ones already published for each project."
       />
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <article className="grid items-center gap-8 border-b border-line pb-12 lg:grid-cols-2">

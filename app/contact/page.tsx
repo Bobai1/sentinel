@@ -33,8 +33,7 @@ export default function ContactPage() {
           <p className="kicker">Contact</p>
           <h1 className="display mt-4 text-4xl sm:text-5xl">Let&apos;s build something secure.</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">
-            Ready to start your blockchain project? Tell us about your needs and we&apos;ll be in
-            touch within 24 hours.
+            Ready to start your SaaS project? Tell us about your needs and we&apos;ll be in touch within 24 hours.
           </p>
         </div>
       </header>

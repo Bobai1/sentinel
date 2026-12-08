@@ -120,7 +120,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <span className="font-semibold">Perseus</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Blockchain security and consulting. Audits, reviews, incident response, and the
+              SaaS security and consulting. Audits, reviews, incident response, and the
               systems work that sits beside them.
             </p>
           </div>
@@ -129,7 +129,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link className="text-muted no-underline hover:text-text" href="/services/smart-contract-audits">
-                  Smart contract audits
+                  SaaS security audits
                 </Link>
               </li>
               <li>

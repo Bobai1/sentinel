@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/perseus/metadata";
 export const metadata = pageMetadata({
   title: "Why Perseus — security, delivery, and the record behind both",
   description:
-    "Why teams choose Perseus: build and audit under one roof, infrastructure to experience, tokenization, and speed without shortcuts.",
+    "Why teams choose Perseus: build and secure under one roof, infrastructure to experience, integrations, and speed without shortcuts.",
   path: "/why-perseus",
 });
 
@@ -16,8 +16,8 @@ export default function WhyPage() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <p className="kicker">Why teams choose Perseus</p>
           <h1 className="display mt-4 max-w-3xl text-4xl sm:text-5xl">
-            We deliver more than code—we deliver secure, compliant, production-ready blockchain
-            solutions that scale.
+            We deliver more than code—we deliver secure, compliant, production-ready SaaS
+            products that scale.
           </h1>
         </div>
       </header>
@@ -71,7 +71,7 @@ export default function WhyPage() {
             ))}
           </dl>
           <p className="mx-auto mt-8 max-w-2xl text-muted">
-            We&apos;ve helped leading blockchain projects launch securely and scale successfully.
+            We&apos;ve helped leading SaaS businesses launch securely and scale successfully.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/case-studies" className="btn btn-primary">

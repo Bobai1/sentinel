@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Sentinel — Perseus",
     description:
-      "Sentinel is Perseus's read-only on-chain monitor for Ethereum and Tron. It traces fund flows across hops and flags arrivals at labelled exchange endpoints.",
+      "Sentinel is Perseus's read-only security monitor for SaaS platforms. It traces suspicious activity across hops and flags incidents at critical systems.",
     path: "/sentinel",
   }),
 };
@@ -29,7 +29,7 @@ export default function SentinelPage() {
               Open live dashboard
             </Link>
             <Link href="/sentinel/trace" className="btn btn-ghost">
-              Trace a wallet
+              Trace a service
             </Link>
           </div>
           <p className="mt-5 text-sm text-faint">

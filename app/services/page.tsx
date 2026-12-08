@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/perseus/metadata";
 export const metadata = pageMetadata({
   title: "Security services — Perseus",
   description:
-    "Smart contract audits, security reviews and penetration testing, incident response, and monitoring. Tokenization, custody, payments, and infrastructure are also offered.",
+    "SaaS security audits, security reviews and penetration testing, incident response, and monitoring. Integrations, identity, payments, and infrastructure are also offered.",
   path: "/services",
 });
 
@@ -16,7 +16,7 @@ export default function ServicesPage() {
       <PageHeader
         kicker="Services"
         title="Security first. The rest of the stack, still here."
-        lede="The practice leads with audits, reviews, incident response, and monitoring. Design and deployment work — tokenization, custody, payments, ramps, ATMs — is offered alongside it."
+        lede="The practice leads with audits, reviews, incident response, and monitoring. Design and deployment work — integrations, identity, payments, and cloud — is offered alongside it."
       />
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <h2 className="text-sm font-semibold tracking-wide text-accent">Security practice</h2>
@@ -57,7 +57,7 @@ export default function ServicesPage() {
         <div id="also-offered" className="mt-20 scroll-mt-24">
           <h2 className="display text-3xl">Also offered</h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Comprehensive blockchain consulting services from smart contract development to
+            Comprehensive SaaS security services from application development to
             complete infrastructure deployment.
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">

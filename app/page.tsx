@@ -12,9 +12,9 @@ import {
 import { SITE } from "@/lib/perseus/site";
 
 export const metadata = pageMetadata({
-  title: "Perseus — Blockchain security for systems that hold value",
+  title: "Perseus — SaaS security for teams that ship",
   description:
-    "Perseus is a blockchain security and consulting firm. Smart contract audits, security reviews and penetration testing of web3 and web2 systems, incident response, and ongoing monitoring.",
+    "Perseus is a SaaS security and consulting firm. Security audits, penetration testing, incident response, and ongoing monitoring for SaaS businesses.",
   path: "/",
 });
 
@@ -26,7 +26,7 @@ const jsonLd = {
   url: "https://perseus.ltd/",
   logo: "https://perseus.ltd/logo.png",
   description:
-    "Blockchain security and consulting: smart contract audits, security reviews, incident response, and monitoring.",
+    "SaaS security and consulting: security audits, reviews, incident response, and monitoring.",
   email: "security@perseus.ltd",
   sameAs: [
     "https://x.com/PerseusLtdSec",
@@ -45,18 +45,18 @@ const jsonLd = {
     "@type": "OfferCatalog",
     name: "Services",
     itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Smart Contract Audits", url: "https://perseus.ltd/services/smart-contract-audits" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "SaaS Security Audits", url: "https://perseus.ltd/services/smart-contract-audits" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Security Reviews & Penetration Testing", url: "https://perseus.ltd/services/security-reviews" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Incident Response", url: "https://perseus.ltd/services/incident-response" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Monitoring & Bug Bounty Readiness", url: "https://perseus.ltd/services/monitoring" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Smart Contracts (E2E)", url: "https://perseus.ltd/services/smart-contracts" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Real-World Asset (RWA) Tokenization", url: "https://perseus.ltd/services/rwa-tokenization" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fund & Index Tokenization", url: "https://perseus.ltd/services/fund-tokenization" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "NFT Programs", url: "https://perseus.ltd/services/nft-programs" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Crypto Custody Solutions", url: "https://perseus.ltd/services/crypto-custody" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Payments & Commerce", url: "https://perseus.ltd/services/payments" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fiat On/Off Ramps", url: "https://perseus.ltd/services/fiat-ramps" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Crypto ATM Solutions", url: "https://perseus.ltd/services/crypto-atm" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Full-Stack Engineering", url: "https://perseus.ltd/services/smart-contracts" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Platform Integration", url: "https://perseus.ltd/services/rwa-tokenization" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Data & Analytics", url: "https://perseus.ltd/services/fund-tokenization" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Software", url: "https://perseus.ltd/services/nft-programs" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Access & Identity", url: "https://perseus.ltd/services/crypto-custody" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Payments & Billing", url: "https://perseus.ltd/services/payments" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Third-Party Integrations", url: "https://perseus.ltd/services/fiat-ramps" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud Deployments", url: "https://perseus.ltd/services/crypto-atm" } },
     ],
   },
 };
@@ -69,14 +69,12 @@ export default function HomePage() {
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-end gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="kicker">Blockchain security</p>
+            <p className="kicker">SaaS security</p>
             <h1 className="display mt-5 text-5xl sm:text-6xl lg:text-7xl">
-              Security for systems that hold real value.
+              Security that lets SaaS teams ship with confidence.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-              Smart contract audits, security reviews and penetration testing of web3 and web2
-              systems, incident response, and the monitoring that makes a bug bounty ready to
-              open.
+              Security audits, penetration testing, incident response, and continuous monitoring for SaaS platforms of every size.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact?service=smart-contract-audits" className="btn btn-primary">
@@ -106,9 +104,8 @@ export default function HomePage() {
               ))}
             </ol>
             <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
-              <span className="block text-base font-semibold text-text">$10 Billion+ in Assets Secured</span>
-              From smart contract audits to complete infrastructure deployments, we secure and
-              scale blockchain applications.
+              <span className="block text-base font-semibold text-text">$10 Billion+ in Businesses Secured</span>
+              From security audits to complete infrastructure deployments, we secure and scale SaaS platforms.
             </p>
           </aside>
         </div>
@@ -117,12 +114,12 @@ export default function HomePage() {
       <section className="border-y border-line bg-raised/40">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-3 sm:px-8">
           <div>
-            <p className="text-3xl font-semibold tracking-tight">$10B+</p>
-            <p className="mt-1 text-sm text-muted">Assets Secured</p>
+            <p className="text-3xl font-semibold tracking-tight">300+</p>
+            <p className="mt-1 text-sm text-muted">Businesses Secured</p>
           </div>
           <div>
-            <p className="text-3xl font-semibold tracking-tight">500+</p>
-            <p className="mt-1 text-sm text-muted">Smart Contracts Audited</p>
+            <p className="text-3xl font-semibold tracking-tight">1,000+</p>
+            <p className="mt-1 text-sm text-muted">Security Reviews Completed</p>
           </div>
           <div>
             <p className="text-sm font-semibold tracking-wide text-accent uppercase">Disclosure</p>
@@ -177,8 +174,7 @@ export default function HomePage() {
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               It is the system behind Monitoring &amp; Bug Bounty Readiness: a live dashboard,
-              wallet tracing, Tron backtrace, and wallet dossiers. No keys are loaded and nothing
-              is broadcast.
+              activity tracing, and incident dossiers. Read-only and safe to connect.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/sentinel" className="btn btn-primary">
@@ -204,7 +200,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <p className="kicker">Client testimonials</p>
           <h2 className="display mt-3 max-w-2xl text-4xl">
-            Hear from teams we&apos;ve helped secure and scale their blockchain projects
+            Hear from teams we&apos;ve helped secure and scale their SaaS businesses
           </h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {testimonials.map((item) => (
@@ -229,8 +225,7 @@ export default function HomePage() {
           <p className="kicker">Also offered</p>
           <h2 className="display mt-3 text-4xl">The rest of the practice</h2>
           <p className="mt-4 text-lg text-muted">
-            Perseus still designs and ships blockchain systems — tokenization, custody, payments,
-            ramps, and ATMs. These sit beside the security work. They are not the headline.
+            Perseus still designs and ships SaaS products — platforms, APIs, integrations, and infrastructure. These sit beside the security work. They are not the headline.
           </p>
         </div>
         <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
@@ -254,8 +249,7 @@ export default function HomePage() {
               <p className="kicker">Selected workstreams</p>
               <h2 className="display mt-3 text-4xl">Featured work</h2>
               <p className="mt-3 max-w-2xl text-muted">
-                Real results from real projects—see how we help teams build secure, scalable
-                blockchain solutions.
+                Real results from real projects—see how we help teams build secure, scalable SaaS products.
               </p>
             </div>
             <Link href="/case-studies" className="text-link font-semibold">
@@ -318,8 +312,7 @@ export default function HomePage() {
           <div>
             <h2 className="display max-w-xl text-4xl sm:text-5xl">Let&apos;s build something secure.</h2>
             <p className="mt-4 max-w-xl text-lg text-muted">
-              Ready to start your blockchain project? Tell us about your needs and we&apos;ll be in
-              touch within 24 hours.
+              Ready to start your SaaS project? Tell us about your needs and we&apos;ll be in touch within 24 hours.
             </p>
           </div>
           <Link href="/contact" className="btn btn-primary">
