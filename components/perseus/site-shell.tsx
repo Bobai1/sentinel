@@ -9,6 +9,7 @@ import { SITE } from "@/lib/perseus/site";
 const links = [
   { href: "/about", label: "About" },
   { href: "/sentinel", label: "Sentinel" },
+  { href: "/compliance", label: "Compliance" },
   { href: "/hackenomics", label: "Hackenomics" },
   { href: "/research", label: "Research" },
   { href: "/security", label: "Disclosure" },

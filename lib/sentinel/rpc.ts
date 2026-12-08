@@ -98,3 +98,13 @@ export function getTransferLogs(hexNumber: string) {
     25000,
   );
 }
+
+
+/** Fetch event logs for a specific contract + topic over a block range. */
+export function getLogsByTopic(fromBlock: string, toBlock: string, address: string, topic: string) {
+  return rpc<RpcLog[]>(
+    "eth_getLogs",
+    [{ fromBlock, toBlock, address, topics: [topic] }],
+    25000,
+  );
+}
