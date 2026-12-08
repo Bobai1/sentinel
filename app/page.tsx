@@ -80,7 +80,7 @@ export default function HomePage() {
               <Link href="/contact?service=smart-contract-audits" className="btn btn-primary">
                 Request an audit
               </Link>
-              <Link href="/services" className="btn btn-ghost">
+              <Link href="/about#services" className="btn btn-ghost">
                 View security services
               </Link>
             </div>
@@ -138,7 +138,7 @@ export default function HomePage() {
             <p className="kicker">Security services</p>
             <h2 className="display mt-3 text-4xl">What we lead with</h2>
           </div>
-          <Link href="/services" className="text-link font-semibold">
+          <Link href="/about#services" className="text-link font-semibold">
             All services
           </Link>
         </div>
@@ -252,7 +252,7 @@ export default function HomePage() {
                 Real results from real projects—see how we help teams build secure, scalable SaaS products.
               </p>
             </div>
-            <Link href="/case-studies" className="text-link font-semibold">
+            <Link href="/about#work" className="text-link font-semibold">
               View all case studies
             </Link>
           </div>

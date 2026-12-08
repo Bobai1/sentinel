@@ -7,10 +7,7 @@ import { Logo } from "./mark";
 import { SITE } from "@/lib/perseus/site";
 
 const links = [
-  { href: "/services", label: "Services" },
-  { href: "/case-studies", label: "Work" },
-  { href: "/team", label: "Team" },
-  { href: "/why-perseus", label: "Why Perseus" },
+  { href: "/about", label: "About" },
   { href: "/sentinel", label: "Sentinel" },
   { href: "/hackenomics", label: "Hackenomics" },
   { href: "/research", label: "Research" },
@@ -128,23 +125,23 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <h2 className="text-sm font-semibold">Security practice</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link className="text-muted no-underline hover:text-text" href="/services/smart-contract-audits">
-                  SaaS security audits
+                <Link className="text-muted no-underline hover:text-text" href="/about#services">
+                  Security services
                 </Link>
               </li>
               <li>
-                <Link className="text-muted no-underline hover:text-text" href="/services/security-reviews">
-                  Reviews &amp; pentesting
+                <Link className="text-muted no-underline hover:text-text" href="/about#work">
+                  Selected work
                 </Link>
               </li>
               <li>
-                <Link className="text-muted no-underline hover:text-text" href="/services/incident-response">
-                  Incident response
+                <Link className="text-muted no-underline hover:text-text" href="/about#team">
+                  The team
                 </Link>
               </li>
               <li>
-                <Link className="text-muted no-underline hover:text-text" href="/services/monitoring">
-                  Monitoring &amp; bounty readiness
+                <Link className="text-muted no-underline hover:text-text" href="/about#why">
+                  Why Perseus
                 </Link>
               </li>
               <li>
