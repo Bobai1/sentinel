@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07090d">
+<title>Perseus — code security, hack intelligence and pentests</title>
+<meta name="description" content="Perseus scans your repositories for vulnerable dependencies, leaked secrets, risky code and infrastructure mistakes, backed by a verified database of real hacks and by human audits and pentests.">
+<link rel="icon" href="/preview/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/preview.css?v=2">
+<script src="/preview/preview.js?v=2" defer></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 719.7 1000" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M294.5 207.7Q277.5 207.4 261.2 210.9Q244.9 214.3 229.8 221.4Q214.7 228.4 201.1 238.7Q187.6 249 176.5 262Q165.3 275 157.3 290Q149.3 305.1 145.3 321.3Q141.2 337.6 140.3 354.5Q139.4 371.4 139.3 388.4Q139.1 405.5 139.1 422.7Q139 439.9 139 457Q139 474.2 139 491.4Q139.1 508.7 139.1 525.9Q139.1 543 139.1 560.2Q139.1 577.4 139 594.5Q139 611.6 139.3 628.6Q139.6 645.5 140.9 662.3Q142.1 679.1 145.1 695.7Q148.1 712.2 153.2 728.4Q158.2 744.5 165.3 760Q172.3 775.5 181.2 790Q190.1 804.5 200.7 817.8Q211.3 831.1 223.3 843Q235.4 854.9 248.8 865.4Q262.2 875.8 276.6 884.7Q291.1 893.5 306.4 900.7Q321.8 907.8 337.8 913.2Q353.8 918.5 370.2 921.9Q386.7 925.4 403.4 926.8Q420.1 928.2 436.9 927.5Q453.7 926.9 470.3 924.3Q486.9 921.6 503.1 917.1Q519.3 912.5 534.9 906.1Q550.6 899.7 565.4 891.5Q580.2 883.4 594 873.5Q607.8 863.6 620.4 852Q633 840.5 644.2 827.4Q655.3 814.4 664.8 800.3Q674.2 786.1 681.8 771.1Q689.4 756 694.9 740.4Q700.4 724.9 704.5 708.5Q708.7 692.2 711.8 674.9Q715 657.6 710.1 642.7Q705.2 627.7 692.5 627.6Q679.7 627.5 675.8 644.2Q671.8 660.9 669.3 677.5Q666.9 694.1 662.5 710.2Q658.1 726.2 651.2 741.6Q644.3 757 635.2 771.4Q626.1 785.8 615.1 798.8Q604 811.8 591.3 823.1Q578.6 834.4 564.6 843.9Q550.5 853.4 535.3 860.9Q520.1 868.5 504.1 874Q488.2 879.5 471.6 882.8Q455.1 886.1 438.3 887Q421.6 888 404.8 886.5Q388.1 885.1 371.7 881.1Q355.3 877.1 339.5 870.9Q323.7 864.6 308.7 856.3Q293.8 847.9 280.1 837.7Q266.4 827.5 254.2 815.7Q242 803.8 231.5 790.5Q221.1 777.3 212.7 762.8Q204.4 748.3 198.3 732.9Q192.3 717.4 188.4 701.2Q184.5 684.9 182.4 668.1Q180.3 651.3 179.4 634.1Q178.6 616.9 178.6 599.6Q178.6 582.2 179 564.8Q179.3 547.4 179.7 530.3Q180 513.1 180 496.2Q180 479.3 179.7 462.4Q179.5 445.6 179.1 428.4Q178.8 411.3 178.8 393.8Q178.7 376.3 180.4 359.3Q182 342.2 186.8 326.4Q191.6 310.6 200.9 297Q210.3 283.4 223.7 272.9Q237.1 262.5 252.9 256.1Q268.8 249.8 285.6 248.4Q302.5 247.1 318.8 251.2Q335.1 255.4 349.6 264.3Q364.1 273.2 375.5 285.6Q386.8 298.1 393.8 313Q400.8 327.9 403.5 344.5Q406.2 361 406.4 378.3Q406.6 395.6 406 413.1Q405.5 430.5 405.4 447.6Q405.4 464.7 405.6 481.6Q405.9 498.6 406.1 515.7Q406.3 532.8 406.1 550.2Q406 567.5 405.6 584.5Q405.3 601.4 407 618.8Q408.8 636.2 422.6 640.4Q436.4 644.6 441.6 630Q446.7 615.3 447.2 597.8Q447.8 580.3 447.7 563.4Q447.7 546.4 447.3 529.3Q446.9 512.2 446.5 495Q446.2 477.8 446.4 460.6Q446.7 443.4 447.4 426.1Q448.2 408.9 448.4 391.9Q448.5 374.8 446.9 357.9Q445.2 341.1 440.8 324.7Q436.4 308.3 429.2 293.1Q421.9 278 411.8 264.7Q401.7 251.5 388.7 241Q375.7 230.5 360.3 223.1Q344.9 215.8 328.2 211.9Q311.4 208 294.5 207.7Z M301.1 72.9Q284.3 72.4 267.6 73.9Q250.9 75.4 234.4 78.9Q217.9 82.5 201.9 87.9Q185.9 93.3 170.6 100.6Q155.2 107.8 140.8 116.8Q126.4 125.8 113.2 136.4Q99.9 147 88 159.1Q76.1 171.2 65.8 184.8Q55.4 198.4 46.8 213.1Q38.2 227.8 31.3 243.2Q24.5 258.7 19.5 274.5Q14.4 290.3 11.3 306.6Q8.1 322.8 6.9 340.9Q5.7 359 16.1 368.3Q26.5 377.6 36.1 368.8Q45.7 359.9 47.4 342.1Q49.1 324.2 52.4 307.4Q55.6 290.6 61.4 275.2Q67.3 259.9 75.3 245.1Q83.3 230.4 93.3 216.6Q103.2 202.8 114.9 190.3Q126.7 177.9 139.9 167.3Q153.2 156.6 167.8 148Q182.4 139.4 198 132.9Q213.6 126.3 229.9 122Q246.3 117.7 263 115.5Q279.7 113.4 296.6 113.6Q313.4 113.7 330.1 116.2Q346.7 118.7 362.8 123.6Q379 128.4 394.3 135.6Q409.7 142.7 424 151.9Q438.3 161 451.3 172Q464.3 183 475.8 195.5Q487.2 208.1 496.8 222Q506.4 235.9 513.9 251Q521.4 266 526.6 282Q531.8 297.9 534.6 314.5Q537.4 331.2 538.5 348.2Q539.7 365.2 539.9 382.4Q540.1 399.6 540 416.8Q540 433.9 539.9 451Q539.8 468.1 539.7 485.3Q539.6 502.4 539.6 519.5Q539.6 536.7 539.7 553.9Q539.8 571.1 539.9 588.3Q539.9 605.5 539.8 622.6Q539.6 639.8 537.3 656.4Q535 673 527.9 688.3Q520.8 703.6 509.4 716.1Q498 728.7 483.3 737.1Q468.6 745.6 452.2 749.6Q435.8 753.5 419 752.6Q402.3 751.7 386.8 745.6Q371.2 739.6 358.1 729.1Q344.9 718.5 335.1 704.7Q325.3 690.8 319.9 674.8Q314.4 658.8 313.6 641.8Q312.7 624.8 313.2 607.7Q313.8 590.5 313.6 573.4Q313.5 556.3 313.3 539.1Q313.1 521.9 313.1 504.6Q313 487.3 313.2 470.2Q313.3 453.1 313.5 436.3Q313.7 419.4 313.5 401.6Q313.3 383.8 307.2 370Q301.2 356.1 288.2 361.8Q275.2 367.5 273.7 384.2Q272.3 400.9 273 419Q273.7 437.1 273.2 453.9Q272.7 470.7 272.7 487.6Q272.7 504.5 273 521.6Q273.4 538.7 273.5 556Q273.6 573.3 273.1 590.7Q272.6 608.1 272.6 625.3Q272.6 642.5 274.6 659.1Q276.7 675.7 282.3 691.4Q287.8 707.2 296.9 721.4Q306 735.6 318 747.7Q330 759.8 344.2 769.1Q358.4 778.4 374.1 784.3Q389.8 790.2 406.4 792.5Q422.9 794.8 439.6 793.3Q456.3 791.9 472.5 786.6Q488.7 781.3 503.6 772.5Q518.4 763.7 531.1 752.1Q543.7 740.5 553.3 726.6Q562.8 712.8 568.4 697.3Q574.1 681.9 576.5 665.4Q578.9 648.9 579.4 631.7Q579.9 614.6 579.9 597.3Q579.9 580 580 562.7Q580 545.4 580.2 528.2Q580.3 511 580.4 493.8Q580.5 476.6 580.6 459.5Q580.6 442.4 580.5 425.3Q580.4 408.2 580.1 391.2Q579.7 374.1 578.9 357.1Q578.2 340.2 576.3 323.4Q574.5 306.6 571 290.3Q567.5 273.9 561.7 258Q555.9 242.2 548 227.1Q540.1 212.1 530.4 198Q520.6 184 509.2 171.2Q497.8 158.4 485 147.1Q472.3 135.8 458.3 126Q444.4 116.3 429.6 108.2Q414.7 100.2 399 93.9Q383.4 87.5 367.2 83.1Q351 78.6 334.4 76Q317.8 73.5 301.1 72.9Z M324.9 10.4Q287.9 8.9 299.6 27.9Q311.2 46.9 347.4 53.3Q383.6 59.7 418.4 75Q453.3 90.3 483.4 113.5Q513.5 136.6 536.4 166Q559.3 195.5 574.8 229.5Q590.2 263.6 598.1 300.4Q606 337.2 606.9 375.1Q607.8 413.1 606.6 451.2Q605.5 489.4 606.2 527.5Q607 565.6 606.8 604Q606.6 642.3 598.6 678.6Q590.6 714.9 568.2 744.8Q545.9 774.8 513.2 793.6Q480.5 812.4 443.7 816.2Q406.9 819.9 371.5 808Q336.1 796.1 308 770.8Q279.9 745.4 265.5 711.5Q251.1 677.6 248.5 639.7Q245.9 601.8 246.1 563.6Q246.3 525.4 246.4 487.3Q246.5 449.3 246.8 410.9Q247 372.5 272.3 350.1Q297.5 327.8 318.1 354.1Q338.7 380.4 339.7 418.9Q340.7 457.3 340.2 495.4Q339.7 533.4 339.6 571.7Q339.5 609.9 345 646.8Q350.5 683.7 380.2 705.3Q409.9 726.8 445.1 718.1Q480.3 709.5 496.9 676.8Q513.6 644.1 513 605.9Q512.4 567.7 512.8 529.6Q513.2 491.5 513.4 453.1Q513.6 414.6 511.9 377.1Q510.1 339.5 500.3 303.7Q490.6 268 469 236.4Q447.5 204.9 417 182.7Q386.5 160.4 350.5 150.5Q314.6 140.6 277.6 143.2Q240.5 145.8 206.5 160.9Q172.5 175.9 145.5 202.6Q118.6 229.3 101.6 263.3Q84.5 297.3 78.5 334Q72.4 370.6 72.2 408.5Q72 446.4 72.5 484.8Q73 523.2 72.2 561.4Q71.3 599.7 72.6 637.4Q73.9 675.2 81.9 711.8Q89.8 748.5 104.8 782.8Q119.8 817 141.6 847.5Q163.5 878 191.9 903.4Q220.3 928.7 253.5 947.2Q286.7 965.8 321.9 976.5Q357.1 987.3 394.3 989.3Q431.4 991.3 420 972.3Q408.5 953.3 372.3 947.1Q336.2 940.9 301.3 925.6Q266.5 910.3 236.4 887.3Q206.3 864.3 183.3 834.8Q160.3 805.4 144.8 771.3Q129.3 737.3 121.5 700.5Q113.7 663.6 113.1 625.7Q112.5 587.8 113.6 549.6Q114.8 511.4 113.8 473.2Q112.9 435 113.6 396.8Q114.2 358.7 123 322.6Q131.7 286.5 153.8 256.2Q176 225.9 208.4 206.7Q240.8 187.5 277.7 184Q314.5 180.5 349.5 193.4Q384.6 206.2 411.7 232.6Q438.9 259.1 453.1 293.4Q467.3 327.7 470.2 365.3Q473.1 402.9 473.1 441.1Q473 479.4 472.7 517.5Q472.3 555.6 473 594Q473.8 632.4 453.6 660Q433.5 687.5 407.3 666.6Q381.1 645.7 380.6 607.5Q380 569.2 380.1 531.1Q380.3 492.9 380.4 454.7Q380.5 416.6 377 379Q373.5 341.5 346.8 316.6Q320.1 291.7 284 295.8Q247.8 299.9 227.5 330.4Q207.3 360.9 206.9 399Q206.5 437.1 206.2 475.2Q206 513.4 205.8 551.6Q205.7 589.8 207 627.8Q208.3 665.8 218 701.6Q227.7 737.3 249.9 767.8Q272.2 798.2 303.4 819.6Q334.6 841 370.6 850.7Q406.5 860.3 443.7 857.4Q480.8 854.4 515 839.2Q549.3 823.9 576.5 797.8Q603.7 771.7 620.5 738.1Q637.3 704.6 642.3 667.5Q647.4 630.4 647.1 592.2Q646.9 554 646.7 515.8Q646.5 477.7 647.1 439.4Q647.8 401.1 646.3 363.2Q644.8 325.4 637.5 288.8Q630.2 252.3 615.3 218Q600.4 183.7 577.9 153Q555.4 122.3 527.1 97.2Q498.8 72.2 466.1 53.7Q433.4 35.3 397.6 23.6Q361.9 11.9 324.9 10.4Z"/></svg><span>Perseus</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#code">Perseus Code</a>
+    <a href="#intel">Perseus Intel</a>
+    <a href="#audits">Audits &amp; pentests</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/hackenomics">Hackenomics</a>
+    <a href="/api">API</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn ghost sm" href="https://scan.perseus.ltd/">Sign in</a>
+    <a class="btn light sm" href="/contact">Request an audit</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" data-menu>☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas class="rain" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="console reveal" aria-label="Example of a Perseus Code scan">
+    <div class="console-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="console-title">Perseus Code · acme/checkout-api</span>
+      <span class="tag">Example scan</span>
+    </div>
+    <div class="console-body">
+      <aside class="console-side">
+        <p class="eyebrow">Scanned</p>
+        <ul class="scope">
+          <li><b>Dependencies</b><span>package-lock.json</span></li>
+          <li><b>Secrets</b><span>full git history</span></li>
+          <li><b>Code</b><span>src/**</span></li>
+          <li><b>Infrastructure</b><span>terraform/, Dockerfile</span></li>
+        </ul>
+      </aside>
+      <div class="console-main">
+        <div class="console-head"><span>Fix first</span><span class="muted">ranked by exploit risk</span></div>
+        <ol class="findings">
+          <li style="--d:0"><span class="sev crit">Critical</span><span class="kind">Secret</span><span class="what">Cloud access key committed in <code>config/prod.env</code></span><span class="fix">Revoke key</span></li>
+          <li style="--d:1"><span class="sev high">High</span><span class="kind">Dependency</span><span class="what"><code>lodash 4.17.15</code> · CVE-2021-23337 command injection</span><span class="fix">Upgrade to 4.17.21</span></li>
+          <li style="--d:2"><span class="sev high">High</span><span class="kind">Code</span><span class="what">SQL query built from request input in <code>src/orders.ts:88</code></span><span class="fix">Use parameters</span></li>
+          <li style="--d:3"><span class="sev med">Medium</span><span class="kind">Infra</span><span class="what">Storage bucket allows public read in <code>terraform/storage.tf</code></span><span class="fix">Block public access</span></li>
+          <li style="--d:4"><span class="sev low">Low</span><span class="kind">Infra</span><span class="what">Container runs as root in <code>Dockerfile</code></span><span class="fix">Add USER</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <div class="hero-left reveal">
+      <p class="pill"><span class="live-dot" aria-hidden="true"></span>Perseus Code is in early access</p>
+      <h1>Find the security holes in your software before attackers do.</h1>
+    </div>
+    <div class="hero-right reveal">
+      <p class="lead">Perseus scans your repositories for vulnerable dependencies, leaked secrets, risky code and infrastructure mistakes, then tells you what to fix first. Behind it: a verified database of real hacks, and people who do audits and pentests.</p>
+      <div class="ctas">
+        <a class="btn light" href="https://scan.perseus.ltd/">Get early access</a>
+        <a class="btn dark" href="/contact">Book a pentest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="sec-head reveal">
+    <h2>Scan your code.<br>Learn from real hacks.<br>Call in an expert.</h2>
+    <p class="sec-sub">Three things, one company. Start with the scanner, use the hack data to decide what matters, and bring us in when you need a human to test it.</p>
+  </div>
+  <div class="grid3">
+    <article class="card reveal">
+      <div class="viz viz-code" aria-hidden="true">
+        <div class="vrow"><span class="sev crit">Critical</span><i style="width:72%"></i></div>
+        <div class="vrow"><span class="sev high">High</span><i style="width:58%"></i></div>
+        <div class="vrow"><span class="sev high">High</span><i style="width:64%"></i></div>
+        <div class="vrow"><span class="sev med">Medium</span><i style="width:44%"></i></div>
+      </div>
+      <div class="card-txt">
+        <h3>Perseus Code <span class="badge blue">Early access</span></h3>
+        <p>Scans repositories for vulnerable dependencies, leaked secrets, risky code and infrastructure-as-code mistakes. Ranks findings by real exploit risk and shows the fix.</p>
+        <a class="more" href="#code">Learn about Perseus Code <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="viz viz-intel" aria-hidden="true">
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none"><polyline points="0,100 30,96 60,98 90,90 120,92 150,80 180,84 210,62 240,70 270,30 300,44" fill="none" stroke="#e7c48a" stroke-width="2"/><polyline points="0,110 30,108 60,104 90,106 120,100 150,102 180,96 210,98 240,90 270,86 300,80" fill="none" stroke="#2c62e0" stroke-width="2" stroke-dasharray="4 4"/></svg>
+      </div>
+      <div class="card-txt">
+        <h3>Perseus Intel <span class="badge green">Live</span></h3>
+        <p>A verified database of hacks and breaches, the Hackenomics research hub, an Incident API, and USDT/USDC freeze monitoring and deposit screening for exchanges and compliance teams.</p>
+        <a class="more" href="#intel">Learn about Perseus Intel <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="viz viz-audit" aria-hidden="true">
+        <div class="doc"><b>Pentest report</b><i></i><i></i><i style="width:60%"></i><span class="sev high">3 high</span></div>
+        <div class="doc d2"><b>Audit report</b><i></i><i style="width:70%"></i><i></i><span class="sev med">fixed</span></div>
+      </div>
+      <div class="card-txt">
+        <h3>Audits &amp; pentests <span class="badge green">Available</span></h3>
+        <p>Hands-on smart contract audits and penetration tests of web apps and APIs, by people. Fixed scope, a written report, and a re-test after you fix.</p>
+        <a class="more" href="#audits">Learn about audits <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+  <div class="coming reveal">
+    <span class="badge">Coming</span>
+    <p><b>Perseus Cloud</b> — checks for cloud accounts and running websites. Not available yet; we will say so here when it ships.</p>
+  </div>
+</section>
+
+<section class="sec flow" id="code">
+  <div class="flow-sticky">
+    <p class="eyebrow">Perseus Code <span class="badge blue">Early access</span></p>
+    <h2>From repo to fix list in one pass.</h2>
+    <p class="sec-sub">No agents to install. Point Perseus Code at a repository and it reads the code the way an attacker would look for an easy way in.</p>
+    <a class="btn light" href="https://scan.perseus.ltd/">Get early access</a>
+  </div>
+  <ol class="steps">
+    <li class="step reveal" data-step>
+      <span class="num">01</span>
+      <h3>Add a repository</h3>
+      <p>Invite-only for now. Add a repository you own, and Perseus Code takes it from there.</p>
+    </li>
+    <li class="step reveal" data-step>
+      <span class="num">02</span>
+      <h3>Four scans, one run</h3>
+      <div class="chips"><span>Dependencies</span><span>Secrets</span><span>Code</span><span>Infrastructure as code</span></div>
+      <p>Known vulnerable packages, keys and tokens in the code and its history, risky patterns such as injection, and misconfigured Terraform, Dockerfiles and similar files.</p>
+    </li>
+    <li class="step reveal" data-step>
+      <span class="num">03</span>
+      <h3>Fix what attackers would use first</h3>
+      <p>Findings are ranked by real exploit risk, not just a severity score, and each one comes with the change that closes it.</p>
+    </li>
+    <li class="step reveal" data-step>
+      <span class="num">04</span>
+      <h3>Bring your team</h3>
+      <p>Invite teammates by link. Free covers 5 repos and 2 users; paid plans add more of both.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec" id="intel">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Perseus Intel <span class="badge green">Live</span></p>
+    <h2>Know how attacks actually happen.</h2>
+    <p class="sec-sub">We track real hacks, check the sources, and publish what was taken and how. Use it to research, to screen funds, or to decide which finding to fix first.</p>
+  </div>
+  <div class="stats reveal" aria-label="Perseus Intel numbers">
+    <div class="stat"><b>56</b><span>verified incidents in the Perseus database</span></div>
+    <div class="stat"><b>$10.23B</b><span>verified losses, Jan 2025 – Dec 2026</span></div>
+    <div class="stat"><b data-live-count>—</b><span>incidents on Hackenomics, from DeFiLlama data, updated every 10 min</span></div>
+    <div class="stat"><b>USDT · USDC</b><span>freeze monitoring and deposit screening</span></div>
+  </div>
+  <p class="src reveal">First two figures from the Perseus Incident API on 9 Dec 2026. The third is loaded live from Hackenomics.</p>
+  <div class="split">
+    <a class="shot reveal" href="/hackenomics">
+      <img src="/preview/img/hackenomics.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of the Hackenomics page with total losses, recent incidents and charts">
+      <span class="shot-cap"><b>Hackenomics</b> What crypto hacks cost and where the money goes <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+    <div class="intel-list">
+      <a class="row reveal" href="/api"><h3>Incident API</h3><p>Read-only JSON for verified incidents, chains, techniques and reports. Free to try, keys for more.</p><code>curl https://perseus.ltd/api/v1/stats</code></a>
+      <a class="row reveal" href="/compliance"><h3>Stablecoin freeze monitoring</h3><p>Alerts when USDT or USDC addresses are frozen, and a screening check for deposit addresses against known hack addresses.</p></a>
+      <a class="row reveal" href="/research"><h3>Research</h3><p>Write-ups on how incidents happened and what would have stopped them.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="audits">
+  <div class="audit-wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Audits &amp; pentests <span class="badge green">Available</span></p>
+      <h2>When a scanner is not enough, send a person.</h2>
+      <p class="sec-sub">Scanners find known patterns. Business-logic bugs, broken access control and contract flaws need someone who reads the code and tries to break it.</p>
+      <div class="ctas"><a class="btn light" href="/contact">Request an audit</a><a class="btn dark" href="/about#services">How we work</a></div>
+    </div>
+    <div class="grid2 tight">
+      <div class="mini reveal"><h3>Smart contract audits</h3><p>Line-by-line review of your contracts and their upgrade and admin paths, before and after launch.</p></div>
+      <div class="mini reveal"><h3>Penetration tests</h3><p>Web apps and their APIs tested by hand, from €1,500 for a fixed scope.</p></div>
+      <div class="mini reveal"><h3>A report you can use</h3><p>Every finding with impact, proof and the fix, written for engineers and for whoever asks for the PDF.</p></div>
+      <div class="mini reveal"><h3>Re-test included</h3><p>Fix the issues, and we check them again so the report shows them closed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="sec-head reveal"><h2>Get started with Perseus</h2></div>
+  <div class="grid2">
+    <a class="tile reveal" href="https://scan.perseus.ltd/">
+      <div class="tile-img"><img src="/preview/img/scan-signin.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of the Perseus Code sign-in page"></div>
+      <div class="tile-txt"><h3>Scan a repository</h3><p>Perseus Code is invite-only while in early access. Sign in, or ask us for an invite.</p><span class="more">Open Perseus Code <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="tile reveal" href="/hackenomics">
+      <div class="tile-img"><img src="/preview/img/hackenomics-2.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of Hackenomics statistics"></div>
+      <div class="tile-txt"><h3>Explore Hackenomics</h3><p>Search hacks by chain, technique and size. Free, no account needed.</p><span class="more">Open Hackenomics <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="tile reveal" href="/api">
+      <div class="tile-img"><img src="/preview/img/api.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of the Perseus Incident API documentation"></div>
+      <div class="tile-txt"><h3>Use the Incident API</h3><p>Try it without a key, then get a key for more requests and history.</p><span class="more">Read the API docs <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="tile reveal" href="/contact">
+      <div class="tile-img tile-css" aria-hidden="true">
+        <div class="scope-card"><b>Scope</b><span>Web app + API</span><span>Smart contracts</span><span>Fixed price, written report</span><span>Re-test after fixes</span></div>
+      </div>
+      <div class="tile-txt"><h3>Request an audit or pentest</h3><p>Tell us what you are building and when it ships. We reply with a scope and a price.</p><span class="more">Contact us <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="sec-head reveal">
+    <h2>Simple pricing</h2>
+    <p class="sec-sub">Perseus Code plans, billed monthly. Prices exclude VAT.</p>
+  </div>
+  <div class="grid4">
+    <div class="price reveal"><h3>Free</h3><p class="amt">€0</p><p class="per">forever</p><ul><li>5 repositories</li><li>2 users</li><li>Dependency and secret scanning</li><li>Free Incident API tier</li></ul><a class="btn dark" href="https://scan.perseus.ltd/">Get early access</a></div>
+    <div class="price hl reveal"><h3>Team</h3><p class="amt">€79</p><p class="per">per month</p><ul><li>25 repositories</li><li>5 users</li><li>Adds code and infrastructure scanning</li><li>Ranked findings with fixes</li></ul><a class="btn light" href="/contact">Talk to us</a></div>
+    <div class="price reveal"><h3>Business</h3><p class="amt">€249</p><p class="per">per month</p><ul><li>100 repositories</li><li>15 users</li><li>Everything in Team</li><li>Cloud checks when Perseus Cloud ships</li></ul><a class="btn dark" href="/contact">Talk to us</a></div>
+    <div class="price reveal"><h3>Pentest</h3><p class="amt"><small>from</small> €1,500</p><p class="per">per fixed scope</p><ul><li>One app and its APIs</li><li>Tested by a person</li><li>Written report</li><li>One re-test</li></ul><a class="btn dark" href="/contact">Request a quote</a></div>
+  </div>
+</section>
+
+<section class="final">
+  <h2 class="reveal">Your next release, checked.</h2>
+  <a class="askbox reveal" href="https://scan.perseus.ltd/">
+    <span class="ph">github.com/your-org/your-repo</span>
+    <span class="btn light sm">Request early access</span>
+  </a>
+  <p class="muted reveal">Or <a href="/contact">book a pentest</a> · <a href="/hackenomics">browse real hacks</a></p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><a class="brand" href="/"><svg class="mark" viewBox="0 0 719.7 1000" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M294.5 207.7Q277.5 207.4 261.2 210.9Q244.9 214.3 229.8 221.4Q214.7 228.4 201.1 238.7Q187.6 249 176.5 262Q165.3 275 157.3 290Q149.3 305.1 145.3 321.3Q141.2 337.6 140.3 354.5Q139.4 371.4 139.3 388.4Q139.1 405.5 139.1 422.7Q139 439.9 139 457Q139 474.2 139 491.4Q139.1 508.7 139.1 525.9Q139.1 543 139.1 560.2Q139.1 577.4 139 594.5Q139 611.6 139.3 628.6Q139.6 645.5 140.9 662.3Q142.1 679.1 145.1 695.7Q148.1 712.2 153.2 728.4Q158.2 744.5 165.3 760Q172.3 775.5 181.2 790Q190.1 804.5 200.7 817.8Q211.3 831.1 223.3 843Q235.4 854.9 248.8 865.4Q262.2 875.8 276.6 884.7Q291.1 893.5 306.4 900.7Q321.8 907.8 337.8 913.2Q353.8 918.5 370.2 921.9Q386.7 925.4 403.4 926.8Q420.1 928.2 436.9 927.5Q453.7 926.9 470.3 924.3Q486.9 921.6 503.1 917.1Q519.3 912.5 534.9 906.1Q550.6 899.7 565.4 891.5Q580.2 883.4 594 873.5Q607.8 863.6 620.4 852Q633 840.5 644.2 827.4Q655.3 814.4 664.8 800.3Q674.2 786.1 681.8 771.1Q689.4 756 694.9 740.4Q700.4 724.9 704.5 708.5Q708.7 692.2 711.8 674.9Q715 657.6 710.1 642.7Q705.2 627.7 692.5 627.6Q679.7 627.5 675.8 644.2Q671.8 660.9 669.3 677.5Q666.9 694.1 662.5 710.2Q658.1 726.2 651.2 741.6Q644.3 757 635.2 771.4Q626.1 785.8 615.1 798.8Q604 811.8 591.3 823.1Q578.6 834.4 564.6 843.9Q550.5 853.4 535.3 860.9Q520.1 868.5 504.1 874Q488.2 879.5 471.6 882.8Q455.1 886.1 438.3 887Q421.6 888 404.8 886.5Q388.1 885.1 371.7 881.1Q355.3 877.1 339.5 870.9Q323.7 864.6 308.7 856.3Q293.8 847.9 280.1 837.7Q266.4 827.5 254.2 815.7Q242 803.8 231.5 790.5Q221.1 777.3 212.7 762.8Q204.4 748.3 198.3 732.9Q192.3 717.4 188.4 701.2Q184.5 684.9 182.4 668.1Q180.3 651.3 179.4 634.1Q178.6 616.9 178.6 599.6Q178.6 582.2 179 564.8Q179.3 547.4 179.7 530.3Q180 513.1 180 496.2Q180 479.3 179.7 462.4Q179.5 445.6 179.1 428.4Q178.8 411.3 178.8 393.8Q178.7 376.3 180.4 359.3Q182 342.2 186.8 326.4Q191.6 310.6 200.9 297Q210.3 283.4 223.7 272.9Q237.1 262.5 252.9 256.1Q268.8 249.8 285.6 248.4Q302.5 247.1 318.8 251.2Q335.1 255.4 349.6 264.3Q364.1 273.2 375.5 285.6Q386.8 298.1 393.8 313Q400.8 327.9 403.5 344.5Q406.2 361 406.4 378.3Q406.6 395.6 406 413.1Q405.5 430.5 405.4 447.6Q405.4 464.7 405.6 481.6Q405.9 498.6 406.1 515.7Q406.3 532.8 406.1 550.2Q406 567.5 405.6 584.5Q405.3 601.4 407 618.8Q408.8 636.2 422.6 640.4Q436.4 644.6 441.6 630Q446.7 615.3 447.2 597.8Q447.8 580.3 447.7 563.4Q447.7 546.4 447.3 529.3Q446.9 512.2 446.5 495Q446.2 477.8 446.4 460.6Q446.7 443.4 447.4 426.1Q448.2 408.9 448.4 391.9Q448.5 374.8 446.9 357.9Q445.2 341.1 440.8 324.7Q436.4 308.3 429.2 293.1Q421.9 278 411.8 264.7Q401.7 251.5 388.7 241Q375.7 230.5 360.3 223.1Q344.9 215.8 328.2 211.9Q311.4 208 294.5 207.7Z M301.1 72.9Q284.3 72.4 267.6 73.9Q250.9 75.4 234.4 78.9Q217.9 82.5 201.9 87.9Q185.9 93.3 170.6 100.6Q155.2 107.8 140.8 116.8Q126.4 125.8 113.2 136.4Q99.9 147 88 159.1Q76.1 171.2 65.8 184.8Q55.4 198.4 46.8 213.1Q38.2 227.8 31.3 243.2Q24.5 258.7 19.5 274.5Q14.4 290.3 11.3 306.6Q8.1 322.8 6.9 340.9Q5.7 359 16.1 368.3Q26.5 377.6 36.1 368.8Q45.7 359.9 47.4 342.1Q49.1 324.2 52.4 307.4Q55.6 290.6 61.4 275.2Q67.3 259.9 75.3 245.1Q83.3 230.4 93.3 216.6Q103.2 202.8 114.9 190.3Q126.7 177.9 139.9 167.3Q153.2 156.6 167.8 148Q182.4 139.4 198 132.9Q213.6 126.3 229.9 122Q246.3 117.7 263 115.5Q279.7 113.4 296.6 113.6Q313.4 113.7 330.1 116.2Q346.7 118.7 362.8 123.6Q379 128.4 394.3 135.6Q409.7 142.7 424 151.9Q438.3 161 451.3 172Q464.3 183 475.8 195.5Q487.2 208.1 496.8 222Q506.4 235.9 513.9 251Q521.4 266 526.6 282Q531.8 297.9 534.6 314.5Q537.4 331.2 538.5 348.2Q539.7 365.2 539.9 382.4Q540.1 399.6 540 416.8Q540 433.9 539.9 451Q539.8 468.1 539.7 485.3Q539.6 502.4 539.6 519.5Q539.6 536.7 539.7 553.9Q539.8 571.1 539.9 588.3Q539.9 605.5 539.8 622.6Q539.6 639.8 537.3 656.4Q535 673 527.9 688.3Q520.8 703.6 509.4 716.1Q498 728.7 483.3 737.1Q468.6 745.6 452.2 749.6Q435.8 753.5 419 752.6Q402.3 751.7 386.8 745.6Q371.2 739.6 358.1 729.1Q344.9 718.5 335.1 704.7Q325.3 690.8 319.9 674.8Q314.4 658.8 313.6 641.8Q312.7 624.8 313.2 607.7Q313.8 590.5 313.6 573.4Q313.5 556.3 313.3 539.1Q313.1 521.9 313.1 504.6Q313 487.3 313.2 470.2Q313.3 453.1 313.5 436.3Q313.7 419.4 313.5 401.6Q313.3 383.8 307.2 370Q301.2 356.1 288.2 361.8Q275.2 367.5 273.7 384.2Q272.3 400.9 273 419Q273.7 437.1 273.2 453.9Q272.7 470.7 272.7 487.6Q272.7 504.5 273 521.6Q273.4 538.7 273.5 556Q273.6 573.3 273.1 590.7Q272.6 608.1 272.6 625.3Q272.6 642.5 274.6 659.1Q276.7 675.7 282.3 691.4Q287.8 707.2 296.9 721.4Q306 735.6 318 747.7Q330 759.8 344.2 769.1Q358.4 778.4 374.1 784.3Q389.8 790.2 406.4 792.5Q422.9 794.8 439.6 793.3Q456.3 791.9 472.5 786.6Q488.7 781.3 503.6 772.5Q518.4 763.7 531.1 752.1Q543.7 740.5 553.3 726.6Q562.8 712.8 568.4 697.3Q574.1 681.9 576.5 665.4Q578.9 648.9 579.4 631.7Q579.9 614.6 579.9 597.3Q579.9 580 580 562.7Q580 545.4 580.2 528.2Q580.3 511 580.4 493.8Q580.5 476.6 580.6 459.5Q580.6 442.4 580.5 425.3Q580.4 408.2 580.1 391.2Q579.7 374.1 578.9 357.1Q578.2 340.2 576.3 323.4Q574.5 306.6 571 290.3Q567.5 273.9 561.7 258Q555.9 242.2 548 227.1Q540.1 212.1 530.4 198Q520.6 184 509.2 171.2Q497.8 158.4 485 147.1Q472.3 135.8 458.3 126Q444.4 116.3 429.6 108.2Q414.7 100.2 399 93.9Q383.4 87.5 367.2 83.1Q351 78.6 334.4 76Q317.8 73.5 301.1 72.9Z M324.9 10.4Q287.9 8.9 299.6 27.9Q311.2 46.9 347.4 53.3Q383.6 59.7 418.4 75Q453.3 90.3 483.4 113.5Q513.5 136.6 536.4 166Q559.3 195.5 574.8 229.5Q590.2 263.6 598.1 300.4Q606 337.2 606.9 375.1Q607.8 413.1 606.6 451.2Q605.5 489.4 606.2 527.5Q607 565.6 606.8 604Q606.6 642.3 598.6 678.6Q590.6 714.9 568.2 744.8Q545.9 774.8 513.2 793.6Q480.5 812.4 443.7 816.2Q406.9 819.9 371.5 808Q336.1 796.1 308 770.8Q279.9 745.4 265.5 711.5Q251.1 677.6 248.5 639.7Q245.9 601.8 246.1 563.6Q246.3 525.4 246.4 487.3Q246.5 449.3 246.8 410.9Q247 372.5 272.3 350.1Q297.5 327.8 318.1 354.1Q338.7 380.4 339.7 418.9Q340.7 457.3 340.2 495.4Q339.7 533.4 339.6 571.7Q339.5 609.9 345 646.8Q350.5 683.7 380.2 705.3Q409.9 726.8 445.1 718.1Q480.3 709.5 496.9 676.8Q513.6 644.1 513 605.9Q512.4 567.7 512.8 529.6Q513.2 491.5 513.4 453.1Q513.6 414.6 511.9 377.1Q510.1 339.5 500.3 303.7Q490.6 268 469 236.4Q447.5 204.9 417 182.7Q386.5 160.4 350.5 150.5Q314.6 140.6 277.6 143.2Q240.5 145.8 206.5 160.9Q172.5 175.9 145.5 202.6Q118.6 229.3 101.6 263.3Q84.5 297.3 78.5 334Q72.4 370.6 72.2 408.5Q72 446.4 72.5 484.8Q73 523.2 72.2 561.4Q71.3 599.7 72.6 637.4Q73.9 675.2 81.9 711.8Q89.8 748.5 104.8 782.8Q119.8 817 141.6 847.5Q163.5 878 191.9 903.4Q220.3 928.7 253.5 947.2Q286.7 965.8 321.9 976.5Q357.1 987.3 394.3 989.3Q431.4 991.3 420 972.3Q408.5 953.3 372.3 947.1Q336.2 940.9 301.3 925.6Q266.5 910.3 236.4 887.3Q206.3 864.3 183.3 834.8Q160.3 805.4 144.8 771.3Q129.3 737.3 121.5 700.5Q113.7 663.6 113.1 625.7Q112.5 587.8 113.6 549.6Q114.8 511.4 113.8 473.2Q112.9 435 113.6 396.8Q114.2 358.7 123 322.6Q131.7 286.5 153.8 256.2Q176 225.9 208.4 206.7Q240.8 187.5 277.7 184Q314.5 180.5 349.5 193.4Q384.6 206.2 411.7 232.6Q438.9 259.1 453.1 293.4Q467.3 327.7 470.2 365.3Q473.1 402.9 473.1 441.1Q473 479.4 472.7 517.5Q472.3 555.6 473 594Q473.8 632.4 453.6 660Q433.5 687.5 407.3 666.6Q381.1 645.7 380.6 607.5Q380 569.2 380.1 531.1Q380.3 492.9 380.4 454.7Q380.5 416.6 377 379Q373.5 341.5 346.8 316.6Q320.1 291.7 284 295.8Q247.8 299.9 227.5 330.4Q207.3 360.9 206.9 399Q206.5 437.1 206.2 475.2Q206 513.4 205.8 551.6Q205.7 589.8 207 627.8Q208.3 665.8 218 701.6Q227.7 737.3 249.9 767.8Q272.2 798.2 303.4 819.6Q334.6 841 370.6 850.7Q406.5 860.3 443.7 857.4Q480.8 854.4 515 839.2Q549.3 823.9 576.5 797.8Q603.7 771.7 620.5 738.1Q637.3 704.6 642.3 667.5Q647.4 630.4 647.1 592.2Q646.9 554 646.7 515.8Q646.5 477.7 647.1 439.4Q647.8 401.1 646.3 363.2Q644.8 325.4 637.5 288.8Q630.2 252.3 615.3 218Q600.4 183.7 577.9 153Q555.4 122.3 527.1 97.2Q498.8 72.2 466.1 53.7Q433.4 35.3 397.6 23.6Q361.9 11.9 324.9 10.4Z"/></svg><span>Perseus</span></a><p>Code security, hack intelligence, audits and pentests.</p></div>
+  <div class="foot-col"><h4>Products</h4><a href="https://scan.perseus.ltd/">Perseus Code</a><a href="/hackenomics">Hackenomics</a><a href="/api">Incident API</a><a href="/compliance">Stablecoin compliance</a><a href="/sentinel">Sentinel</a></div>
+  <div class="foot-col"><h4>Services</h4><a href="/contact">Smart contract audits</a><a href="/contact">Penetration tests</a><a href="/report">Report a hack</a></div>
+  <div class="foot-col"><h4>Research</h4><a href="/research">Research</a><a href="/hackenomics">Hack data</a><a href="/security">Disclosure</a></div>
+  <div class="foot-col"><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="https://x.com/PerseusLtdSec">X</a><a href="https://www.linkedin.com/company/perseusltd">LinkedIn</a></div>
+</footer>
+</body>
+</html>

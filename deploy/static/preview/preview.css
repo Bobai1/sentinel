@@ -26,7 +26,8 @@ p{margin:0}
 .nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:32px;padding:14px var(--pad);background:rgba(7,9,13,.92);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--line)}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.mark{width:26px;height:26px;flex:none}
+.mark{width:auto;height:32px;flex:none;color:#eef1f6}
+.foot .mark{height:28px}
 .links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
