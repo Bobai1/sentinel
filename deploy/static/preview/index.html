@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07090d">
+<title>Perseus — code security, hack intelligence and pentests (preview)</title>
+<meta name="description" content="Perseus scans your repositories for vulnerable dependencies, leaked secrets, risky code and infrastructure mistakes, backed by a verified database of real hacks and by human audits and pentests.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/preview/preview.css?v=1">
+<script src="/preview/preview.js?v=1" defer></script>
+</head>
+<body>
+<div class="ribbon">Homepage preview · not live yet · <a href="/">see current homepage</a></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/preview"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c62e0"/><circle cx="16" cy="16" r="7.2" fill="none" stroke="#f4f7ff" stroke-width="1.6"/><circle cx="21.6" cy="12.1" r="1.7" fill="#f4f7ff"/></svg><span>Perseus</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#code">Perseus Code</a>
+    <a href="#intel">Perseus Intel</a>
+    <a href="#audits">Audits &amp; pentests</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/hackenomics">Hackenomics</a>
+    <a href="/api">API</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn ghost sm" href="https://scan.perseus.ltd/">Sign in</a>
+    <a class="btn light sm" href="/contact">Request an audit</a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" data-menu>☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <canvas class="rain" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="console reveal" aria-label="Example of a Perseus Code scan">
+    <div class="console-bar">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="console-title">Perseus Code · acme/checkout-api</span>
+      <span class="tag">Example scan</span>
+    </div>
+    <div class="console-body">
+      <aside class="console-side">
+        <p class="eyebrow">Scanned</p>
+        <ul class="scope">
+          <li><b>Dependencies</b><span>package-lock.json</span></li>
+          <li><b>Secrets</b><span>full git history</span></li>
+          <li><b>Code</b><span>src/**</span></li>
+          <li><b>Infrastructure</b><span>terraform/, Dockerfile</span></li>
+        </ul>
+      </aside>
+      <div class="console-main">
+        <div class="console-head"><span>Fix first</span><span class="muted">ranked by exploit risk</span></div>
+        <ol class="findings">
+          <li style="--d:0"><span class="sev crit">Critical</span><span class="kind">Secret</span><span class="what">Cloud access key committed in <code>config/prod.env</code></span><span class="fix">Revoke key</span></li>
+          <li style="--d:1"><span class="sev high">High</span><span class="kind">Dependency</span><span class="what"><code>lodash 4.17.15</code> · CVE-2021-23337 command injection</span><span class="fix">Upgrade to 4.17.21</span></li>
+          <li style="--d:2"><span class="sev high">High</span><span class="kind">Code</span><span class="what">SQL query built from request input in <code>src/orders.ts:88</code></span><span class="fix">Use parameters</span></li>
+          <li style="--d:3"><span class="sev med">Medium</span><span class="kind">Infra</span><span class="what">Storage bucket allows public read in <code>terraform/storage.tf</code></span><span class="fix">Block public access</span></li>
+          <li style="--d:4"><span class="sev low">Low</span><span class="kind">Infra</span><span class="what">Container runs as root in <code>Dockerfile</code></span><span class="fix">Add USER</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-copy">
+    <div class="hero-left reveal">
+      <p class="pill"><span class="live-dot" aria-hidden="true"></span>Perseus Code is in early access</p>
+      <h1>Find the security holes in your software before attackers do.</h1>
+    </div>
+    <div class="hero-right reveal">
+      <p class="lead">Perseus scans your repositories for vulnerable dependencies, leaked secrets, risky code and infrastructure mistakes, then tells you what to fix first. Behind it: a verified database of real hacks, and people who do audits and pentests.</p>
+      <div class="ctas">
+        <a class="btn light" href="https://scan.perseus.ltd/">Get early access</a>
+        <a class="btn dark" href="/contact">Book a pentest</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="products">
+  <div class="sec-head reveal">
+    <h2>Scan your code.<br>Learn from real hacks.<br>Call in an expert.</h2>
+    <p class="sec-sub">Three things, one company. Start with the scanner, use the hack data to decide what matters, and bring us in when you need a human to test it.</p>
+  </div>
+  <div class="grid3">
+    <article class="card reveal">
+      <div class="viz viz-code" aria-hidden="true">
+        <div class="vrow"><span class="sev crit">Critical</span><i style="width:72%"></i></div>
+        <div class="vrow"><span class="sev high">High</span><i style="width:58%"></i></div>
+        <div class="vrow"><span class="sev high">High</span><i style="width:64%"></i></div>
+        <div class="vrow"><span class="sev med">Medium</span><i style="width:44%"></i></div>
+      </div>
+      <div class="card-txt">
+        <h3>Perseus Code <span class="badge blue">Early access</span></h3>
+        <p>Scans repositories for vulnerable dependencies, leaked secrets, risky code and infrastructure-as-code mistakes. Ranks findings by real exploit risk and shows the fix.</p>
+        <a class="more" href="#code">Learn about Perseus Code <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="viz viz-intel" aria-hidden="true">
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none"><polyline points="0,100 30,96 60,98 90,90 120,92 150,80 180,84 210,62 240,70 270,30 300,44" fill="none" stroke="#e7c48a" stroke-width="2"/><polyline points="0,110 30,108 60,104 90,106 120,100 150,102 180,96 210,98 240,90 270,86 300,80" fill="none" stroke="#2c62e0" stroke-width="2" stroke-dasharray="4 4"/></svg>
+      </div>
+      <div class="card-txt">
+        <h3>Perseus Intel <span class="badge green">Live</span></h3>
+        <p>A verified database of hacks and breaches, the Hackenomics research hub, an Incident API, and USDT/USDC freeze monitoring and deposit screening for exchanges and compliance teams.</p>
+        <a class="more" href="#intel">Learn about Perseus Intel <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="card reveal">
+      <div class="viz viz-audit" aria-hidden="true">
+        <div class="doc"><b>Pentest report</b><i></i><i></i><i style="width:60%"></i><span class="sev high">3 high</span></div>
+        <div class="doc d2"><b>Audit report</b><i></i><i style="width:70%"></i><i></i><span class="sev med">fixed</span></div>
+      </div>
+      <div class="card-txt">
+        <h3>Audits &amp; pentests <span class="badge green">Available</span></h3>
+        <p>Hands-on smart contract audits and penetration tests of web apps and APIs, by people. Fixed scope, a written report, and a re-test after you fix.</p>
+        <a class="more" href="#audits">Learn about audits <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+  <div class="coming reveal">
+    <span class="badge">Coming</span>
+    <p><b>Perseus Cloud</b> — checks for cloud accounts and running websites. Not available yet; we will say so here when it ships.</p>
+  </div>
+</section>
+
+<section class="sec flow" id="code">
+  <div class="flow-sticky">
+    <p class="eyebrow">Perseus Code <span class="badge blue">Early access</span></p>
+    <h2>From repo to fix list in one pass.</h2>
+    <p class="sec-sub">No agents to install. Point Perseus Code at a repository and it reads the code the way an attacker would look for an easy way in.</p>
+    <a class="btn light" href="https://scan.perseus.ltd/">Get early access</a>
+  </div>
+  <ol class="steps">
+    <li class="step reveal" data-step>
+      <span class="num">01</span>
+      <h3>Add a repository</h3>
+      <p>Invite-only for now. Add a repository you own, and Perseus Code takes it from there.</p>
+    </li>
+    <li class="step reveal" data-step>
+      <span class="num">02</span>
+      <h3>Four scans, one run</h3>
+      <div class="chips"><span>Dependencies</span><span>Secrets</span><span>Code</span><span>Infrastructure as code</span></div>
+      <p>Known vulnerable packages, keys and tokens in the code and its history, risky patterns such as injection, and misconfigured Terraform, Dockerfiles and similar files.</p>
+    </li>
+    <li class="step reveal" data-step>
+      <span class="num">03</span>
+      <h3>Fix what attackers would use first</h3>
+      <p>Findings are ranked by real exploit risk, not just a severity score, and each one comes with the change that closes it.</p>
+    </li>
+    <li class="step reveal" data-step>
+      <span class="num">04</span>
+      <h3>Bring your team</h3>
+      <p>Invite teammates by link. Free covers 5 repos and 2 users; paid plans add more of both.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec" id="intel">
+  <div class="sec-head reveal">
+    <p class="eyebrow">Perseus Intel <span class="badge green">Live</span></p>
+    <h2>Know how attacks actually happen.</h2>
+    <p class="sec-sub">We track real hacks, check the sources, and publish what was taken and how. Use it to research, to screen funds, or to decide which finding to fix first.</p>
+  </div>
+  <div class="stats reveal" aria-label="Perseus Intel numbers">
+    <div class="stat"><b>56</b><span>verified incidents in the Perseus database</span></div>
+    <div class="stat"><b>$10.23B</b><span>verified losses, Jan 2025 – Dec 2026</span></div>
+    <div class="stat"><b data-live-count>—</b><span>incidents on Hackenomics, from DeFiLlama data, updated every 10 min</span></div>
+    <div class="stat"><b>USDT · USDC</b><span>freeze monitoring and deposit screening</span></div>
+  </div>
+  <p class="src reveal">First two figures from the Perseus Incident API on 9 Dec 2026. The third is loaded live from Hackenomics.</p>
+  <div class="split">
+    <a class="shot reveal" href="/hackenomics">
+      <img src="/preview/img/hackenomics.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of the Hackenomics page with total losses, recent incidents and charts">
+      <span class="shot-cap"><b>Hackenomics</b> What crypto hacks cost and where the money goes <span class="arr" aria-hidden="true">→</span></span>
+    </a>
+    <div class="intel-list">
+      <a class="row reveal" href="/api"><h3>Incident API</h3><p>Read-only JSON for verified incidents, chains, techniques and reports. Free to try, keys for more.</p><code>curl https://perseus.ltd/api/v1/stats</code></a>
+      <a class="row reveal" href="/compliance"><h3>Stablecoin freeze monitoring</h3><p>Alerts when USDT or USDC addresses are frozen, and a screening check for deposit addresses against known hack addresses.</p></a>
+      <a class="row reveal" href="/research"><h3>Research</h3><p>Write-ups on how incidents happened and what would have stopped them.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="audits">
+  <div class="audit-wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Audits &amp; pentests <span class="badge green">Available</span></p>
+      <h2>When a scanner is not enough, send a person.</h2>
+      <p class="sec-sub">Scanners find known patterns. Business-logic bugs, broken access control and contract flaws need someone who reads the code and tries to break it.</p>
+      <div class="ctas"><a class="btn light" href="/contact">Request an audit</a><a class="btn dark" href="/about#services">How we work</a></div>
+    </div>
+    <div class="grid2 tight">
+      <div class="mini reveal"><h3>Smart contract audits</h3><p>Line-by-line review of your contracts and their upgrade and admin paths, before and after launch.</p></div>
+      <div class="mini reveal"><h3>Penetration tests</h3><p>Web apps and their APIs tested by hand, from €1,500 for a fixed scope.</p></div>
+      <div class="mini reveal"><h3>A report you can use</h3><p>Every finding with impact, proof and the fix, written for engineers and for whoever asks for the PDF.</p></div>
+      <div class="mini reveal"><h3>Re-test included</h3><p>Fix the issues, and we check them again so the report shows them closed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start">
+  <div class="sec-head reveal"><h2>Get started with Perseus</h2></div>
+  <div class="grid2">
+    <a class="tile reveal" href="https://scan.perseus.ltd/">
+      <div class="tile-img"><img src="/preview/img/scan-signin.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of the Perseus Code sign-in page"></div>
+      <div class="tile-txt"><h3>Scan a repository</h3><p>Perseus Code is invite-only while in early access. Sign in, or ask us for an invite.</p><span class="more">Open Perseus Code <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="tile reveal" href="/hackenomics">
+      <div class="tile-img"><img src="/preview/img/hackenomics-2.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of Hackenomics statistics"></div>
+      <div class="tile-txt"><h3>Explore Hackenomics</h3><p>Search hacks by chain, technique and size. Free, no account needed.</p><span class="more">Open Hackenomics <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="tile reveal" href="/api">
+      <div class="tile-img"><img src="/preview/img/api.jpg" width="1280" height="700" loading="lazy" alt="Screenshot of the Perseus Incident API documentation"></div>
+      <div class="tile-txt"><h3>Use the Incident API</h3><p>Try it without a key, then get a key for more requests and history.</p><span class="more">Read the API docs <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+    <a class="tile reveal" href="/contact">
+      <div class="tile-img tile-css" aria-hidden="true">
+        <div class="scope-card"><b>Scope</b><span>Web app + API</span><span>Smart contracts</span><span>Fixed price, written report</span><span>Re-test after fixes</span></div>
+      </div>
+      <div class="tile-txt"><h3>Request an audit or pentest</h3><p>Tell us what you are building and when it ships. We reply with a scope and a price.</p><span class="more">Contact us <span class="arr" aria-hidden="true">→</span></span></div>
+    </a>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="sec-head reveal">
+    <h2>Simple pricing</h2>
+    <p class="sec-sub">Perseus Code plans, billed monthly. Prices exclude VAT.</p>
+  </div>
+  <div class="grid4">
+    <div class="price reveal"><h3>Free</h3><p class="amt">€0</p><p class="per">forever</p><ul><li>5 repositories</li><li>2 users</li><li>Dependency and secret scanning</li><li>Free Incident API tier</li></ul><a class="btn dark" href="https://scan.perseus.ltd/">Get early access</a></div>
+    <div class="price hl reveal"><h3>Team</h3><p class="amt">€79</p><p class="per">per month</p><ul><li>25 repositories</li><li>5 users</li><li>Adds code and infrastructure scanning</li><li>Ranked findings with fixes</li></ul><a class="btn light" href="/contact">Talk to us</a></div>
+    <div class="price reveal"><h3>Business</h3><p class="amt">€249</p><p class="per">per month</p><ul><li>100 repositories</li><li>15 users</li><li>Everything in Team</li><li>Cloud checks when Perseus Cloud ships</li></ul><a class="btn dark" href="/contact">Talk to us</a></div>
+    <div class="price reveal"><h3>Pentest</h3><p class="amt"><small>from</small> €1,500</p><p class="per">per fixed scope</p><ul><li>One app and its APIs</li><li>Tested by a person</li><li>Written report</li><li>One re-test</li></ul><a class="btn dark" href="/contact">Request a quote</a></div>
+  </div>
+</section>
+
+<section class="final">
+  <h2 class="reveal">Your next release, checked.</h2>
+  <a class="askbox reveal" href="https://scan.perseus.ltd/">
+    <span class="ph">github.com/your-org/your-repo</span>
+    <span class="btn light sm">Request early access</span>
+  </a>
+  <p class="muted reveal">Or <a href="/contact">book a pentest</a> · <a href="/hackenomics">browse real hacks</a></p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><a class="brand" href="/preview"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c62e0"/><circle cx="16" cy="16" r="7.2" fill="none" stroke="#f4f7ff" stroke-width="1.6"/><circle cx="21.6" cy="12.1" r="1.7" fill="#f4f7ff"/></svg><span>Perseus</span></a><p>Code security, hack intelligence, audits and pentests.</p></div>
+  <div class="foot-col"><h4>Products</h4><a href="https://scan.perseus.ltd/">Perseus Code</a><a href="/hackenomics">Hackenomics</a><a href="/api">Incident API</a><a href="/compliance">Stablecoin compliance</a><a href="/sentinel">Sentinel</a></div>
+  <div class="foot-col"><h4>Services</h4><a href="/contact">Smart contract audits</a><a href="/contact">Penetration tests</a><a href="/report">Report a hack</a></div>
+  <div class="foot-col"><h4>Research</h4><a href="/research">Research</a><a href="/hackenomics">Hack data</a><a href="/security">Disclosure</a></div>
+  <div class="foot-col"><h4>Company</h4><a href="/about">About</a><a href="/contact">Contact</a><a href="https://x.com/PerseusLtdSec">X</a><a href="https://www.linkedin.com/company/perseusltd">LinkedIn</a></div>
+</footer>
+</body>
+</html>
