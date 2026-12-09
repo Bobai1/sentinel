@@ -30,7 +30,7 @@ The archive root is `perseus-sentinel/`. `start.sh` runs `bin/node --max-old-spa
 | `SENTINEL_POLL_MS` | Ethereum poll interval. Floor `4000`. `30000` is a better fit for this box. |
 | `SENTINEL_TRON_POLL_MS` | Tron poll interval. Floor `8000`. |
 | `RESEND_API_KEY` | Required for the contact form to send mail. Without it, `POST /api/contact` returns 503 and the form opens a mailto draft. |
-| `CONTACT_TO` | Inbox. Default `info@perseus.ltd`. |
+| `CONTACT_TO` | Inbox. Default `security@perseus.ltd`. |
 | `CONTACT_FROM` | From header. Default `Perseus Website <security@perseus.ltd>`. The address must be a verified Resend sender. |
 
 Put secrets in a systemd drop-in or `/etc/perseus.env` (mode `0600`), not in the git tree.

@@ -104,7 +104,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const to = process.env.CONTACT_TO || "info@perseus.ltd";
+  const to = process.env.CONTACT_TO || "security@perseus.ltd";
   const from = process.env.CONTACT_FROM || "Perseus Website <security@perseus.ltd>";
   const name = singleLine(fields.name);
   const email = singleLine(fields.email);

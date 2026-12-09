@@ -103,7 +103,7 @@ export default function SecurityPage() {
             </a>
           </p>
           <p className="mt-3 text-sm text-faint">
-            General project inquiries still go to{" "}
+            General project inquiries also go to{" "}
             <a className="text-link" href={`mailto:${SITE.email}`}>
               {SITE.email}
             </a>

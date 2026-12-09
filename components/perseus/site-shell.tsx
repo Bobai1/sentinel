@@ -161,11 +161,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <h2 className="text-sm font-semibold">Contact</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a className="text-link" href={`mailto:${SITE.email}`}>
-                  {SITE.email}
-                </a>
-              </li>
-              <li>
                 <a className="text-link" href={`mailto:${SITE.securityEmail}`}>
                   {SITE.securityEmail}
                 </a>

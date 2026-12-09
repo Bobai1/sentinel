@@ -6,7 +6,7 @@ One Next.js app. The Perseus marketing site is the root. Sentinel, the on-chain 
 
 Public pages: `/`, `/services` and each service, `/case-studies` and each study, `/team`, `/why-perseus`, `/contact`, `/security`, and `/.well-known/security.txt`.
 
-The contact form posts to `POST /api/contact`. The handler checks the fields, rate-limits by IP, and sends the message through the Resend HTTP API. `RESEND_API_KEY`, `CONTACT_TO` (default `info@perseus.ltd`), and `CONTACT_FROM` (default `Perseus Website <security@perseus.ltd>`) configure it. If the key is missing the route returns a clear error and the form falls back to a mailto draft.
+The contact form posts to `POST /api/contact`. The handler checks the fields, rate-limits by IP, and sends the message through the Resend HTTP API. `RESEND_API_KEY`, `CONTACT_TO` (default `security@perseus.ltd`), and `CONTACT_FROM` (default `Perseus Website <security@perseus.ltd>`) configure it. If the key is missing the route returns a clear error and the form falls back to a mailto draft.
 
 ## Sentinel
 

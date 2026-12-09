@@ -216,10 +216,6 @@ export function ContactForm() {
           <a className="text-link" href={`mailto:${SITE.email}`}>
             {SITE.email}
           </a>
-          . Vulnerability reports go to{" "}
-          <a className="text-link" href={`mailto:${SITE.securityEmail}`}>
-            {SITE.securityEmail}
-          </a>
           .
         </p>
       )}

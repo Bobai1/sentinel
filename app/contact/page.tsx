@@ -6,7 +6,7 @@ import { SITE } from "@/lib/perseus/site";
 export const metadata = pageMetadata({
   title: "Contact — Perseus",
   description:
-    "Tell Perseus about an audit, a review, an incident, or a build. info@perseus.ltd. Vulnerability reports go to security@perseus.ltd.",
+    "Tell Perseus about an audit, a review, an incident, or a build. Email security@perseus.ltd.",
   path: "/contact",
 });
 
@@ -47,11 +47,6 @@ export default function ContactPage() {
           <section className="panel p-6">
             <h2 className="font-semibold">Direct contact</h2>
             <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a className="text-link" href={`mailto:${SITE.email}`}>
-                  {SITE.email}
-                </a>
-              </li>
               <li>
                 <a className="text-link" href={`mailto:${SITE.securityEmail}`}>
                   {SITE.securityEmail}
