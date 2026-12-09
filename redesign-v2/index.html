@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Perseus — Threat Archive</title>
+    <title>Perseus — Threat intelligence</title>
     <meta
       name="description"
-      content="Concept preview. The Perseus crawler rests on a network web: security intelligence for software companies."
+      content="Breach and hack intelligence for software companies: a live incident record, an API, and compliance screening."
     />
     <link rel="icon" href="%BASE_URL%favicon.svg" />
     <script>
@@ -17,54 +17,256 @@
   </head>
   <body>
     <a class="skip" href="#hero">Skip to content</a>
-    <main id="story">
-      <div class="stage">
-        <div class="web-wrap" aria-hidden="true">
-          <svg id="web" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
-        </div>
-        <div class="crawler-wrap">
-          <svg
-            id="crawler"
-            viewBox="0 0 800 800"
-            role="img"
-            aria-label="The Perseus crawler, a pale mechanical spider resting on a network web."
-          ></svg>
-        </div>
 
-        <header class="topbar">
-          <p class="mono">Perseus / Threat Archive</p>
-          <p class="mono chapters">
-            <span class="label-01">01 / Field</span>
-            <span class="label-02">02 / Origin</span>
+    <header class="top" id="top">
+      <a class="wordmark" href="#hero">Perseus</a>
+      <nav class="pill" aria-label="Primary">
+        <a href="#offer">Product</a>
+        <a href="#register">Incidents</a>
+        <a href="https://perseus.ltd/api">API</a>
+        <a href="https://perseus.ltd/api#plans">Pricing</a>
+        <a href="https://perseus.ltd/research">Research</a>
+        <a href="https://perseus.ltd/contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="mark" id="mark" aria-hidden="true">
+      <svg viewBox="0 0 150 108" fill="none">
+        <ellipse cx="75" cy="66" rx="13.5" ry="19" />
+        <ellipse cx="75" cy="42" rx="8" ry="7" />
+        <path d="M75 49.5 V56" />
+        <path d="M68 39 C52 24 34 26 14 16" />
+        <path d="M82 39 C98 24 116 26 136 16" />
+        <path d="M66 43 C46 40 28 50 10 46" />
+        <path d="M84 43 C104 40 122 50 140 46" />
+        <path d="M66 48 C44 62 28 74 12 84" />
+        <path d="M84 48 C106 62 122 74 138 84" />
+        <path d="M69 52 C52 70 42 86 28 98" />
+        <path d="M81 52 C98 70 108 86 122 98" />
+      </svg>
+    </div>
+
+    <main>
+      <div class="hero-scroll" id="hero">
+        <section class="hero" aria-label="Hero">
+          <img
+            class="hero-photo"
+            src="%BASE_URL%photos/dew-strand.jpg"
+            width="1400"
+            height="934"
+            alt="Close view of a spider web strung with dew, against a warm blurred background."
+          />
+          <p class="kicker">Perseus / Threat archive</p>
+          <p class="kicker quiet">01 / Field notes</p>
+          <h1>We keep the incident record.</h1>
+          <p class="value">
+            Breach and hack intelligence for software companies: a live incident record, an API, and compliance screening.
           </p>
-          <p class="mono live"><i class="live-dot" aria-hidden="true"></i>Monitoring / Live</p>
-        </header>
-
-        <p class="mono scroll-hint">Scroll</p>
-
-        <section class="hero-copy" id="hero" aria-label="Hero">
-          <hr class="rule" />
-          <p class="mono kicker">01 / Field</p>
-          <h1>The crawler on the<br />software web.</h1>
-          <div class="hero-foot">
-            <p class="deck">
-              Security intelligence for SaaS, enterprise software, fintech, infrastructure, and crypto — one field, not a specialty.
-            </p>
-            <p class="mono disturb">Please do not disturb the crawler.</p>
-          </div>
-        </section>
-
-        <section class="origin-copy" id="origin" aria-label="Origin">
-          <hr class="rule" />
-          <p class="mono kicker">02 / Origin</p>
-          <h2>Breaches repeat across<br />every sector.</h2>
-          <div class="origin-foot">
-            <p class="deck">
-              Perseus Ltd watches software companies in every sector. SaaS, enterprise, fintech, infrastructure, and crypto as one strand. The same kinds of failure keep crossing the field: a key, a trust boundary, a path nobody meant to leave open.
-            </p>
+          <div class="actions">
+            <a class="btn btn-solid" href="https://perseus.ltd/api">Get API access</a>
+            <a class="btn btn-ghost" href="https://perseus.ltd/hackenomics">See live incidents</a>
           </div>
         </section>
       </div>
+
+      <section class="offer chapter" id="offer" aria-labelledby="offer-title">
+        <p class="kicker">What we offer</p>
+        <h2 id="offer-title">Three ways to use the record.</h2>
+        <div class="offer-grid">
+          <article>
+            <p class="index">01</p>
+            <h3>Incidents API</h3>
+            <p>
+              Read-only JSON of Perseus incident records. The published feed is crypto security incidents, and each record says where it came from.
+            </p>
+            <p class="who">For a quick look, or for a security team that wants the full history and the evidence.</p>
+            <p class="plan">
+              No key: 10 requests a day, last 30 days, no evidence. Free key: 100 a day, one per email. Builder: 20,000 a day, full history and evidence. Studio: 100,000 a day, for security teams. Paid plans are set up by email while billing is finalised. No public price.
+            </p>
+            <a class="text-link" href="https://perseus.ltd/api">Open the API</a>
+          </article>
+          <article>
+            <p class="index">02</p>
+            <h3>Compliance screening</h3>
+            <p>
+              One check returns allow, review, or block, with the evidence behind it. USDT and USDC freeze events, sanctions lists, and taint across one to three hops, on Ethereum and Tron.
+            </p>
+            <p class="who">For payment gateways, OTC desks, exchangers and ATM operators. One module, not the whole practice.</p>
+            <p class="plan">
+              Metered: pay per check, no minimum, no sales call. Monthly: a fixed allowance, with alerting on your own addresses. The page does not publish a fee.
+            </p>
+            <a class="text-link" href="https://perseus.ltd/compliance">Read the compliance check</a>
+          </article>
+          <article>
+            <p class="index">03</p>
+            <h3>Research and Hackenomics</h3>
+            <p>
+              Hackenomics shows what crypto hacks cost and where the money went. Figures come from DeFiLlama’s public dataset and are re-checked every 10 minutes. Research notes are written from incidents Perseus has verified.
+            </p>
+            <p class="who">For anyone reading the public record. Nothing on this page is a Perseus estimate.</p>
+            <p class="plan">Free to read. Two notes are published: “Keys, not code” and “How much stolen crypto comes back?”</p>
+            <p class="links">
+              <a class="text-link" href="https://perseus.ltd/hackenomics">Open Hackenomics</a>
+              <a class="text-link" href="https://perseus.ltd/research">Read the research</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="origin chapter" id="origin" aria-labelledby="origin-title">
+        <p class="kicker">02 / Origin</p>
+        <h2 id="origin-title">The same failure keeps crossing sectors.</h2>
+        <figure class="bleed">
+          <div class="bleed-frame">
+            <img
+              src="%BASE_URL%photos/dew-web.jpg"
+              width="1400"
+              height="932"
+              alt="Dew drops strung along a spider web hung between dark branches, with a soft landscape behind."
+              id="origin-photo"
+            />
+          </div>
+          <figcaption>
+            A web in the field. Photograph by Jean-Paul Wettstein.
+            <a href="https://www.pexels.com/photo/spiderweb-in-dew-19034150/">Pexels</a>
+          </figcaption>
+        </figure>
+        <div class="split">
+          <div>
+            <p class="lede">
+              Perseus watches software companies: SaaS, enterprise, fintech, cloud and infrastructure, and crypto as one strand. An audit is a point in time. The record is what happens in between, and after.
+            </p>
+            <p>
+              The practice leads with audits, reviews, incident response, and monitoring. The published incident feed, today, is the crypto security record. The watch is wider than that feed. We do not fill the other strands with incidents the API did not return.
+            </p>
+            <p><a class="text-link dark" href="https://perseus.ltd/about">The practice, on perseus.ltd</a></p>
+          </div>
+          <ol class="services">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>SaaS security audits</strong>
+                <p>Code, configuration and architecture review, testing, and a written path to remediation.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Security reviews and penetration testing</strong>
+                <p>Applications, APIs, admin tools and infrastructure around the product.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Incident response</strong>
+                <p>A technical partner when something has gone wrong.</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <strong>Monitoring and bug bounty readiness</strong>
+                <p>Watch the platform, and be ready for other people to watch it too.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="register chapter" id="register" aria-labelledby="register-title">
+        <div class="register-head">
+          <div>
+            <p class="kicker">03 / Register</p>
+            <h2 id="register-title">The living register.</h2>
+          </div>
+          <p class="register-note" id="register-note">
+            Rows come from the public incidents API. No key is sent from this page. Without a key, the API returns the last 30 days.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Perseus incidents, newest first, as the public API returns them.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Victim</th>
+                <th scope="col">Sector</th>
+                <th scope="col">Loss</th>
+                <th scope="col">Attack</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="register-body">
+              <tr>
+                <td colspan="6" class="waiting">Asking the public incident API…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine" id="register-foot">
+          Sector is read from the record’s entity type: infrastructure, a centralised exchange as fintech, and protocol, bridge, wallet or other as crypto. SaaS, enterprise and cloud stay empty unless a record says so.
+          <a href="https://perseus.ltd/api/v1/incidents">Raw JSON</a>
+          ·
+          <a href="https://perseus.ltd/hackenomics">Hackenomics</a>
+        </p>
+      </section>
+
+      <section class="field chapter" id="field" aria-labelledby="field-title">
+        <div class="field-pin">
+          <div class="field-intro">
+            <div>
+              <p class="kicker">04 / The field</p>
+              <h2 id="field-title">Where the watch is pointed.</h2>
+            </div>
+            <p class="field-lede">
+              SaaS, enterprise, fintech, cloud and infrastructure, and crypto as one strand. These are photographs of settings, not of clients, and not of incidents.
+            </p>
+          </div>
+          <div class="field-viewport" id="field-viewport">
+            <div class="field-track" id="field-track">
+              <figure>
+                <img src="%BASE_URL%photos/dew-strand.jpg" width="1400" height="934" alt="A dew-covered spider web against a warm, out-of-focus background." />
+                <figcaption><span>01 / The web</span> Dew on a web. Matheus Bertelli.</figcaption>
+              </figure>
+              <figure>
+                <img src="%BASE_URL%photos/hands.jpg" width="1400" height="934" alt="Hands typing on a laptop keyboard, seen from above, with headphones and a notebook beside it." />
+                <figcaption><span>02 / SaaS</span> Where product work happens. Ron Lach.</figcaption>
+              </figure>
+              <figure>
+                <img src="%BASE_URL%photos/concrete.jpg" width="1400" height="934" alt="Sunlight falling across a bare concrete wall and a pale tiled floor." />
+                <figcaption><span>03 / Enterprise</span> A quiet room. Jan van der Wolf.</figcaption>
+              </figure>
+              <figure>
+                <img src="%BASE_URL%photos/server-aisle.jpg" width="1400" height="934" alt="A long aisle of server racks in a data centre, with a cart and a monitor at the far end." />
+                <figcaption><span>04 / Infrastructure</span> The machines underneath. Brett Sayles. Cloud sits with this strand.</figcaption>
+              </figure>
+              <figure class="field-note">
+                <p class="kicker">05 / The other strands</p>
+                <p class="note-title">Fintech, and crypto as one strand.</p>
+                <p>
+                  Fintech is in the watch. Crypto is one segment of it, and it is the segment the public incident feed currently documents. The other strands are not filled in with invented rows.
+                </p>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="colophon">
+        <p class="wordmark static">Perseus</p>
+        <p>
+          Perseus Ltd. <a href="mailto:info@perseus.ltd">info@perseus.ltd</a>
+          · <a href="mailto:security@perseus.ltd">security@perseus.ltd</a>
+          · <a href="https://x.com/PerseusLtdSec">@PerseusLtdSec</a>
+          · <a href="https://www.linkedin.com/company/perseusltd">LinkedIn</a>
+        </p>
+        <p>
+          Photographs under the <a href="https://www.pexels.com/license/">Pexels License</a>.
+          Names, files and photo pages are in CREDITS.md beside this preview.
+          Pricing on the live site is the API plan list: there is no /pricing page, and no fee is published.
+        </p>
+      </footer>
     </main>
     <script type="module" src="/src/main.js"></script>
   </body>

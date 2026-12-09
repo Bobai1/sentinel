@@ -1,41 +1,29 @@
-# Perseus scroll story — concept stage
+# Perseus scroll story — opening chapters
 
-Standalone static preview of the first two frames of the perseus.ltd scroll story.
+A static preview of the opening of perseus.ltd. Mostly off-white, with one black hero. Photography is real and credited in `CREDITS.md`. The spider is a small ink drawing.
 
-This cut is the **hero** and a **rough origin transition** only. Later chapters (incident register, threat web, products, instinct, research, contact) are not in this build.
+This cut stops after the hero, the offer, the origin, the living register, and one photographic chapter. Later chapters are not here.
 
-## What you see
+## What is on the page
 
-1. **Hero.** The crawler — a pale, mechanical spider — rests in the centre of a faint network web. Full-viewport, full width.
-2. **Scroll.** The camera pulls back: the web spreads to the edges, the crawler draws in and opens its stance, and a first origin line comes up.
-
-Copy is taken from the live positioning of Perseus Ltd (security intelligence for software companies, crypto as one sector). No invented clients, stats, or quotes.
+- **Hero.** What Perseus sells, in one line, with links to the live API and Hackenomics.
+- **What we offer.** The Incidents API, compliance screening, and research / Hackenomics. Limits are the ones published on perseus.ltd. There is no public price, and `/pricing` is not a page, so Pricing in the nav goes to the API plan list.
+- **Origin.** Why the watch is wider than one sector, beside a field photograph.
+- **Register.** Live rows from `https://perseus.ltd/api/v1/incidents`, then `/api/v1/incidents` if that fails. If both fail, the table says so and stays empty.
+- **The field.** A horizontal strip of photographs on a wide screen. It stacks on small screens and when motion is reduced.
 
 ## Build
-
-From this folder:
 
 ```bash
 npm install
 npm run build
-```
-
-Output: `redesign-v2/dist/`. Assets are emitted with base path `/v2/`, so the folder is meant to be served at `https://perseus.ltd/v2/`.
-
-Preview locally:
-
-```bash
 npm run preview
 ```
 
-Then open `http://127.0.0.1:4173/v2/`.
+Output is `redesign-v2/dist/`, with base path `/v2/`. Open `http://127.0.0.1:4173/v2/`.
 
-`?frame=origin` jumps to the transition frame (used for screenshots).
+`?at=offer`, `?at=origin`, `?at=register`, or `?at=field` jumps to that chapter.
 
 ## Motion
 
-GSAP ScrollTrigger scrubs the transition. Lenis smooths wheel scrolling and leaves touch scrolling native. Animation is transform and opacity only: the web scales by an SVG transform, the crawler by CSS transform, leg joints by SVG `rotate`. There is no infinite animation, blur, or drop-shadow. `prefers-reduced-motion: reduce` stacks the two frames as a static page.
-
-## Stack
-
-Plain HTML, CSS, and JS, bundled with Vite. GSAP, ScrollTrigger, and Lenis are dependencies. The crawler and web are hand-built SVG.
+Lenis smooths the wheel. ScrollTrigger moves the ink spider, a slight vertical drift on the origin photograph, and the horizontal field strip. Those are transforms only. `prefers-reduced-motion: reduce` leaves a static page and stacks the photographs.
