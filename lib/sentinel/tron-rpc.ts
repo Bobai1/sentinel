@@ -2,6 +2,12 @@ import { createHash } from "node:crypto";
 import { request as httpsRequest } from "node:https";
 
 const API = (process.env.SENTINEL_TRON_RPC_URL || "https://api.trongrid.io").replace(/\/$/, "");
+// Free TronGrid API key (optional): sent only to api.trongrid.io; keyless when unset.
+const TRONGRID_KEY = (process.env.TRONGRID_API_KEY || "").trim();
+function tronGridHeaders(url: URL): Record<string, string> {
+  return TRONGRID_KEY && url.hostname === "api.trongrid.io" ? { "TRON-PRO-API-KEY": TRONGRID_KEY } : {};
+}
+
 const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 
 export class TronRpcError extends Error {}
@@ -71,7 +77,7 @@ function get(path: string, timeoutMs: number) {
         hostname: url.hostname,
         path: `${url.pathname}${url.search}`,
         method: "GET",
-        headers: { accept: "application/json", "user-agent": "sentinel-detector/1.0" },
+        headers: { accept: "application/json", "user-agent": "sentinel-detector/1.0", ...tronGridHeaders(url) },
         timeout: timeoutMs,
       },
       (response) => {
@@ -106,6 +112,7 @@ function post(path: string, body: unknown, timeoutMs: number) {
           "content-length": Buffer.byteLength(payload),
           accept: "application/json",
           "user-agent": "sentinel-detector/1.0",
+          ...tronGridHeaders(url),
         },
         timeout: timeoutMs,
       },
