@@ -84,7 +84,7 @@
 
   var ROOT = document.documentElement;
   var KEY = "perseus-redesign";
-  var CSS_HREF = "/perseus-redesign.css?v=13";
+  var CSS_HREF = "/perseus-redesign.css?v=14";
   var ON_CLASS = "perseus-redesign";
   var mqReduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   function reduced() { return !!(mqReduce && mqReduce.matches); }
@@ -139,7 +139,7 @@
         return true;
       }
     } catch (e) {}
-    return true; /* default ON for all visitors; ?redesign=0 opts out */
+    return true; /* default ON again since 9 Dec 2026 after perf fix; ?redesign=0 opts out */
   }
 
   function ensureCss() {
@@ -214,6 +214,20 @@
     "}"
   ].join("\n");
   var VERT = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+
+  /* perf: pause hero animations + pointer vars while the hero is off screen */
+  function watchHero(hero) {
+    if (S.heroWatched === hero) return;
+    S.heroWatched = hero; S.heroVisible = true;
+    if (!("IntersectionObserver" in window)) return;
+    if (S.heroIO) S.heroIO.disconnect();
+    S.heroIO = new IntersectionObserver(function (es) {
+      S.heroVisible = !!(es[0] && es[0].isIntersecting);
+      hero.classList.toggle("psx-paused", !S.heroVisible);
+    }, { threshold: 0 });
+    S.heroIO.observe(hero);
+    S.observers.push(S.heroIO);
+  }
 
   function createBackground() {
     return; /* waves disabled */
@@ -340,8 +354,9 @@
     function resize() {
       var r = host.getBoundingClientRect();
       W = Math.max(1, r.width); H = Math.max(1, r.height);
-      canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var nd = Math.min(DPR, 1.25); /* perf: cap canvas pixel ratio */
+      canvas.width = Math.floor(W * nd); canvas.height = Math.floor(H * nd);
+      ctx.setTransform(nd, 0, 0, nd, 0, 0);
       var target = clamp(Math.round((W * H) / 15000), 24, 95);
       while (nodes.length < target) nodes.push(mk());
       nodes.length = target;
@@ -361,7 +376,7 @@
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
         if (move) {
-          a.x += a.vx; a.y += a.vy; a.p += 0.02;
+          a.x += a.vx * 2; a.y += a.vy * 2; a.p += 0.04;
           if (a.x < -20) a.x = W + 20; else if (a.x > W + 20) a.x = -20;
           if (a.y < -20) a.y = H + 20; else if (a.y > H + 20) a.y = -20;
           dx = a.x - mouse.x; dy = a.y - mouse.y; d2 = dx * dx + dy * dy;
@@ -388,15 +403,20 @@
         a = nodes[i];
         var tw = 0.55 + 0.45 * Math.sin(a.p);
         ctx.fillStyle = "rgba(" + a.c + "," + (0.5 + tw * 0.5).toFixed(3) + ")";
-        ctx.shadowColor = "rgba(" + a.c + ",0.9)"; ctx.shadowBlur = 8;
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r * (0.8 + tw * 0.4), 0, 6.2832); ctx.fill();
+        var rr = a.r * (0.8 + tw * 0.4);
+        ctx.beginPath(); ctx.arc(a.x, a.y, rr, 0, 6.2832); ctx.fill();
+        /* perf: faux glow = one larger faint disc (shadowBlur is very slow on canvas) */
+        ctx.fillStyle = "rgba(" + a.c + ",0.12)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, rr * 3.2, 0, 6.2832); ctx.fill();
       }
-      ctx.shadowBlur = 0;
     }
-    function loop() {
+    var lastT = 0;
+    function loop(now) {
       if (!running) return;
       handle = requestAnimationFrame(loop);
       if (!visible || document.hidden) return;
+      if (now - lastT < 30) return;          /* perf: ~30fps is plenty for a slow particle drift */
+      lastT = now;
       frame(true);
     }
     var io = null;
@@ -510,7 +530,7 @@
     var CH = "0123456789abcdef", TOK = ["0x","fn","::","=>","{}","&&","!=","//"];
     var dpr = 1, W = 0, H = 0, fs = 14, cols = [], handle = 0, alive = true, last = 0, visible = true;
     function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = 1; /* perf: faint code rain does not need hi-dpi */
       var r = host.getBoundingClientRect();
       W = Math.max(1, r.width); H = Math.max(1, r.height);
       canvas.width = W * dpr; canvas.height = H * dpr;
@@ -522,6 +542,8 @@
       for (var i = 0; i < n; i++) cols.push({ x: i * fs * 1.9 + fs * 0.5, y: Math.random() * H - H * 0.3, sp: 0.6 + Math.random() * 1.6, len: 12 + Math.floor(Math.random() * 22), gold: Math.random() < 0.18, glyphs: [] });
     }
     function glyph() { return Math.random() < 0.12 ? TOK[(Math.random() * TOK.length) | 0] : CH[(Math.random() * 16) | 0]; }
+    function maskH(u) { return u < 0.38 ? 0.55 - (0.25 * u / 0.38) : u < 0.62 ? 0.3 + 0.55 * (u - 0.38) / 0.24 : 0.85 + 0.15 * (u - 0.62) / 0.38; }
+    function maskV(v) { return v < 0.7 ? 1 : v > 1 ? 0 : (1 - v) / 0.3; }
     function draw(step) {
       ctx.clearRect(0, 0, W, H);
       ctx.font = "500 " + fs + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
@@ -534,19 +556,21 @@
           if (gy < -fs || gy > H + fs) continue;
           var g = c.glyphs[k] || (c.glyphs[k] = glyph());
           var a = (1 - k / c.len);
-          if (k === 0) { ctx.fillStyle = c.gold ? "rgba(255,226,150," + 0.95 + ")" : "rgba(214,200,255,0.9)"; ctx.shadowColor = c.gold ? "rgba(240,190,90,0.9)" : "rgba(139,108,255,0.9)"; ctx.shadowBlur = 10; }
+          if (k === 0) { ctx.fillStyle = c.gold ? "rgba(255,226,150," + 0.95 + ")" : "rgba(214,200,255,0.9)"; }
           else { ctx.shadowBlur = 0; ctx.fillStyle = c.gold ? "rgba(232,180,80," + (a * 0.8) + ")" : (k % 3 ? "rgba(139,108,255," + (a * 0.75) + ")" : "rgba(91,140,255," + (a * 0.7) + ")"); }
+          ctx.globalAlpha = maskH(c.x / W) * maskV(gy / H); /* perf: CSS mask on the canvas baked into the draw */
           ctx.fillText(g, c.x, gy);
         }
         if (c.y - c.len * fs * 1.15 > H) { c.y = Math.random() * -H * 0.4; c.sp = 0.6 + Math.random() * 1.6; c.glyphs = []; }
       }
-      ctx.shadowBlur = 0;
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
     }
     function loop(t) {
       if (!alive) return;
-      var dt = last ? Math.min(50, t - last) : 16; last = t;
-      if (visible && !document.hidden) draw(dt / 16);
       handle = requestAnimationFrame(loop);
+      if (last && t - last < 30) return;     /* perf: ~30fps */
+      var dt = last ? Math.min(66, t - last) : 16; last = t;
+      if (visible && !document.hidden) draw(dt / 16);
     }
     size();
     var io = null;
@@ -583,6 +607,7 @@
     if (!hero || hero === document.body) return;
     var isHome = !!$(".hero-grid", hero) || location.pathname === "/";
     addCls(hero, "psx-hero");
+    S.heroEl = hero; watchHero(hero);
     if (!isHome) addCls(hero, "psx-hero-sub");
 
     /* FX stack: network canvas, perspective floor, beams, vignette */
@@ -855,7 +880,7 @@
       var ev = lastPtr; if (!ev) return;
       /* global pointer → hero parallax + nebula drift */
       var px = (ev.clientX / window.innerWidth) * 2 - 1, py = (ev.clientY / window.innerHeight) * 2 - 1;
-      if (!reduced()) { ROOT.style.setProperty("--psx-px", px.toFixed(3)); ROOT.style.setProperty("--psx-py", py.toFixed(3)); }
+      if (!reduced() && S.heroEl && S.heroVisible) { /* perf: set on the hero (not <html>) so only its subtree restyles, and only while it is on screen */ S.heroEl.style.setProperty("--psx-px", px.toFixed(3)); S.heroEl.style.setProperty("--psx-py", py.toFixed(3)); }
       if (S.bg) S.bg.mouse = [px, py];
       if (reduced()) return;
       S.magnets = S.magnets.filter(function (b) { return b.isConnected; });
@@ -887,7 +912,8 @@
       if (y > 12) ROOT.classList.add("psx-scrolled"); else ROOT.classList.remove("psx-scrolled");
       if (S.bg) S.bg.scroll = y / vh;
       if (reduced()) return;
-      ROOT.style.setProperty("--psx-sy", clamp(y / vh, 0, 1).toFixed(3));
+      var sy = clamp(y / vh, 0, 1).toFixed(3);
+      if (S.heroEl && sy !== S.lastSy) { S.lastSy = sy; S.heroEl.style.setProperty("--psx-sy", sy); } /* perf: scoped to hero, only when changed */
     });
   }
   function onResize() {
@@ -1033,7 +1059,8 @@
   function teardown() {
     ROOT.classList.remove(ON_CLASS);
     ROOT.classList.remove("psx-scrolled");
-    ["--psx-px", "--psx-py", "--psx-sy"].forEach(function (k) { ROOT.style.removeProperty(k); });
+    ["--psx-px", "--psx-py", "--psx-sy"].forEach(function (k) { ROOT.style.removeProperty(k); if (S.heroEl) S.heroEl.style.removeProperty(k); });
+    S.lastSy = null;
     if (mo) { mo.disconnect(); mo = null; }
     clearTimeout(moTimer);
     S.timers.forEach(clearTimeout); S.timers = [];
