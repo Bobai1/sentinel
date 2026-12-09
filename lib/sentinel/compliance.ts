@@ -10,6 +10,7 @@ import {
   readFlows,
   insertAlerts,
   seedComplianceFromEnv,
+  migrateComplianceClientHashes,
   type Chain,
   type FreezeEvent,
   type RiskAddress,
@@ -129,12 +130,20 @@ function eventNameFor(topic: string): string {
   return "Blacklist";
 }
 
+/** Normalise a block number to an even-length 0x hex string (some nodes reject odd-length hex). */
+function toBlockHex(block: number): string {
+  if (!Number.isInteger(block) || block < 0) throw new Error(`invalid block number: ${block}`);
+  let hex = block.toString(16);
+  if (hex.length % 2 !== 0) hex = `0${hex}`;
+  return `0x${hex}`;
+}
+
 export async function pollEthereumFreezes(): Promise<{ events: FreezeEvent[]; error?: string }> {
   try {
     const head = parseInt(await getBlockNumber(), 16);
     const from = Math.max(0, head - 2);
-    const hexFrom = `0x${from.toString(16)}`;
-    const hexTo = `0x${head.toString(16)}`;
+    const hexFrom = toBlockHex(from);
+    const hexTo = toBlockHex(head);
     const events: FreezeEvent[] = [];
     for (const [symbol, token] of Object.entries(ETH_TOKENS)) {
       for (const topic of Object.values(token.events)) {
@@ -161,6 +170,12 @@ export async function pollEthereumFreezes(): Promise<{ events: FreezeEvent[]; er
   }
 }
 
+// Free TronGrid API key (optional): sent only to api.trongrid.io; keyless when unset.
+const TRONGRID_KEY = (process.env.TRONGRID_API_KEY || "").trim();
+function tronGridHeaders(url: URL): Record<string, string> {
+  return TRONGRID_KEY && url.hostname === "api.trongrid.io" ? { "TRON-PRO-API-KEY": TRONGRID_KEY } : {};
+}
+
 export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?: string }> {
   const api = (process.env.SENTINEL_TRON_RPC_URL || "https://api.trongrid.io").replace(/\/$/, "");
   const events: FreezeEvent[] = [];
@@ -175,7 +190,7 @@ export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?
               hostname: parsed.hostname,
               path: `${parsed.pathname}${parsed.search}`,
               method: "GET",
-              headers: { accept: "application/json", "user-agent": "sentinel-compliance/1.0" },
+              headers: { accept: "application/json", "user-agent": "sentinel-compliance/1.0", ...tronGridHeaders(parsed) },
               timeout: 12000,
             },
             (res) => {
@@ -218,6 +233,7 @@ export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?
 /** Store freeze events, mark addresses frozen, alert clients watching them. */
 export function applyFreezeEvents(events: FreezeEvent[]) {
   seedComplianceFromEnv();
+  migrateComplianceClientHashes();
   const active = events.filter((e) => !/removed|unblack/i.test(e.event));
   if (active.length === 0) return;
   insertFreezeEvents(events);

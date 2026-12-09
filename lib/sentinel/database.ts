@@ -1,9 +1,14 @@
 import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 
 type DbGlobal = typeof globalThis & { sentinelDatabase?: Database.Database };
 const dbGlobal = globalThis as DbGlobal;
+
+function sha256hex(v: string): string {
+  return createHash("sha256").update(v).digest("hex");
+}
 
 export type SentinelAlert = {
   id: string;
@@ -596,7 +601,7 @@ export function seedComplianceFromEnv() {
     items.forEach((r) => insertRisk.run(r.address, r.chain, r.token, r.reason, r.source, r.detail, r.now, r.now)),
   )(rows);
 
-  // Clients: name:sha256key:limit (hash computed in the API layer via env keys)
+  // Clients: name:rawkey:limit (field 2 is the RAW env key; we store sha256hex(raw) below so lookups by sha256hex match)
   const clientRaw = process.env.SENTINEL_COMPLIANCE_CLIENTS || '';
   const insertClient = db.prepare(`
     INSERT OR IGNORE INTO sentinel_clients
@@ -607,7 +612,29 @@ export function seedComplianceFromEnv() {
     entries.forEach((entry) => {
       const [name, hash, limit] = entry.split(':').map((s) => s.trim());
       if (!name || !hash) return;
-      insertClient.run(name.toLowerCase().replace(/[^a-z0-9-]/g, '-'), name, hash, 'meter', Number(limit) || 1000, now);
+      insertClient.run(name.toLowerCase().replace(/[^a-z0-9-]/g, '-'), name, sha256hex(hash), 'meter', Number(limit) || 1000, now);
     }),
   )(clientRaw.split(',').filter(Boolean));
+}
+
+/**
+ * One-time idempotent migration for Gap-1: rows seeded before the sha256 fix
+ * hold the RAW key in api_key_hash. Re-hash them so lookups by sha256hex(rawKey)
+ * succeed. Idempotent: only touches rows whose stored hash is not 64 hex chars.
+ * Returns the number of rows re-hashed.
+ */
+export function migrateComplianceClientHashes(): number {
+  const db = getSentinelDb();
+  const rows = db
+    .prepare("SELECT id, api_key_hash FROM sentinel_clients")
+    .all() as Array<{ id: string; api_key_hash: string }>;
+  const toFix = rows.filter((r) => !/^[0-9a-fA-F]{64}$/.test(r.api_key_hash ?? ""));
+  if (toFix.length === 0) return 0;
+  const update = db.prepare("UPDATE sentinel_clients SET api_key_hash = ? WHERE id = ?");
+  db.transaction(() => {
+    for (const row of toFix) {
+      update.run(sha256hex(row.api_key_hash ?? ""), row.id);
+    }
+  })();
+  return toFix.length;
 }

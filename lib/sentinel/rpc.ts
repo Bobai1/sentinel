@@ -100,11 +100,18 @@ export function getTransferLogs(hexNumber: string) {
 }
 
 
+/** Normalise a block ref to an even-length 0x hex string (some nodes reject odd-length hex). */
+function normaliseBlockHex(block: string): string {
+  const stripped = block.startsWith("0x") ? block.slice(2) : block;
+  if (!/^[0-9a-fA-F]+$/.test(stripped)) return block;
+  return `0x${stripped.padStart(stripped.length % 2 ? stripped.length + 1 : stripped.length, "0")}`;
+}
+
 /** Fetch event logs for a specific contract + topic over a block range. */
 export function getLogsByTopic(fromBlock: string, toBlock: string, address: string, topic: string) {
   return rpc<RpcLog[]>(
     "eth_getLogs",
-    [{ fromBlock, toBlock, address, topics: [topic] }],
+    [{ fromBlock: normaliseBlockHex(fromBlock), toBlock: normaliseBlockHex(toBlock), address, topics: [topic] }],
     25000,
   );
 }
