@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perseus — Threat Archive</title>
+    <meta
+      name="description"
+      content="Concept preview. The Perseus crawler rests on a network web: security intelligence for software companies."
+    />
+    <link rel="icon" href="%BASE_URL%favicon.svg" />
+    <script>
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("reduced");
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#hero">Skip to content</a>
+    <main id="story">
+      <div class="stage">
+        <div class="web-wrap" aria-hidden="true">
+          <svg id="web" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+        </div>
+        <div class="crawler-wrap">
+          <svg
+            id="crawler"
+            viewBox="0 0 800 800"
+            role="img"
+            aria-label="The Perseus crawler, a pale mechanical spider resting on a network web."
+          ></svg>
+        </div>
+
+        <header class="topbar">
+          <p class="mono">Perseus / Threat Archive</p>
+          <p class="mono chapters">
+            <span class="label-01">01 / Field</span>
+            <span class="label-02">02 / Origin</span>
+          </p>
+          <p class="mono live"><i class="live-dot" aria-hidden="true"></i>Monitoring / Live</p>
+        </header>
+
+        <p class="mono scroll-hint">Scroll</p>
+
+        <section class="hero-copy" id="hero" aria-label="Hero">
+          <hr class="rule" />
+          <p class="mono kicker">01 / Field</p>
+          <h1>The crawler on the<br />software web.</h1>
+          <div class="hero-foot">
+            <p class="deck">
+              Security intelligence for SaaS, enterprise software, fintech, infrastructure, and crypto — one field, not a specialty.
+            </p>
+            <p class="mono disturb">Please do not disturb the crawler.</p>
+          </div>
+        </section>
+
+        <section class="origin-copy" id="origin" aria-label="Origin">
+          <hr class="rule" />
+          <p class="mono kicker">02 / Origin</p>
+          <h2>Breaches repeat across<br />every sector.</h2>
+          <div class="origin-foot">
+            <p class="deck">
+              Perseus Ltd watches software companies in every sector. SaaS, enterprise, fintech, infrastructure, and crypto as one strand. The same kinds of failure keep crossing the field: a key, a trust boundary, a path nobody meant to leave open.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
