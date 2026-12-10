@@ -31,7 +31,8 @@ const ETH_TOKENS = {
     address: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
     events: {
       Blacklisted: "0xffa4e6181777692565cf28528fc88fd1516ea86b56da075235fa575af6a4b855",
-      Unblacklisted: "0x7534c63860313c46c473e4e98328fc88fd1516ea86b56da075235fa575af6a4b855",
+      // UnBlacklisted(address) in Circle FiatToken; the previous value was a corrupt 67-hex-digit topic.
+      Unblacklisted: "0x117e3210bb9aa7d9baff172026820255c6f6c30ba8999d1c2fd88e2848137c4e",
     },
   },
 } as const;
@@ -130,12 +131,10 @@ function eventNameFor(topic: string): string {
   return "Blacklist";
 }
 
-/** Normalise a block number to an even-length 0x hex string (some nodes reject odd-length hex). */
+/** Normalise a block number to a canonical 0x hex string (even-length leading-zero hex is rejected by some nodes). */
 function toBlockHex(block: number): string {
   if (!Number.isInteger(block) || block < 0) throw new Error(`invalid block number: ${block}`);
-  let hex = block.toString(16);
-  if (hex.length % 2 !== 0) hex = `0${hex}`;
-  return `0x${hex}`;
+  return `0x${block.toString(16)}`;
 }
 
 export async function pollEthereumFreezes(): Promise<{ events: FreezeEvent[]; error?: string }> {
@@ -143,11 +142,13 @@ export async function pollEthereumFreezes(): Promise<{ events: FreezeEvent[]; er
     const head = parseInt(await getBlockNumber(), 16);
     const from = Math.max(0, head - 2);
     const hexFrom = toBlockHex(from);
-    const hexTo = toBlockHex(head);
     const events: FreezeEvent[] = [];
     for (const [symbol, token] of Object.entries(ETH_TOKENS)) {
       for (const topic of Object.values(token.events)) {
-        const logs = await getLogsByTopic(hexFrom, hexTo, token.address, topic);
+        // Pin toBlock to "latest": a lagging load-balanced backend can never
+        // reject a toBlock past its own head ("block range extends beyond current
+        // head block"); the poll window stays bounded by from.
+        const logs = await getLogsByTopic(hexFrom, "latest", token.address, topic);
         for (const log of logs) {
           const address = padAddress(log.topics[1] ?? "");
           if (!address.startsWith("0x")) continue;
@@ -176,14 +177,30 @@ function tronGridHeaders(url: URL): Record<string, string> {
   return TRONGRID_KEY && url.hostname === "api.trongrid.io" ? { "TRON-PRO-API-KEY": TRONGRID_KEY } : {};
 }
 
+/** TronGrid rate-limits bursts (HTTP 429, even with a key): retry twice with a short backoff. */
+async function retryTronRateLimit<T>(run: () => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await run();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (attempt >= 2 || !/TronGrid 429/.test(message)) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 2000 * (attempt + 1)));
+    }
+  }
+}
+
 export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?: string }> {
   const api = (process.env.SENTINEL_TRON_RPC_URL || "https://api.trongrid.io").replace(/\/$/, "");
   const events: FreezeEvent[] = [];
+  let requested = 0;
   try {
     for (const [symbol, contract] of Object.entries(TRON_TOKENS)) {
       for (const eventName of ["AddedBlacklist", "AddedBlackList", "Blacklisted"]) {
+        // Space requests out: TronGrid answers bursts with HTTP 429, even with an API key.
+        if (requested++ > 0) await new Promise((resolve) => setTimeout(resolve, 700));
         const url = `${api}/v1/contracts/${contract}/events?event_name=${eventName}&limit=20`;
-        const text = await new Promise<string>((resolve, reject) => {
+        const text = await retryTronRateLimit(() => new Promise<string>((resolve, reject) => {
           const parsed = new URL(url);
           const req = httpsRequest(
             {
@@ -205,7 +222,7 @@ export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?
           req.on("timeout", () => req.destroy(new Error("TronGrid timeout")));
           req.on("error", reject);
           req.end();
-        });
+        }));
         const json = JSON.parse(text) as { data?: Array<Record<string, unknown>> };
         for (const item of json.data ?? []) {
           const address = String(item.address ?? item._user ?? item.user ?? "");

@@ -91,27 +91,79 @@ export type RpcLog = {
   logIndex: string;
 };
 
-export function getTransferLogs(hexNumber: string) {
-  return rpc<RpcLog[]>(
-    "eth_getLogs",
-    [{ fromBlock: hexNumber, toBlock: hexNumber, topics: [TRANSFER_TOPIC] }],
-    25000,
-  );
+export async function getTransferLogs(hexNumber: string): Promise<RpcLog[]> {
+  const block = normaliseBlockHex(hexNumber);
+  try {
+    return await rpc<RpcLog[]>(
+      "eth_getLogs",
+      [{ fromBlock: block, toBlock: block, topics: [TRANSFER_TOPIC] }],
+      25000,
+    );
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    // A block beyond the (possibly lagging) node's head has no logs yet.
+    if (/beyond (current )?head|range extends/i.test(message)) return [];
+    throw error;
+  }
 }
 
 
-/** Normalise a block ref to an even-length 0x hex string (some nodes reject odd-length hex). */
-function normaliseBlockHex(block: string): string {
-  const stripped = block.startsWith("0x") ? block.slice(2) : block;
+/**
+ * Canonical Ethereum JSON-RPC quantity for a block ref: "0x" + hex digits with
+ * no leading zeros ("0x0" for zero). Never padded: nodes reject leading-zero
+ * quantities ("hex number with leading zero digits"). Tags (latest, earliest,
+ * pending, safe, finalized) pass through; decimal numbers are converted.
+ * Anything unrecognised is returned unchanged.
+ */
+export function normaliseBlockHex(block: string | number | bigint): string {
+  if (typeof block === "number" || typeof block === "bigint") {
+    if ((typeof block === "number" && !Number.isSafeInteger(block)) || block < 0) {
+      throw new RpcError(`invalid block number: ${String(block)}`);
+    }
+    return `0x${block.toString(16)}`;
+  }
+  const value = block.trim();
+  if (/^(latest|earliest|pending|safe|finalized)$/i.test(value)) return value.toLowerCase();
+  const stripped = /^0x/i.test(value) ? value.slice(2) : value;
   if (!/^[0-9a-fA-F]+$/.test(stripped)) return block;
-  return `0x${stripped.padStart(stripped.length % 2 ? stripped.length + 1 : stripped.length, "0")}`;
+  const digits = stripped.replace(/^0+(?=[0-9a-fA-F])/, "").toLowerCase();
+  return `0x${digits}`;
 }
 
-/** Fetch event logs for a specific contract + topic over a block range. */
-export function getLogsByTopic(fromBlock: string, toBlock: string, address: string, topic: string) {
-  return rpc<RpcLog[]>(
-    "eth_getLogs",
-    [{ fromBlock: normaliseBlockHex(fromBlock), toBlock: normaliseBlockHex(toBlock), address, topics: [topic] }],
-    25000,
-  );
+/**
+ * Alternate block hex after a node rejected one. The only valid alternate is the
+ * canonical form (never padded); null when the input is already canonical or is
+ * not a plain hex number, so callers never retry with a padded form.
+ */
+export function altBlockHex(hex: string, _failure: string): string | null {
+  const stripped = hex.startsWith("0x") ? hex.slice(2) : hex;
+  if (!/^[0-9a-fA-F]+$/.test(stripped)) return null;
+  const canonical = normaliseBlockHex(hex);
+  return canonical !== hex ? canonical : null;
+}
+
+/**
+ * Fetch event logs for a specific contract + topic over a block range.
+ *
+ * Every block ref is sent in canonical form (see normaliseBlockHex: no leading
+ * zeros, never padded). Public nodes reject padded quantities ("hex number with
+ * leading zero digits"). A lagging backend can reject a range past its head
+ * ("block range extends beyond current head block"), which yields [].
+ */
+export async function getLogsByTopic(fromBlock: string, toBlock: string, address: string, topic: string): Promise<RpcLog[]> {
+  if (!/^0x[0-9a-fA-F]{64}$/.test(topic)) throw new RpcError(`invalid log topic (expected 32-byte hex): ${topic.slice(0, 12)}...`);
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) throw new RpcError("invalid contract address for eth_getLogs");
+  const baseFrom = normaliseBlockHex(fromBlock);
+  const useTo = toBlock ? normaliseBlockHex(toBlock) : "latest";
+  const call = (fromHex: string) =>
+    rpc<RpcLog[]>("eth_getLogs", [{ fromBlock: fromHex, toBlock: useTo, address, topics: [topic] }], 25000);
+  try {
+    return await call(baseFrom);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/beyond (current )?head|range extends/i.test(message)) return [];
+    const altFrom = altBlockHex(baseFrom, message);
+    if (altFrom && altFrom !== baseFrom) return await call(altFrom);
+    throw error;
+  }
 }
