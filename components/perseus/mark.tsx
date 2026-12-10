@@ -28,12 +28,7 @@ export function StudyMark({ index, title }: { index: number; title: string }) {
   );
 }
 
-export function Logo({ className = "h-8 w-8" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#2c62e0" />
-      <circle cx="16" cy="16" r="7.2" fill="none" stroke="#f4f7ff" strokeWidth="1.6" />
-      <circle cx="21.6" cy="12.1" r="1.7" fill="#f4f7ff" />
-    </svg>
-  );
+export function Logo({ className = "h-7 w-auto" }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/logo.png?v=2" alt="" aria-hidden="true" className={className} width={28} height={28} />;
 }

@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { team, teamValues } from "@/lib/perseus/content";
+import { LinkedInLink } from "@/components/perseus/linkedin-link";
 import { pageMetadata } from "@/lib/perseus/metadata";
 
 export const metadata = pageMetadata({
   title: "Team — Perseus",
   description:
-    "Bobby Jonker, Les Vorster, Olya Matveeva, and Viktor Tyshchenko. SaaS security, integrations, identity, and infrastructure.",
+    "Bobby Jonker, Viktor Tyshchenko, Les Vorster, and Olga Matveeva. SaaS security, integrations, identity, and infrastructure.",
   path: "/team",
 });
 
@@ -60,6 +61,9 @@ export default function TeamPage() {
                   </p>
                   <h3 className="mt-2 text-2xl font-semibold tracking-tight">{person.name}</h3>
                   <p className="mt-1 text-sm text-accent">{person.role}</p>
+                  <div className="mt-2">
+                    <LinkedInLink href={person.linkedin} name={person.name} />
+                  </div>
                 </div>
                 <div className="md:col-span-8">
                   <p className="leading-relaxed text-muted">{person.bio}</p>

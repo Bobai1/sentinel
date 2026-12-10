@@ -114,7 +114,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-2.5">
-              <Logo className="h-7 w-7" />
+              <Logo className="h-7 w-auto" />
               <span className="font-semibold">Perseus</span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">

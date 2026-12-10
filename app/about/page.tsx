@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/perseus/page-header";
 import { StudyMark } from "@/components/perseus/mark";
+import { LinkedInLink } from "@/components/perseus/linkedin-link";
 import {
   additionalServices,
   caseStudies,
@@ -129,7 +130,10 @@ export default function AboutPage() {
                 {person.name.split(" ").map((part) => part[0]).join("")}
               </p>
               <h3 className="mt-3 font-semibold">{person.name}</h3>
-              <p className="mt-1 text-sm text-accent">{person.role}</p>
+              <div className="mt-1 flex items-center gap-2">
+                <p className="text-sm text-accent">{person.role}</p>
+                <LinkedInLink href={person.linkedin} name={person.name} />
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-muted">{person.bio}</p>
             </li>
           ))}

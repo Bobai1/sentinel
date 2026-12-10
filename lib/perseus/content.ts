@@ -36,6 +36,7 @@ export type Person = {
   role: string;
   bio: string;
   expertise: string[];
+  linkedin?: string;
 };
 
 export type Testimonial = {
@@ -657,50 +658,54 @@ export const team: Person[] = [
   {
     id: "bobby-jonker",
     name: "Bobby Jonker",
-    role: "Co-Founder & CEO",
-    bio: "Platform architect with deep expertise in SaaS security, integration frameworks, and compliance. Bobby leads Perseus's strategic vision and technical excellence across all engagements.",
+    role: "Founder & CEO",
+    bio: "Chartered Accountant (CA(SA)) with an audit and internal audit background at PwC and EY, followed by 8+ years in crypto, fund management, product leadership and regulatory compliance. Bobby leads Perseus's strategy and brings audit-grade rigour to every engagement.",
     expertise: [
       "Application Security",
       "Security Auditing",
       "Integration Frameworks",
       "Regulatory Compliance",
     ],
-  },
-  {
-    id: "les-vorster",
-    name: "Les Vorster",
-    role: "Co-Founder & CTO",
-    bio: "Full-stack engineer specializing in SaaS platforms, identity solutions, and payment infrastructure. Les drives technical innovation and oversees delivery of complex SaaS systems.",
-    expertise: [
-      "SaaS Platform Development",
-      "Identity Solutions",
-      "Payment Infrastructure",
-      "System Architecture",
-    ],
-  },
-  {
-    id: "olya-matveeva",
-    name: "Olya Matveeva",
-    role: "Head of Platform",
-    bio: "Integration expert with extensive experience in platform frameworks, data pipelines, and product design. Olya leads Perseus's integration practice and compliance strategy.",
-    expertise: [
-      "Platform Integration",
-      "Data & Analytics",
-      "Custom Software",
-      "Compliance Frameworks",
-    ],
+    linkedin: "https://www.linkedin.com/in/bobby-jonker-04399a85/",
   },
   {
     id: "viktor-tyshchenko",
     name: "Viktor Tyshchenko",
-    role: "Lead Security Engineer",
-    bio: "Security researcher focused on application security, API testing, and cryptographic implementations. Viktor ensures all Perseus deliverables meet institutional-grade security standards.",
+    role: "CTO",
+    bio: "Viktor leads Perseus's technology and security research, from application security and API testing to cryptographic implementations, and ensures all deliverables meet institutional-grade security standards.",
     expertise: [
       "Application Security Testing",
       "Security Assurance",
       "Infrastructure Security",
       "Vulnerability Research",
     ],
+    linkedin: "https://www.linkedin.com/in/viktor-tyshchenko-47b4119b/",
+  },
+  {
+    id: "les-vorster",
+    name: "Les Vorster",
+    role: "Senior Full-Stack Engineer",
+    bio: "Full-stack engineer specializing in SaaS platforms, identity solutions, and payment infrastructure. Les builds and maintains the platforms behind Perseus engagements.",
+    expertise: [
+      "SaaS Platform Development",
+      "Identity Solutions",
+      "Payment Infrastructure",
+      "System Architecture",
+    ],
+    linkedin: "https://www.linkedin.com/in/les-vorster-29b3ab14b/",
+  },
+  {
+    id: "olya-matveeva",
+    name: "Olga Matveeva",
+    role: "Head of Platform",
+    bio: "Integration and security specialist with experience in platform frameworks, data pipelines and automated smart contract reviews. Olga leads Perseus's integration practice and compliance strategy.",
+    expertise: [
+      "Platform Integration",
+      "Data & Analytics",
+      "Custom Software",
+      "Compliance Frameworks",
+    ],
+    linkedin: "https://www.linkedin.com/in/olga-vorster-matveeva-226884183/",
   },
 ];
 
