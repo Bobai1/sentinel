@@ -7,11 +7,17 @@ import { SITE } from "@/lib/perseus/site";
 
 type Item = { href: string; label: string; blurb: string };
 
+const code: Item[] = [
+  { href: "https://scan.perseus.ltd/", label: "Open Perseus Code", blurb: "Scan repos and domains, invite-only." },
+  { href: "/#code", label: "How it works", blurb: "See what Perseus Code checks and how a scan runs." },
+];
+
 const intel: Item[] = [
   { href: "/hackenomics", label: "Hackenomics", blurb: "Verified database of real hacks, losses and attack types." },
   { href: "/research", label: "Research", blurb: "Write-ups on incidents and attack techniques." },
   { href: "/compliance", label: "Compliance (USDT/USDC screening)", blurb: "Check an address against stablecoin freezes and risk scores." },
   { href: "/sentinel", label: "Sentinel (wallet tracing)", blurb: "Follow stolen funds across hops to exchange deposit addresses." },
+  { href: "/api", label: "Incident API", blurb: "Read-only JSON for crypto hacks, verified incidents and traces." },
 ];
 
 function Chevron() {
@@ -25,13 +31,13 @@ function Chevron() {
 function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [dd, setDd] = useState(false);
+  const [dd, setDd] = useState<"code" | "intel" | null>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpen(false);
-    setDd(false);
+    setDd(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -60,11 +66,11 @@ function Nav() {
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
-      if (root.current && !root.current.contains(e.target as Node)) setDd(false);
+      if (root.current && !root.current.contains(e.target as Node)) setDd(null);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setDd(false);
+        setDd(null);
         setOpen(false);
       }
     };
@@ -79,7 +85,7 @@ function Nav() {
   const intelActive = intel.some((i) => pathname === i.href || pathname.startsWith(i.href + "/"));
   const close = () => {
     setOpen(false);
-    setDd(false);
+    setDd(null);
   };
 
   return (
@@ -91,16 +97,37 @@ function Nav() {
         <span>Perseus</span>
       </a>
       <nav className="links" aria-label="Main">
-        <a href="/#code" onClick={close}>Perseus Code</a>
-        <div className={"dd" + (dd ? " open" : "")}>
+        <div className={"dd" + (dd === "code" ? " open" : "")}>
           <button
             type="button"
-            className={"dd-btn" + (intelActive ? " cur" : "")}
-            aria-expanded={dd}
+            className="dd-btn"
+            aria-expanded={dd === "code"}
             aria-haspopup="true"
             onClick={(e) => {
               e.stopPropagation();
-              setDd((v) => !v);
+              setDd((v) => (v === "code" ? null : "code"));
+            }}
+          >
+            Perseus Code <Chevron />
+          </button>
+          <div className="dd-menu" role="menu">
+            {code.map((i) => (
+              <a key={i.href} href={i.href} role="menuitem" onClick={close}>
+                <b>{i.label}</b>
+                <span>{i.blurb}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className={"dd" + (dd === "intel" ? " open" : "")}>
+          <button
+            type="button"
+            className={"dd-btn" + (intelActive ? " cur" : "")}
+            aria-expanded={dd === "intel"}
+            aria-haspopup="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              setDd((v) => (v === "intel" ? null : "intel"));
             }}
           >
             Perseus Intel <Chevron />

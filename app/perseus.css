@@ -620,3 +620,12 @@
   .px .tbl.stack td.kd{grid-area:2/1/3/4;font-size:14px;color:#fff}
   .px .tbl.stack td.rt{grid-area:3/1/4/4;color:var(--muted)}
 }
+
+/* 2026-12-10 nav dropdowns: descriptions wrap in the mobile menu; touch devices toggle on tap instead of sticky :hover */
+.px .dd-menu,.px .dd-menu a,.px .dd-menu b,.px .dd-menu span{white-space:normal;overflow-wrap:break-word}
+.px.px-hd .nav.open .dd-menu{width:100%}
+@media (hover:none){
+  .px .dd:hover .dd-menu,.px .dd:focus-within .dd-menu{display:none}
+  .px .dd.open .dd-menu{display:grid}
+  .px.px-hd .nav.open .dd-menu{display:grid}
+}
