@@ -42,7 +42,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  background: var(--color-bg);
+  background: #000;
   color: var(--color-text);
   color-scheme: dark;
 }
@@ -51,9 +51,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
-  background:
-    radial-gradient(1200px 500px at 80% -10%, rgba(44, 86, 180, 0.18), transparent 55%),
-    var(--color-bg);
+  background: #000;
   text-rendering: optimizeLegibility;
 }
 

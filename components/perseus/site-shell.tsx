@@ -2,199 +2,208 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, type ReactNode } from "react";
-import { Logo } from "./mark";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE } from "@/lib/perseus/site";
 
-const links = [
-  { href: "/about", label: "About" },
-  { href: "/sentinel", label: "Sentinel" },
-  { href: "/compliance", label: "Compliance" },
-  { href: "/hackenomics", label: "Hackenomics" },
-  { href: "/research", label: "Research" },
-  { href: "/security", label: "Disclosure" },
+type Item = { href: string; label: string; blurb: string };
+
+const intel: Item[] = [
+  { href: "/hackenomics", label: "Hackenomics", blurb: "Verified database of real hacks, losses and attack types." },
+  { href: "/research", label: "Research", blurb: "Write-ups on incidents and attack techniques." },
+  { href: "/compliance", label: "Compliance (USDT/USDC screening)", blurb: "Check an address against stablecoin freezes and risk scores." },
+  { href: "/sentinel", label: "Sentinel (wallet tracing)", blurb: "Follow stolen funds across hops to exchange deposit addresses." },
 ];
 
-function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+function Chevron() {
+  return (
+    <svg viewBox="0 0 10 10" aria-hidden="true">
+      <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
-function NavItems({
-  onNavigate,
-  className,
-}: {
-  onNavigate?: () => void;
-  className: string;
-}) {
+function Nav() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [dd, setDd] = useState(false);
+  const bar = useRef<HTMLSpanElement>(null);
+  const root = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setOpen(false);
+    setDd(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let q = false;
+    const update = () => {
+      q = false;
+      const b = bar.current;
+      if (!b || reduced) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      b.style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0).toFixed(4) + ")";
+    };
+    const onScroll = () => {
+      if (q) return;
+      q = true;
+      requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const onDoc = (e: MouseEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) setDd(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDd(false);
+        setOpen(false);
+      }
+    };
+    document.addEventListener("click", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const intelActive = intel.some((i) => pathname === i.href || pathname.startsWith(i.href + "/"));
+  const close = () => {
+    setOpen(false);
+    setDd(false);
+  };
+
   return (
-    <>
-      {links.map((link) => (
-        <Link
-          key={link.href}
-          href={link.href}
-          onClick={onNavigate}
-          className={`${className} ${isActive(pathname, link.href) ? "nav-link-active" : ""}`}
+    <header className={"nav scrolled always" + (open ? " open" : "")} id="nav" ref={root}>
+      <span className="progress" ref={bar} aria-hidden="true" />
+      <a className="brand" href="/" aria-label="Perseus home">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="mark" src="/logo.png?v=2" alt="" aria-hidden="true" />
+        <span>Perseus</span>
+      </a>
+      <nav className="links" aria-label="Main">
+        <a href="/#code" onClick={close}>Perseus Code</a>
+        <div className={"dd" + (dd ? " open" : "")}>
+          <button
+            type="button"
+            className={"dd-btn" + (intelActive ? " cur" : "")}
+            aria-expanded={dd}
+            aria-haspopup="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              setDd((v) => !v);
+            }}
+          >
+            Perseus Intel <Chevron />
+          </button>
+          <div className="dd-menu" role="menu">
+            {intel.map((i) => (
+              <Link key={i.href} href={i.href} role="menuitem" onClick={close} className={pathname === i.href ? "cur" : ""}>
+                <b>{i.label}</b>
+                <span>{i.blurb}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <a href="/#audits" onClick={close}>Audits &amp; pentests</a>
+        <a href="/#pricing" onClick={close}>Pricing</a>
+        <a href="/hackenomics" onClick={close}>Hackenomics</a>
+        <a href="/api" onClick={close}>API</a>
+        <Link className="btn light sm m-only" href="/contact" onClick={close}>Request an audit</Link>
+      </nav>
+      <div className="nav-cta">
+        <a className="btn ghost sm" href="https://scan.perseus.ltd/">Sign in</a>
+        <Link className="btn light sm" href="/contact">Request an audit</Link>
+        <button
+          className="menu"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpen((v) => !v);
+          }}
         >
-          {link.label}
-        </Link>
-      ))}
-    </>
+          {open ? "✕" : "☰"}
+        </button>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="foot">
+      <div className="foot-grid">
+        <div className="foot-col">
+          <h4>Products</h4>
+          <a href="https://scan.perseus.ltd/">Perseus Code</a>
+          <a href="/hackenomics">Hackenomics</a>
+          <a href="/api">Incident API</a>
+          <Link href="/compliance">Stablecoin compliance</Link>
+          <Link href="/sentinel">Sentinel</Link>
+        </div>
+        <div className="foot-col">
+          <h4>Services</h4>
+          <Link href="/contact">Smart contract audits</Link>
+          <Link href="/contact">Penetration tests</Link>
+          <a href="/report">Report a hack</a>
+        </div>
+        <div className="foot-col">
+          <h4>Research</h4>
+          <a href="/research">Research</a>
+          <a href="/hackenomics">Hack data</a>
+          <Link href="/security">Disclosure</Link>
+        </div>
+        <div className="foot-col">
+          <h4>Company</h4>
+          <Link href="/about">About</Link>
+          <Link href="/contact">Contact</Link>
+          <a href={SITE.twitter} rel="noopener noreferrer">X</a>
+          <a href={SITE.linkedin} rel="noopener noreferrer">LinkedIn</a>
+          <a href={SITE.facebook} rel="noopener noreferrer">Facebook</a>
+        </div>
+      </div>
+      <div className="foot-bar">
+        <a className="brand" href="/">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="mark" src="/logo.png?v=2" alt="" aria-hidden="true" />
+          <span>Perseus</span>
+        </a>
+        <span className="muted">Code security, hack intelligence, audits and pentests.</span>
+        <span className="muted">© 2026 Perseus</span>
+      </div>
+    </footer>
   );
 }
 
 export function SiteShell({ children }: { children: ReactNode }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
-
   useEffect(() => {
-    dialogRef.current?.close();
     window.scrollTo(0, 0);
   }, [pathname]);
-
-  function openMenu() {
-    const dialog = dialogRef.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }
 
   return (
     <>
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line bg-bg">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5 text-text no-underline" aria-label="Perseus home">
-            <Logo />
-            <span className="text-lg font-semibold tracking-tight">Perseus</span>
-          </Link>
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
-            <NavItems className="nav-link" />
-          </nav>
-          <div className="flex items-center gap-2">
-            <Link href="/contact" className="btn btn-primary hidden sm:inline-flex">
-              Request an audit
-            </Link>
-            <button
-              type="button"
-              className="btn btn-ghost md:hidden"
-              aria-haspopup="dialog"
-              onClick={openMenu}
-            >
-              Menu
-            </button>
-          </div>
-        </div>
-      </header>
-      <dialog id="nav-dialog" ref={dialogRef} aria-label="Site menu">
-        <div className="flex h-full flex-col px-6 py-5">
-          <div className="flex items-center justify-between">
-            <span className="text-lg font-semibold">Perseus</span>
-            <button type="button" className="btn btn-ghost" onClick={() => dialogRef.current?.close()}>
-              Close
-            </button>
-          </div>
-          <nav className="mt-10 flex flex-col gap-5" aria-label="Mobile">
-            <NavItems
-              className="text-2xl font-medium text-text no-underline"
-              onNavigate={() => dialogRef.current?.close()}
-            />
-            <Link
-              href="/contact"
-              className="btn btn-primary mt-4"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Request an audit
-            </Link>
-          </nav>
-        </div>
-      </dialog>
+      <div className="px px-hd">
+        <Nav />
+      </div>
       <div id="content">{children}</div>
-      <footer className="border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <Logo className="h-7 w-auto" />
-              <span className="font-semibold">Perseus</span>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              SaaS security and consulting. Audits, reviews, incident response, and the
-              systems work that sits beside them.
-            </p>
-          </div>
-          <div className="md:col-span-3">
-            <h2 className="text-sm font-semibold">Security practice</h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/about#services">
-                  Security services
-                </Link>
-              </li>
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/about#work">
-                  Selected work
-                </Link>
-              </li>
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/about#team">
-                  The team
-                </Link>
-              </li>
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/about#why">
-                  Why Perseus
-                </Link>
-              </li>
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/research">
-                  Research
-                </Link>
-              </li>
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/hackenomics">
-                  Hackenomics
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="md:col-span-4">
-            <h2 className="text-sm font-semibold">Contact</h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <a className="text-link" href={`mailto:${SITE.securityEmail}`}>
-                  {SITE.securityEmail}
-                </a>
-                <span className="text-faint"> — vulnerability disclosure</span>
-              </li>
-              <li>
-                <a className="text-muted no-underline hover:text-text" href={SITE.twitter} target="_blank" rel="noopener noreferrer">
-                  {SITE.twitterHandle}
-                </a>
-              </li>
-              <li>
-                <a className="text-muted no-underline hover:text-text" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-                  {SITE.linkedinLabel}
-                </a>
-              </li>
-              <li>
-                <a className="text-muted no-underline hover:text-text" href={SITE.facebook} target="_blank" rel="noopener noreferrer">
-                  {SITE.facebookLabel}
-                </a>
-              </li>
-              <li>
-                <Link className="text-muted no-underline hover:text-text" href="/security">
-                  Responsible disclosure
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-line">
-          <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-faint sm:px-8">
-            © {new Date().getFullYear()} Perseus Ltd
-          </p>
-        </div>
-      </footer>
+      <div className="px px-ft">
+        <Footer />
+      </div>
     </>
   );
 }

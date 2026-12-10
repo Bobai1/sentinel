@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import type { FlowView, TraceSnapshot } from "@/lib/sentinel/types";
 import type { Dossier } from "@/lib/sentinel/dossier";
-import { styles } from "@/components/sentinel/styles";
+import { Count } from "@/components/perseus/fx";
 
 function short(address: string) {
   if (!address) return "—";
@@ -123,88 +123,68 @@ export function TraceConsole({ initial }: { initial: TraceSnapshot }) {
       ]
     : [];
 
-  return (
-    <div className={styles.console}>
-      <div className={`${styles.card} ${styles.consoleTop}`}>
-        <div>
-          <h2 className={styles.consoleTitle}>Wallet tracing · KYC lead detection</h2>
-          <p className={styles.consoleSub}>
-            Follow ETH / TRX and stablecoin outflows up to 3 hops. When funds reach a labelled endpoint, it becomes a lead.
-          </p>
-        </div>
-        <span className={styles.pillCut}>DRY RUN · NO CONTACT MADE</span>
-      </div>
+  const explorerAddr = (chainName: string, address: string) =>
+    chainName === "tron" ? `https://tronscan.org/#/address/${address}` : `https://etherscan.io/address/${address}`;
+  const explorerTx = (chainName: string, hash: string) =>
+    chainName === "tron" ? `https://tronscan.org/#/transaction/${hash}` : `https://etherscan.io/tx/${hash}`;
 
-      <div className="flex flex-wrap items-center gap-2 px-1">
-        {(["ethereum", "tron"] as const).map((option) => (
-          <button
-            key={option}
-            type="button"
-            onClick={() => {
-              setChain(option);
-              setSelectedId(null);
-              setWalletAddress("");
-              setEndpointAddress("");
-              setError("");
-              setBacktraceSummary("");
-              setDossier(null);
-              setSelectedWallet("");
-            }}
-            className={`${styles.btn} ${chain === option ? styles.btnPrimary : styles.btnGhost}`}
-          >
-            {option === "ethereum" ? "Ethereum · ETH / ERC-20" : "Tron · TRX / TRC-20"}
-          </button>
-        ))}
-        <span className="font-mono text-[11px] text-white/40">
+  return (
+    <>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 }}>
+        <div className="seg" role="group" aria-label="Chain">
+          {(["ethereum", "tron"] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={chain === option}
+              onClick={() => {
+                setChain(option);
+                setSelectedId(null);
+                setWalletAddress("");
+                setEndpointAddress("");
+                setError("");
+                setBacktraceSummary("");
+                setDossier(null);
+                setSelectedWallet("");
+              }}
+            >
+              {option === "ethereum" ? "Ethereum · ETH / ERC-20" : "Tron · TRX / TRC-20"}
+            </button>
+          ))}
+        </div>
+        <span className="live-state">
+          <span className="live-dot" aria-hidden="true" />
           {chain === "tron" ? `TRON block #${data.tronLastBlock.toLocaleString("en-US")}` : "Ethereum mainnet"}
+          {" · refreshes every 5s"}
         </span>
       </div>
 
-      <div className={styles.statsRow}>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.wallets.length}</div>
-          <div className={styles.statLabel}>Tracked wallets</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.endpoints.length}</div>
-          <div className={styles.statLabel}>KYC endpoints</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.leadCount}</div>
-          <div className={styles.statLabel}>KYC leads</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.activeHops}</div>
-          <div className={styles.statLabel}>Active hop addresses</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.flows.length}</div>
-          <div className={styles.statLabel}>Recent flows</div>
-        </div>
+      <div className="kpis reveal">
+        <div className="kpi"><Count value={data.wallets.length} /><span>Tracked wallets</span></div>
+        <div className="kpi"><Count value={data.endpoints.length} /><span>KYC endpoints</span></div>
+        <div className="kpi"><Count value={data.leadCount} /><span>KYC leads</span></div>
+        <div className="kpi"><Count value={data.activeHops} /><span>Active hop addresses</span></div>
+        <div className="kpi"><Count value={data.flows.length} /><span>Recent flows</span></div>
       </div>
 
-      {error && (
-        <div className="rounded-xl border border-red-400/30 bg-red-400/5 px-4 py-3 text-xs text-red-300">{error}</div>
-      )}
-      {data.traceError && (
-        <div className="rounded-xl border border-amber-400/30 bg-amber-400/5 px-4 py-3 text-xs text-amber-300">
+      {error ? <div className="banner err" role="alert">{error}</div> : null}
+      {data.traceError ? (
+        <div className="banner" style={{ borderColor: "rgba(231,196,138,.45)", background: "rgba(231,196,138,.07)", color: "var(--gold)" }}>
           Tracing error: {data.traceError}
         </div>
-      )}
-      {backtraceSummary && (
-        <div className="rounded-xl border border-cyan-400/30 bg-cyan-400/5 px-4 py-3 text-xs text-cyan-200">
-          {backtraceSummary}
-        </div>
-      )}
+      ) : null}
+      {backtraceSummary ? <div className="banner ok" role="status">{backtraceSummary}</div> : null}
 
-      <div className={styles.swarmGrid}>
-        <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <p className={styles.panelTitle}>Tracked wallets</p>
-            <span className={styles.pill}>Add an address to watch</span>
+      <div className="cols">
+        <section className="pn" aria-labelledby="wallets">
+          <div className="pn-head">
+            <div>
+              <h2 id="wallets">Tracked wallets</h2>
+              <p>Wallets whose outflows are followed for up to three hops.</p>
+            </div>
           </div>
           <form
-            className="grid gap-2 border-b border-white/5 p-4 sm:grid-cols-[1fr_1fr]"
+            className="fm"
             onSubmit={(event) =>
               submit(event, "add-wallet", { address: walletAddress, label: walletLabel, note: walletNote }, () => {
                 setWalletAddress("");
@@ -213,89 +193,83 @@ export function TraceConsole({ initial }: { initial: TraceSnapshot }) {
               })
             }
           >
-            <input
-              value={walletAddress}
-              onChange={(event) => setWalletAddress(event.target.value)}
-              placeholder={chain === "tron" ? "T… Tron wallet address" : "0x… wallet address"}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-[#eafcff] outline-none placeholder:text-white/25 focus:border-cyan-400/50"
-            />
-            <input
-              value={walletLabel}
-              onChange={(event) => setWalletLabel(event.target.value)}
-              placeholder="Label (e.g. VALR hot wallet)"
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#eafcff] outline-none placeholder:text-white/25 focus:border-cyan-400/50"
-            />
-            <input
-              value={walletNote}
-              onChange={(event) => setWalletNote(event.target.value)}
-              placeholder="Note (optional)"
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#eafcff] outline-none placeholder:text-white/25 focus:border-cyan-400/50 sm:col-span-2"
-            />
-            <button
-              type="submit"
-              disabled={busy}
-              className={`${styles.btn} ${styles.btnPrimary} sm:col-span-2`}
-            >
-              Track wallet
-            </button>
+            <div className="fm-row">
+              <label className="fld">
+                <span>Address</span>
+                <input
+                  className="mono"
+                  value={walletAddress}
+                  onChange={(event) => setWalletAddress(event.target.value)}
+                  placeholder={chain === "tron" ? "T… Tron wallet address" : "0x… wallet address"}
+                  spellCheck={false}
+                />
+              </label>
+              <label className="fld">
+                <span>Label</span>
+                <input value={walletLabel} onChange={(event) => setWalletLabel(event.target.value)} placeholder="e.g. VALR hot wallet" />
+              </label>
+            </div>
+            <label className="fld">
+              <span>Note (optional)</span>
+              <input value={walletNote} onChange={(event) => setWalletNote(event.target.value)} placeholder="Why this wallet is tracked" />
+            </label>
+            <button type="submit" disabled={busy} className="btn light sm">Track wallet</button>
           </form>
-          <div className="max-h-[320px] overflow-y-auto">
-            {data.wallets.length === 0 ? (
-              <p className="px-4 py-8 text-center text-xs text-white/40">No wallets tracked yet.</p>
-            ) : (
-              data.wallets.map((wallet) => (
-                <div key={wallet.address} className="flex items-center justify-between gap-3 border-b border-white/5 px-4 py-3">
-                  <button
-                    type="button"
-                    onClick={() => void openWallet(wallet.address)}
-                    title="Inspect funding sources and destinations"
-                    className="min-w-0 text-left"
-                  >
-                    <p className="truncate text-xs font-semibold text-cyan-200 hover:text-cyan-100">
-                      {wallet.label} <span className="text-white/30">· inspect ↗</span>
-                    </p>
-                    <p className="truncate font-mono text-[11px] text-white/45">{short(wallet.address)}</p>
-                  </button>
-                  <div className="flex shrink-0 items-center gap-2">
-                    {wallet.chain === "tron" && (
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => void runBacktrace(wallet.address)}
-                        className="shrink-0 rounded-full border border-cyan-400/30 px-2.5 py-1 text-[10px] text-cyan-300 hover:bg-cyan-400/10"
-                      >
-                        Backtrace
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      disabled={busy}
-                      onClick={() =>
-                        submit(
-                          null,
-                          "remove-wallet",
-                          { address: wallet.address },
-                          () => {},
-                        )
-                      }
-                      className="shrink-0 rounded-full border border-red-400/25 px-2.5 py-1 text-[10px] text-red-300 hover:bg-red-400/10"
-                    >
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+          {data.wallets.length === 0 ? (
+            <div className="empty"><b>No wallets tracked yet.</b>Add one above.</div>
+          ) : (
+            <div className="tbl-wrap" style={{ maxHeight: 340, overflowY: "auto" }}>
+              <table className="tbl">
+                <thead>
+                  <tr><th>Wallet</th><th className="act">Actions</th></tr>
+                </thead>
+                <tbody>
+                  {data.wallets.map((wallet) => (
+                    <tr key={wallet.address} className={selectedWallet === wallet.address ? "sel" : ""}>
+                      <td>
+                        <button
+                          type="button"
+                          onClick={() => void openWallet(wallet.address)}
+                          title="Inspect funding sources and destinations"
+                          style={{ background: "none", border: 0, padding: 0, color: "inherit", textAlign: "left", cursor: "pointer", font: "inherit" }}
+                        >
+                          <span className="lbl">{wallet.label || "Unlabelled"}</span>
+                          <span className="sub mono">{short(wallet.address)}</span>
+                        </button>
+                      </td>
+                      <td className="act">
+                        <span style={{ display: "inline-flex", gap: 8 }}>
+                          <button type="button" className="btn dark sm" onClick={() => void openWallet(wallet.address)}>Inspect</button>
+                          {wallet.chain === "tron" ? (
+                            <button type="button" className="btn dark sm" disabled={busy} onClick={() => void runBacktrace(wallet.address)}>Backtrace</button>
+                          ) : null}
+                          <button
+                            type="button"
+                            className="btn danger sm"
+                            disabled={busy}
+                            onClick={() => submit(null, "remove-wallet", { address: wallet.address }, () => {})}
+                          >
+                            Remove
+                          </button>
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
 
-        <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <p className={styles.panelTitle}>KYC endpoints</p>
-            <span className={styles.pill}>Watch for arrivals here</span>
+        <section className="pn" aria-labelledby="endpoints">
+          <div className="pn-head">
+            <div>
+              <h2 id="endpoints">KYC endpoints</h2>
+              <p>Exchange deposits, custody providers and OTC desks. Funds arriving here become leads.</p>
+            </div>
           </div>
           <form
-            className="grid gap-2 border-b border-white/5 p-4"
+            className="fm"
             onSubmit={(event) =>
               submit(event, "add-endpoint", { address: endpointAddress, label: endpointLabel }, () => {
                 setEndpointAddress("");
@@ -303,239 +277,204 @@ export function TraceConsole({ initial }: { initial: TraceSnapshot }) {
               })
             }
           >
-            <input
-              value={endpointAddress}
-              onChange={(event) => setEndpointAddress(event.target.value)}
-              placeholder={chain === "tron" ? "T… deposit / hot wallet" : "0x… deposit / hot wallet"}
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 font-mono text-xs text-[#eafcff] outline-none placeholder:text-white/25 focus:border-cyan-400/50"
-            />
-            <input
-              value={endpointLabel}
-              onChange={(event) => setEndpointLabel(event.target.value)}
-              placeholder="Label (e.g. VALR deposit)"
-              className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-[#eafcff] outline-none placeholder:text-white/25 focus:border-cyan-400/50"
-            />
-            <button type="submit" disabled={busy} className={`${styles.btn} ${styles.btnPrimary}`}>
-              Add endpoint
-            </button>
+            <div className="fm-row">
+              <label className="fld">
+                <span>Address</span>
+                <input
+                  className="mono"
+                  value={endpointAddress}
+                  onChange={(event) => setEndpointAddress(event.target.value)}
+                  placeholder={chain === "tron" ? "T… deposit / hot wallet" : "0x… deposit / hot wallet"}
+                  spellCheck={false}
+                />
+              </label>
+              <label className="fld">
+                <span>Label</span>
+                <input value={endpointLabel} onChange={(event) => setEndpointLabel(event.target.value)} placeholder="e.g. VALR deposit" />
+              </label>
+            </div>
+            <button type="submit" disabled={busy} className="btn light sm">Label endpoint</button>
           </form>
-          <div className="max-h-[320px] overflow-y-auto">
-            {data.endpoints.length === 0 ? (
-              <p className="px-4 py-8 text-center text-xs text-white/40">
-                No endpoints yet. Add an exchange deposit address to generate leads.
-              </p>
-            ) : (
-              data.endpoints.map((endpoint) => (
-                <div key={endpoint.address} className="flex items-center justify-between gap-3 border-b border-white/5 px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-emerald-300">{endpoint.label}</p>
-                    <p className="truncate font-mono text-[11px] text-white/45">{short(endpoint.address)}</p>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      submit(
-                        null,
-                        "remove-endpoint",
-                        { address: endpoint.address },
-                        () => {},
-                      )
-                    }
-                    className="shrink-0 rounded-full border border-red-400/25 px-2.5 py-1 text-[10px] text-red-300 hover:bg-red-400/10"
-                  >
-                    Remove
-                  </button>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+          {data.endpoints.length === 0 ? (
+            <div className="empty"><b>No endpoints labelled yet.</b>Add an exchange deposit address above to start generating leads.</div>
+          ) : (
+            <div className="tbl-wrap" style={{ maxHeight: 340, overflowY: "auto" }}>
+              <table className="tbl">
+                <thead>
+                  <tr><th>Endpoint</th><th className="act">Actions</th></tr>
+                </thead>
+                <tbody>
+                  {data.endpoints.map((endpoint) => (
+                    <tr key={endpoint.address}>
+                      <td>
+                        <span className="lbl" style={{ color: "#8fe3b8" }}>{endpoint.label}</span>
+                        <span className="sub mono">{short(endpoint.address)}</span>
+                      </td>
+                      <td className="act">
+                        <button
+                          type="button"
+                          className="btn danger sm"
+                          disabled={busy}
+                          onClick={() => submit(null, "remove-endpoint", { address: endpoint.address }, () => {})}
+                        >
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </div>
 
-      {selectedWallet && (
-        <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <p className={styles.panelTitle}>Wallet dossier</p>
-            <span className={styles.pill}>{short(selectedWallet)}</span>
+      {selectedWallet ? (
+        <section className="pn" aria-labelledby="dossier">
+          <div className="pn-head">
+            <h2 id="dossier">Wallet dossier</h2>
+            <span className="chip mono">{short(selectedWallet)}</span>
           </div>
           {dossierLoading ? (
-            <p className="px-5 py-10 text-center text-xs text-white/40">Loading wallet history…</p>
+            <div className="empty">Loading wallet history…</div>
           ) : dossier ? (
-            <div className="space-y-5 p-5">
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-lg border border-white/8 bg-white/3 p-3">
-                  <p className="font-mono text-[10px] text-white/40">TRANSFERS</p>
-                  <p className="mt-1 text-lg font-semibold text-[#eafcff]">{dossier.transfers}</p>
-                </div>
-                <div className="rounded-lg border border-white/8 bg-white/3 p-3">
-                  <p className="font-mono text-[10px] text-white/40">FIRST ACTIVITY</p>
-                  <p className="mt-1 font-mono text-xs text-[#eafcff]">{clock(dossier.firstActivity)}</p>
-                </div>
-                <div className="rounded-lg border border-white/8 bg-white/3 p-3">
-                  <p className="font-mono text-[10px] text-white/40">LAST ACTIVITY</p>
-                  <p className="mt-1 font-mono text-xs text-[#eafcff]">{clock(dossier.lastActivity)}</p>
-                </div>
-              </div>
+            <div className="pn-body" style={{ display: "grid", gap: 20 }}>
+              <dl className="dl">
+                <div><dt>Transfers</dt><dd style={{ font: "500 24px/1 var(--head)" }}>{dossier.transfers}</dd></div>
+                <div><dt>First activity</dt><dd className="mono">{clock(dossier.firstActivity)}</dd></div>
+                <div><dt>Last activity</dt><dd className="mono">{clock(dossier.lastActivity)}</dd></div>
+              </dl>
 
-              {Object.keys(dossier.totals).length > 0 && (
-                <div className="flex flex-wrap gap-2">
+              {Object.keys(dossier.totals).length > 0 ? (
+                <div className="chips">
                   {Object.entries(dossier.totals).map(([asset, total]) => (
-                    <span key={asset} className={styles.pill}>
+                    <span key={asset} className="chip">
                       {asset} · in {total.in.toLocaleString("en-US", { maximumFractionDigits: 2 })} · out{" "}
                       {total.out.toLocaleString("en-US", { maximumFractionDigits: 2 })}
                     </span>
                   ))}
                 </div>
-              )}
+              ) : null}
 
-              <div className="grid gap-5 md:grid-cols-2">
-                <div>
-                  <p className="mb-2 font-mono text-[10px] font-bold tracking-[0.14em] text-emerald-300">
-                    FUNDING SOURCES
-                  </p>
-                  {dossier.inflow.length === 0 ? (
-                    <p className="text-xs text-white/40">No inbound transfers found.</p>
-                  ) : (
-                    dossier.inflow.map((row) => (
-                      <a
-                        key={`${row.address}-${row.asset}`}
-                        href={
-                          dossier.chain === "tron"
-                            ? `https://tronscan.org/#/address/${row.address}`
-                            : `https://etherscan.io/address/${row.address}`
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between gap-3 border-b border-white/5 py-2 text-xs hover:bg-white/3"
-                      >
-                        <span className="min-w-0 truncate font-mono text-cyan-200">
-                          {row.label || short(row.address)}
-                        </span>
-                        <span className="shrink-0 text-white/70">
-                          {row.amount.toLocaleString("en-US", { maximumFractionDigits: 2 })} {row.asset}
-                        </span>
-                        <span className="shrink-0 font-mono text-[10px] text-white/35">{row.count}x · {clock(row.last)}</span>
-                      </a>
-                    ))
-                  )}
-                </div>
-                <div>
-                  <p className="mb-2 font-mono text-[10px] font-bold tracking-[0.14em] text-amber-300">
-                    DESTINATIONS
-                  </p>
-                  {dossier.outflow.length === 0 ? (
-                    <p className="text-xs text-white/40">No outbound transfers found.</p>
-                  ) : (
-                    dossier.outflow.map((row) => (
-                      <a
-                        key={`${row.address}-${row.asset}`}
-                        href={
-                          dossier.chain === "tron"
-                            ? `https://tronscan.org/#/address/${row.address}`
-                            : `https://etherscan.io/address/${row.address}`
-                        }
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center justify-between gap-3 border-b border-white/5 py-2 text-xs hover:bg-white/3"
-                      >
-                        <span className="min-w-0 truncate font-mono text-amber-200">
-                          {row.label || short(row.address)}
-                        </span>
-                        <span className="shrink-0 text-white/70">
-                          {row.amount.toLocaleString("en-US", { maximumFractionDigits: 2 })} {row.asset}
-                        </span>
-                        <span className="shrink-0 font-mono text-[10px] text-white/35">{row.count}x · {clock(row.last)}</span>
-                      </a>
-                    ))
-                  )}
-                </div>
+              <div className="cols" style={{ alignItems: "start" }}>
+                {([
+                  { title: "Funding sources", rows: dossier.inflow, color: "#8fe3b8", none: "No inbound transfers found." },
+                  { title: "Destinations", rows: dossier.outflow, color: "var(--gold)", none: "No outbound transfers found." },
+                ] as const).map((group) => (
+                  <div key={group.title} style={{ minWidth: 0 }}>
+                    <p className="eyebrow" style={{ color: group.color }}>{group.title}</p>
+                    {group.rows.length === 0 ? (
+                      <p className="note">{group.none}</p>
+                    ) : (
+                      <div className="tbl-wrap">
+                        <table className="tbl">
+                          <tbody>
+                            {group.rows.map((row) => (
+                              <tr key={`${row.address}-${row.asset}`}>
+                                <td className="addr">
+                                  <a href={explorerAddr(dossier.chain, row.address)} target="_blank" rel="noreferrer">
+                                    {row.label || short(row.address)}
+                                  </a>
+                                </td>
+                                <td className="num">
+                                  {row.amount.toLocaleString("en-US", { maximumFractionDigits: 2 })} {row.asset}
+                                </td>
+                                <td className="num" style={{ color: "var(--faint)" }}>{row.count}x · {clock(row.last)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
 
-              <p className="text-[11px] leading-relaxed text-white/35">{dossier.note}</p>
+              <p className="note">{dossier.note}</p>
             </div>
           ) : null}
-        </div>
-      )}
+        </section>
+      ) : null}
 
-      <div className={styles.panel}>
-        <div className={styles.panelHead}>
-          <p className={styles.panelTitle}>KYC leads</p>
-          <span className={styles.pillCut}>{data.leadCount} total</span>
+      <section className="pn" aria-labelledby="leads">
+        <div className="pn-head">
+          <div>
+            <h2 id="leads">KYC leads</h2>
+            <p>Funds that reached a labelled endpoint, newest first.</p>
+          </div>
+          <span className="chip">{data.leadCount} total</span>
         </div>
         {data.leads.length === 0 ? (
-          <p className="px-5 py-12 text-center text-xs text-white/40">
-            No leads yet. Track a wallet and add an exchange endpoint, then wait for a matching flow.
-          </p>
+          <div className="empty">
+            <b>No leads yet.</b>
+            Track a wallet and label an exchange endpoint. A lead appears when a matching flow arrives.
+          </div>
         ) : (
-          <div className="max-h-[360px] overflow-y-auto">
-            {data.leads.map((lead) => (
-              <button
-                key={lead.id}
-                type="button"
-                onClick={() => setSelectedId(lead.id)}
-                className={`grid w-full grid-cols-[58px_1fr_100px] gap-3 border-b border-white/5 px-4 py-3 text-left transition sm:grid-cols-[58px_120px_1fr_110px] ${
-                  selected?.id === lead.id ? "bg-cyan-400/8" : "hover:bg-white/3"
-                }`}
-              >
-                <span className="font-mono text-[11px] text-white/40">{clock(lead.detected_at)}</span>
-                <span className="hidden rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-center font-mono text-[10px] font-bold text-emerald-300 sm:inline">
-                  HOP {lead.hop}
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-xs font-semibold text-cyan-200">
-                    {short(lead.root_wallet)} → {lead.to_label || short(lead.to_addr)}
-                  </span>
-                  <span className="block truncate text-[11px] text-white/45">{short(lead.from_addr)} → {short(lead.to_addr)}</span>
-                </span>
-                <span className="text-right font-mono text-[11px] text-white/65">{amount(lead)}</span>
-              </button>
-            ))}
+          <div className="tbl-wrap" style={{ maxHeight: 380, overflowY: "auto" }}>
+            <table className="tbl">
+              <thead>
+                <tr><th>Time</th><th>Hop</th><th>Route</th><th className="num">Amount</th></tr>
+              </thead>
+              <tbody>
+                {data.leads.map((lead) => (
+                  <tr
+                    key={lead.id}
+                    className={selected?.id === lead.id ? "sel" : ""}
+                    onClick={() => setSelectedId(lead.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedId(lead.id);
+                      }
+                    }}
+                    tabIndex={0}
+                    aria-selected={selected?.id === lead.id}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <td className="mono">{clock(lead.detected_at)}</td>
+                    <td><span className="badge green" style={{ margin: 0 }}>Hop {lead.hop}</span></td>
+                    <td>
+                      <span className="lbl">{short(lead.root_wallet)} → {lead.to_label || short(lead.to_addr)}</span>
+                      <span className="sub mono">{short(lead.from_addr)} → {short(lead.to_addr)}</span>
+                    </td>
+                    <td className="num">{amount(lead)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
-      </div>
+      </section>
 
-      {selected && (
-        <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <p className={styles.panelTitle}>Selected lead · evidence path</p>
-            <span className={styles.pillCut}>DRY RUN · NO CONTACT MADE</span>
-          </div>
-          <div className="space-y-4 p-5">
-            <div className="flex flex-wrap items-center gap-2">
+      {selected ? (
+        <section className="pn" aria-labelledby="evidence">
+          <div className="pn-head"><h2 id="evidence">Selected lead · evidence path</h2></div>
+          <div className="pn-body" style={{ display: "grid", gap: 16 }}>
+            <div className="chips" style={{ alignItems: "center" }}>
               {path.map((node, index) => (
-                <span key={`${node.address}-${index}`} className="flex items-center gap-2">
-                  <span className="rounded-lg border border-white/10 bg-white/5 px-3 py-2">
-                    <span className="block font-mono text-[10px] text-white/40">HOP {node.hop}</span>
-                    <span className="block text-xs font-semibold text-cyan-200">{node.label || short(node.address)}</span>
-                    <span className="block font-mono text-[10px] text-white/40">{short(node.address)}</span>
+                <span key={`${node.address}-${index}`} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                  <span className="hov" style={{ border: "1px solid var(--line2)", borderRadius: 12, padding: "10px 14px", background: "#050505", display: "grid", gap: 3 }}>
+                    <span className="eyebrow" style={{ margin: 0, fontSize: 10.5 }}>Hop {node.hop}</span>
+                    <span className="lbl">{node.label || short(node.address)}</span>
+                    <span className="mono" style={{ color: "var(--faint)", fontSize: 12 }}>{short(node.address)}</span>
                   </span>
-                  {index < path.length - 1 && <span className="text-white/30">→</span>}
+                  {index < path.length - 1 ? <span style={{ color: "var(--blue2)" }}>→</span> : null}
                 </span>
               ))}
             </div>
-            <div className="rounded-lg border border-amber-400/25 bg-amber-400/5 p-3">
-              <p className="font-mono text-[10px] font-bold tracking-[0.12em] text-amber-300">PROPOSED NEXT STEP</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-amber-100/85">
-                DRY RUN → prepare a KYC request package for {selected.to_label || short(selected.to_addr)} with
-                transaction hash {selected.tx_hash}. No request is sent.
+            <div className="banner" style={{ borderColor: "rgba(231,196,138,.4)", background: "rgba(231,196,138,.07)" }}>
+              <p className="eyebrow" style={{ margin: 0, color: "var(--gold)" }}>Proposed next step</p>
+              <p style={{ marginTop: 6 }}>
+                Prepare a KYC request package for {selected.to_label || short(selected.to_addr)} with transaction hash{" "}
+                <span className="mono">{selected.tx_hash}</span>. Perseus does not send it.
               </p>
             </div>
-            <a
-              href={
-                selected.chain === "tron"
-                  ? `https://tronscan.org/#/transaction/${selected.tx_hash}`
-                  : `https://etherscan.io/tx/${selected.tx_hash}`
-              }
-              target="_blank"
-              rel="noreferrer"
-              className="block break-all font-mono text-[11px] text-cyan-300/70 hover:text-cyan-200"
-            >
+            <a href={explorerTx(selected.chain, selected.tx_hash)} target="_blank" rel="noreferrer" className="addr" style={{ color: "var(--blue-soft)" }}>
               {selected.tx_hash} ↗
             </a>
           </div>
-        </div>
-      )}
-    </div>
+        </section>
+      ) : null}
+    </>
   );
 }

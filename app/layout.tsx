@@ -3,6 +3,7 @@ import Script from "next/script";
 import { SiteShell } from "@/components/perseus/site-shell";
 import { SITE } from "@/lib/perseus/site";
 import "./globals.css";
+import "./perseus.css";
 
 const host = "https://perseus.ltd";
 
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080a0e",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };

@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { styles } from "@/components/sentinel/styles";
+import { SafeBadge } from "@/components/perseus/app-head";
 
 export function LoginForm() {
   const router = useRouter();
@@ -40,24 +41,33 @@ export function LoginForm() {
   }
 
   return (
-    <div className={`${styles.card} mx-auto max-w-md p-7`}>
-      <h2 className="text-lg font-semibold text-[#eafcff]">Sign in to Sentinel</h2>
-      <p className="mt-2 text-xs leading-relaxed text-white/50">
-        This console contains client watchlists and leads. Enter the access password.
-      </p>
-      <form onSubmit={submit} className="mt-5 space-y-3">
-        <input
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="Access password"
-          autoFocus
-          className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2.5 text-sm text-[#eafcff] outline-none placeholder:text-white/25 focus:border-cyan-400/50"
-        />
-        {error && <p className="text-xs text-red-300">{error}</p>}
-        <button type="submit" disabled={busy} className={`${styles.btn} ${styles.btnPrimary} w-full`}>
+    <div className="login-card pn reveal">
+      <div className="pn-head">
+        <div>
+          <h2>Sign in to Sentinel</h2>
+          <p>This console holds client watchlists and leads. Enter the access password.</p>
+        </div>
+      </div>
+      <form onSubmit={submit} className="fm" style={{ borderBottom: 0 }}>
+        <label className="fld">
+          <span>Access password</span>
+          <input
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Password"
+            autoComplete="current-password"
+            autoFocus
+          />
+        </label>
+        {error ? <p className="banner err" role="alert">{error}</p> : null}
+        <button type="submit" disabled={busy} className="btn light">
           {busy ? "Signing in…" : "Sign in"}
         </button>
+        <SafeBadge />
+        <p className="note">
+          No password yet? <Link href="/contact?service=sentinel" style={{ color: "var(--blue-soft)" }}>Request access</Link>.
+        </p>
       </form>
     </div>
   );
