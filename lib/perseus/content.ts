@@ -672,7 +672,7 @@ export const team: Person[] = [
     id: "viktor-tyshchenko",
     name: "Viktor Tyshchenko",
     role: "CTO",
-    bio: "Viktor leads Perseus's technology and security research, from application security and API testing to cryptographic implementations, and ensures all deliverables meet institutional-grade security standards.",
+    bio: "Viktor leads Perseus's technology and security research, from application security and API testing to cryptographic implementations, and ensures all deliverables meet institutional-grade security standards. As the hands-on full-stack engineer, he builds and maintains the platforms behind Perseus engagements across SaaS platforms, identity solutions and payment infrastructure.",
     expertise: [
       "Application Security Testing",
       "Security Assurance",
@@ -684,8 +684,8 @@ export const team: Person[] = [
   {
     id: "les-vorster",
     name: "Les Vorster",
-    role: "Senior Full-Stack Engineer",
-    bio: "Full-stack engineer specializing in SaaS platforms, identity solutions, and payment infrastructure. Les builds and maintains the platforms behind Perseus engagements.",
+    role: "Chief Marketing Officer",
+    bio: "Les leads Perseus's marketing, brand and go-to-market, shaping how the company reaches founders, exchanges and protocols and turning security research into clear, credible stories.",
     expertise: [
       "SaaS Platform Development",
       "Identity Solutions",
