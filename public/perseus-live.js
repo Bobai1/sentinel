@@ -17,7 +17,8 @@
       email: 'security@perseus.ltd',
       sameAs: [
         'https://x.com/PerseusLtdSec',
-        'https://www.linkedin.com/company/perseusltd'
+        'https://www.linkedin.com/company/perseusltd',
+        'https://www.facebook.com/profile.php?id=61597085260025'
       ]
     });
     addLD('ld-site', { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Perseus', url: host });

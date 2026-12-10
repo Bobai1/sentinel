@@ -63,6 +63,11 @@ export default function ContactPage() {
                   {SITE.linkedinLabel}
                 </a>
               </li>
+              <li>
+                <a className="text-muted no-underline hover:text-text" href={SITE.facebook} target="_blank" rel="noopener noreferrer">
+                  {SITE.facebookLabel}
+                </a>
+              </li>
             </ul>
           </section>
           <section className="panel p-6">

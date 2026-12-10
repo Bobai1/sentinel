@@ -7,4 +7,6 @@ export const SITE = {
   twitterHandle: "@PerseusLtdSec",
   linkedin: "https://www.linkedin.com/company/perseusltd",
   linkedinLabel: "Perseus Ltd",
+  facebook: "https://www.facebook.com/profile.php?id=61597085260025",
+  facebookLabel: "Facebook",
 } as const;

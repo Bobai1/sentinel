@@ -33,7 +33,7 @@ const jsonLd = {
     "https://www.linkedin.com/company/perseusltd",
     "https://medium.com/@PerseusSecurity",
     "https://www.reddit.com/user/PerseusSecurity",
-    "https://www.facebook.com/people/Perseus/61597085260025/",
+    "https://www.facebook.com/profile.php?id=61597085260025",
   ],
   contactPoint: {
     "@type": "ContactPoint",

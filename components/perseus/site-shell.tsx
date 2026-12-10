@@ -177,6 +177,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 </a>
               </li>
               <li>
+                <a className="text-muted no-underline hover:text-text" href={SITE.facebook} target="_blank" rel="noopener noreferrer">
+                  {SITE.facebookLabel}
+                </a>
+              </li>
+              <li>
                 <Link className="text-muted no-underline hover:text-text" href="/security">
                   Responsible disclosure
                 </Link>
