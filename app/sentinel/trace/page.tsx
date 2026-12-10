@@ -55,8 +55,7 @@ export default function SentinelTracePage() {
           <TraceData />
         </Suspense>
         <p className="note">
-          Hop addresses are retained for roughly 2.5 hours of blocks. Tracked wallets and endpoints can also be seeded on
-          boot with SENTINEL_WATCHED_ADDRESSES and SENTINEL_KYC_ENDPOINTS.
+          Hop addresses are retained for roughly 2.5 hours of blocks.
         </p>
       </div>
     </main>

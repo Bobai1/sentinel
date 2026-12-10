@@ -49,9 +49,7 @@ export default function SentinelLivePage() {
           <LiveData />
         </Suspense>
         <p className="note">
-          Detection rules: unlimited ERC-20 approvals, blanket NFT operator approvals, large ETH transfers, funded contract
-          deployments, and operator-watched addresses. Thresholds are configurable with SENTINEL_MIN_ETH and
-          SENTINEL_WATCHED_ADDRESSES.
+          Detection rules: unlimited ERC-20 approvals, blanket NFT operator approvals, large ETH transfers, funded contract deployments, and operator-watched addresses.
         </p>
       </div>
     </main>

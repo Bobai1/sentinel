@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Count } from "@/components/perseus/fx";
+import { plainAction } from "@/components/sentinel/format";
 import type { SentinelSnapshot } from "@/lib/sentinel/types";
 
 function short(address: string) {
@@ -95,7 +96,7 @@ export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
             </div>
           ) : (
             <div className="tbl-wrap" style={{ maxHeight: 640, overflowY: "auto" }}>
-              <table className="tbl">
+              <table className="tbl stack">
                 <thead>
                   <tr>
                     <th>Time</th>
@@ -121,11 +122,11 @@ export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
                       aria-selected={selected?.id === alert.id}
                       style={{ cursor: "pointer" }}
                     >
-                      <td className="mono">{clock(alert.detected_at)}</td>
-                      <td><span className={`sev ${SEV_CLASS[alert.severity] ?? "low"}`}>{alert.severity}</span></td>
-                      <td className="mono">{alert.kind}</td>
-                      <td className="mono">{short(alert.from_addr)} → {short(alert.to_addr)}</td>
-                      <td className="num">{alert.value_eth > 0 ? `${alert.value_eth.toFixed(2)} ETH` : `block ${alert.block_number}`}</td>
+                      <td className="mono tm">{clock(alert.detected_at)}</td>
+                      <td className="sv"><span className={`sev ${SEV_CLASS[alert.severity] ?? "low"}`}>{alert.severity}</span></td>
+                      <td className="mono kd">{alert.kind}</td>
+                      <td className="mono rt">{short(alert.from_addr)} → {short(alert.to_addr)}</td>
+                      <td className="num vl">{alert.value_eth > 0 ? `${alert.value_eth.toFixed(2)} ETH` : `block ${alert.block_number}`}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -148,11 +149,11 @@ export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
                 <p style={{ color: "rgba(255,255,255,.88)", fontSize: 14.5, lineHeight: 1.45 }}>{selected.detail}</p>
                 <div className="banner" style={{ borderColor: "rgba(231,196,138,.4)", background: "rgba(231,196,138,.07)" }}>
                   <p className="eyebrow" style={{ margin: 0, color: "var(--gold)" }}>Proposed response</p>
-                  <p style={{ marginTop: 6 }}>{selected.proposed_action}</p>
+                  <p style={{ marginTop: 6 }}>{plainAction(selected.proposed_action)}</p>
                 </div>
                 <div className="banner">
                   <p className="eyebrow" style={{ margin: 0 }}>Simulation</p>
-                  <p style={{ marginTop: 6, color: "var(--muted)" }}>{selected.simulated_result}</p>
+                  <p style={{ marginTop: 6, color: "var(--muted)" }}>{plainAction(selected.simulated_result)}</p>
                 </div>
                 <dl className="dl">
                   <div><dt>From</dt><dd className="mono">{short(selected.from_addr)}</dd></div>
@@ -179,7 +180,6 @@ export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
               <p>Detection reads public chain data only.</p>
               <p>Responses are proposed and simulated in text, never signed or broadcast.</p>
               <p>No private keys are loaded anywhere in this process.</p>
-              <p>Set SENTINEL_DETECTOR=0 to stop the loop without redeploying.</p>
             </div>
           </section>
         </div>

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
+import { Suspense, type CSSProperties } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { AppHead } from "@/components/perseus/app-head";
 import { Count } from "@/components/perseus/fx";
 import { sentinelCapabilities } from "@/lib/perseus/content";
 import { pageMetadata } from "@/lib/perseus/metadata";
+import { getSentinelDb, getTrackedWallets } from "@/lib/sentinel/database";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -21,6 +23,31 @@ const audience = [
   { title: "Investigators and recovery teams", body: "Keep a labelled list of services and a record of every hop." },
 ];
 
+function StaticStats({ wallets, alertsToday }: { wallets?: number; alertsToday?: number }) {
+  return (
+    <div className="kpis reveal">
+      <div className="kpi"><Count value={2} /><span>Chains: Ethereum and Tron</span></div>
+      <div className="kpi"><Count value={sentinelCapabilities.length} /><span>Capabilities</span></div>
+      {wallets !== undefined ? <div className="kpi"><Count value={wallets} /><span>Tracked wallets</span></div> : null}
+      {alertsToday !== undefined ? <div className="kpi"><Count value={alertsToday} /><span>Alerts today (UTC)</span></div> : null}
+    </div>
+  );
+}
+
+/** Counts only, read server-side from the detector database; falls back to the two fixed stats if it is unavailable. */
+async function LiveStats() {
+  await connection();
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const wallets = getTrackedWallets("ethereum").length + getTrackedWallets("tron").length;
+    const row = getSentinelDb().prepare("SELECT COUNT(*) AS n FROM sentinel_alerts WHERE detected_at >= ?").get(today) as { n: number } | undefined;
+    const alertsToday = row?.n ?? 0;
+    return <StaticStats wallets={wallets} alertsToday={alertsToday} />;
+  } catch {
+    return <StaticStats />;
+  }
+}
+
 export default function SentinelPage() {
   return (
     <main className="px app">
@@ -34,19 +61,16 @@ export default function SentinelPage() {
       </AppHead>
 
       <div className="ap-body">
-        <div className="kpis reveal">
-          <div className="kpi"><Count value={2} /><span>Chains: Ethereum and Tron</span></div>
-          <div className="kpi"><Count value={sentinelCapabilities.length} /><span>Capabilities</span></div>
-          <div className="kpi"><Count value={0} /><span>Keys loaded</span></div>
-          <div className="kpi"><Count value={0} /><span>Transactions broadcast</span></div>
-        </div>
+        <Suspense fallback={<StaticStats />}>
+          <LiveStats />
+        </Suspense>
 
         <section aria-labelledby="who">
           <div className="sec-head" style={{ marginBottom: 16 }}>
             <p className="eyebrow">Who it is for</p>
             <h2 id="who" style={{ font: "500 clamp(22px,2.2vw,30px)/1.1 var(--head)", letterSpacing: "-.03em" }}>Teams that follow stolen or suspicious funds</h2>
           </div>
-          <div className="cap-grid">
+          <div className="cap-grid c3">
             {audience.map((a) => (
               <div key={a.title} className="cap hov reveal">
                 <h3>{a.title}</h3>
@@ -61,7 +85,7 @@ export default function SentinelPage() {
             <p className="eyebrow">What you get</p>
             <h2 id="get" style={{ font: "500 clamp(22px,2.2vw,30px)/1.1 var(--head)", letterSpacing: "-.03em" }}>Six tools in one console</h2>
           </div>
-          <div className="cap-grid">
+          <div className="cap-grid c3">
             {sentinelCapabilities.map((item, i) => (
               <div key={item.title} className="cap hov reveal">
                 <span className="n">{String(i + 1).padStart(2, "0")}</span>
@@ -91,7 +115,7 @@ export default function SentinelPage() {
           </div>
         </section>
 
-        <section className="cols">
+        <section className="cols eq">
           <div className="pn reveal">
             <div className="pn-head"><h2>Ethereum</h2></div>
             <div className="pn-body">
@@ -116,7 +140,6 @@ export default function SentinelPage() {
               <Link href="/contact?service=sentinel" className="btn light">Request access</Link>
               <Link href="/sentinel/login" className="btn ghost">Already have a password? Sign in</Link>
             </div>
-            <p className="note">One process stores alerts in SQLite and serves this site. Polling intervals are set with SENTINEL_POLL_MS and SENTINEL_TRON_POLL_MS. Set SENTINEL_DETECTOR=0 to leave the consoles up without polling.</p>
           </div>
         </section>
       </div>

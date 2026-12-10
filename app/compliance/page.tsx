@@ -72,7 +72,7 @@ export default function CompliancePage() {
             <p className="eyebrow">Who it is for</p>
             <h2 id="who" style={heading}>Teams that take stablecoin deposits</h2>
           </div>
-          <div className="cap-grid">
+          <div className="cap-grid c3">
             {audience.map((a) => (
               <div key={a.title} className="cap hov reveal">
                 <h3>{a.title}</h3>
@@ -87,7 +87,7 @@ export default function CompliancePage() {
             <p className="eyebrow">What you get</p>
             <h2 id="get" style={heading}>Three signals behind every decision</h2>
           </div>
-          <div className="cap-grid">
+          <div className="cap-grid c3">
             {features.map((f, i) => (
               <div key={f.title} className="cap hov reveal">
                 <span className="n">{String(i + 1).padStart(2, "0")}</span>
