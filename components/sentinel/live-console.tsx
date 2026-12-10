@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Count } from "@/components/perseus/fx";
+import { plainAction } from "@/components/sentinel/format";
 import type { SentinelSnapshot } from "@/lib/sentinel/types";
-import { styles } from "@/components/sentinel/styles";
 
 function short(address: string) {
   if (!address || address === "(contract creation)") return address;
@@ -13,17 +14,15 @@ function clock(iso: string) {
   return iso.length >= 19 ? iso.slice(11, 19) : "—";
 }
 
-const SEVERITY: Record<string, string> = {
-  high: "border-red-400/40 bg-red-400/10 text-red-300",
-  medium: "border-amber-400/40 bg-amber-400/10 text-amber-300",
-  low: "border-cyan-400/40 bg-cyan-400/10 text-cyan-300",
-};
+const SEV_CLASS: Record<string, string> = { high: "high", medium: "med", low: "low" };
 
 export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
   const [data, setData] = useState(initial);
   const [selectedId, setSelectedId] = useState<string | null>(initial.alerts[0]?.id ?? null);
   const [lastPoll, setLastPoll] = useState("");
   const [paused, setPaused] = useState(false);
+  const [fresh, setFresh] = useState<Set<string>>(new Set());
+  const known = useRef<Set<string>>(new Set(initial.alerts.map((a) => a.id)));
 
   useEffect(() => {
     if (paused) return;
@@ -34,6 +33,9 @@ export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
         if (!response.ok) return;
         const next = (await response.json()) as SentinelSnapshot;
         if (!active) return;
+        const added = next.alerts.filter((a) => !known.current.has(a.id)).map((a) => a.id);
+        added.forEach((id) => known.current.add(id));
+        setFresh(new Set(added));
         setData(next);
         setLastPoll(new Date().toISOString().slice(11, 19));
       } catch {
@@ -48,164 +50,140 @@ export function LiveConsole({ initial }: { initial: SentinelSnapshot }) {
   }, [paused]);
 
   const selected = data.alerts.find((alert) => alert.id === selectedId) ?? data.alerts[0];
+  const running = data.state.status === "running";
+  const highCount = data.alerts.filter((a) => a.severity === "high").length;
 
   return (
-    <div className={styles.console}>
-      <div className={`${styles.card} ${styles.consoleTop}`}>
-        <div>
-          <h2 className={styles.consoleTitle}>Live detector · Ethereum mainnet</h2>
-          <p className={styles.consoleSub}>
-            Polling public RPC for new blocks. Alerts are real; responses are dry runs only.
-          </p>
+    <>
+      <div className="kpis reveal">
+        <div className="kpi">
+          <b>#{data.state.lastBlock.toLocaleString("en-US")}</b>
+          <span>Latest block</span>
         </div>
-        <div className={styles.btnRow}>
-          <span className={styles.pill}>
-            <span className={styles.liveDot} />
-            {data.state.status === "running" ? "DETECTOR RUNNING" : data.state.status.toUpperCase()}
-          </span>
-          <button
-            type="button"
-            className={`${styles.btn} ${styles.btnGhost}`}
-            onClick={() => setPaused((value) => !value)}
-          >
-            {paused ? "Resume feed" : "Pause feed"}
-          </button>
-        </div>
+        <div className="kpi"><Count value={data.state.blocksScanned} /><span>Blocks scanned</span></div>
+        <div className="kpi"><Count value={data.state.txScanned} /><span>Transactions read</span></div>
+        <div className="kpi"><Count value={data.total} /><span>Alerts stored</span></div>
+        <div className={"kpi" + (highCount > 0 ? " hot" : "")}><Count value={highCount} /><span>High severity (visible)</span></div>
       </div>
 
-      <div className={styles.statsRow}>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>#{data.state.lastBlock.toLocaleString("en-US")}</div>
-          <div className={styles.statLabel}>Latest block</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.state.blocksScanned.toLocaleString("en-US")}</div>
-          <div className={styles.statLabel}>Blocks scanned</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.state.txScanned.toLocaleString("en-US")}</div>
-          <div className={styles.statLabel}>Transactions read</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.total.toLocaleString("en-US")}</div>
-          <div className={styles.statLabel}>Alerts stored</div>
-        </div>
-        <div className={styles.stat}>
-          <div className={styles.statValue}>{data.alerts.filter((a) => a.severity === "high").length}</div>
-          <div className={styles.statLabel}>High severity (visible)</div>
-        </div>
-      </div>
+      {data.state.lastError ? (
+        <div className="banner err" role="alert">Last RPC error: {data.state.lastError}</div>
+      ) : null}
 
-      {data.state.lastError && (
-        <div className="rounded-xl border border-red-400/30 bg-red-400/5 px-4 py-3 text-xs text-red-300">
-          Last RPC error: {data.state.lastError}
-        </div>
-      )}
-
-      <div className={styles.swarmGrid}>
-        <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <p className={styles.panelTitle}>Alert stream</p>
-            <span className={styles.pill}>
-              {lastPoll ? `Updated ${lastPoll}` : `Last scan ${clock(data.state.lastRunAt)}`}
-            </span>
+      <div className="cols wide-l">
+        <section className="pn" aria-labelledby="stream">
+          <div className="pn-head">
+            <div>
+              <h2 id="stream">Alert stream</h2>
+              <p>Ethereum mainnet. Polling public RPC for new blocks, newest first.</p>
+            </div>
+            <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+              <span className={"live-state" + (paused || !running ? " paused" : "")}>
+                <span className="live-dot" aria-hidden="true" />
+                {paused ? "Feed paused" : running ? "Detector running" : data.state.status}
+                {" · "}
+                {lastPoll ? `updated ${lastPoll}` : `last scan ${clock(data.state.lastRunAt)}`}
+              </span>
+              <button type="button" className="btn dark sm" onClick={() => setPaused((v) => !v)}>
+                {paused ? "Resume feed" : "Pause feed"}
+              </button>
+            </div>
           </div>
-
           {data.alerts.length === 0 ? (
-            <div className="px-6 py-16 text-center text-sm text-white/45">
-              Waiting for the next block… the detector is watching.
+            <div className="empty">
+              <b>No alerts yet.</b>
+              The detector is watching new blocks. Alerts appear here as they are found.
             </div>
           ) : (
-            <div className="max-h-[620px] overflow-y-auto">
-              {data.alerts.map((alert) => (
-                <button
-                  key={alert.id}
-                  type="button"
-                  onClick={() => setSelectedId(alert.id)}
-                  className={`grid w-full grid-cols-[58px_1fr] gap-3 border-b border-white/5 px-4 py-3 text-left transition sm:grid-cols-[62px_110px_1fr_80px] ${
-                    selected?.id === alert.id ? "bg-cyan-400/8" : "hover:bg-white/3"
-                  }`}
-                >
-                  <span className="font-mono text-[11px] text-white/40">{clock(alert.detected_at)}</span>
-                  <span className={`hidden justify-self-start rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold sm:inline ${SEVERITY[alert.severity]}`}>
-                    {alert.severity.toUpperCase()}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block truncate font-mono text-xs font-semibold text-cyan-200">{alert.kind}</span>
-                    <span className="block truncate text-[11px] text-white/45">
-                      {short(alert.from_addr)} → {short(alert.to_addr)}
-                    </span>
-                  </span>
-                  <span className="hidden text-right font-mono text-[11px] text-white/55 sm:block">
-                    {alert.value_eth > 0 ? `${alert.value_eth.toFixed(2)} ETH` : `block ${alert.block_number}`}
-                  </span>
-                </button>
-              ))}
+            <div className="tbl-wrap" style={{ maxHeight: 640, overflowY: "auto" }}>
+              <table className="tbl stack">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Severity</th>
+                    <th>Kind</th>
+                    <th>From → To</th>
+                    <th className="num">Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.alerts.map((alert) => (
+                    <tr
+                      key={alert.id}
+                      className={(selected?.id === alert.id ? "sel " : "") + (fresh.has(alert.id) ? "fresh" : "")}
+                      onClick={() => setSelectedId(alert.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setSelectedId(alert.id);
+                        }
+                      }}
+                      tabIndex={0}
+                      aria-selected={selected?.id === alert.id}
+                      style={{ cursor: "pointer" }}
+                    >
+                      <td className="mono tm">{clock(alert.detected_at)}</td>
+                      <td className="sv"><span className={`sev ${SEV_CLASS[alert.severity] ?? "low"}`}>{alert.severity}</span></td>
+                      <td className="mono kd">{alert.kind}</td>
+                      <td className="mono rt">{short(alert.from_addr)} → {short(alert.to_addr)}</td>
+                      <td className="num vl">{alert.value_eth > 0 ? `${alert.value_eth.toFixed(2)} ETH` : `block ${alert.block_number}`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
-        </div>
+        </section>
 
-        <div className={styles.sideStack}>
-          <div className={styles.panel}>
-            <div className={styles.panelHead}>
-              <p className={styles.panelTitle}>Selected alert</p>
-              <span className={styles.pillCut}>DRY RUN · NO SIGNING</span>
-            </div>
+        <div style={{ display: "grid", gap: 24, minWidth: 0 }}>
+          <section className="pn" aria-labelledby="sel">
+            <div className="pn-head"><h2 id="sel">Selected alert</h2></div>
             {selected ? (
-              <div className={styles.detailBody}>
-                <h3 className={styles.detailName}>{selected.kind.replace(/_/g, " ")}</h3>
-                <p className={styles.detailKind}>
-                  Block {selected.block_number} · {clock(selected.detected_at)} · {selected.severity} severity
-                </p>
-                <p className={styles.detailRole}>{selected.detail}</p>
-
-                <div className="mt-4 rounded-lg border border-amber-400/25 bg-amber-400/5 p-3">
-                  <p className="font-mono text-[10px] font-bold tracking-[0.12em] text-amber-300">PROPOSED RESPONSE</p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-amber-100/85">{selected.proposed_action}</p>
+              <div className="pn-body" style={{ display: "grid", gap: 14 }}>
+                <div>
+                  <h3 style={{ font: "500 20px/1.2 var(--head)", textTransform: "capitalize" }}>{selected.kind.replace(/_/g, " ")}</h3>
+                  <p className="note" style={{ marginTop: 4 }}>
+                    Block {selected.block_number} · {clock(selected.detected_at)} · {selected.severity} severity
+                  </p>
                 </div>
-                <div className="mt-3 rounded-lg border border-white/8 bg-white/3 p-3">
-                  <p className="font-mono text-[10px] font-bold tracking-[0.12em] text-white/45">SIMULATION</p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/65">{selected.simulated_result}</p>
+                <p style={{ color: "rgba(255,255,255,.88)", fontSize: 14.5, lineHeight: 1.45 }}>{selected.detail}</p>
+                <div className="banner" style={{ borderColor: "rgba(231,196,138,.4)", background: "rgba(231,196,138,.07)" }}>
+                  <p className="eyebrow" style={{ margin: 0, color: "var(--gold)" }}>Proposed response</p>
+                  <p style={{ marginTop: 6 }}>{plainAction(selected.proposed_action)}</p>
                 </div>
-
-                <div className={styles.detailGrid}>
-                  <div className={styles.detailItem}>
-                    <div className={styles.detailKey}>From</div>
-                    <div className={styles.detailVal}>{short(selected.from_addr)}</div>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <div className={styles.detailKey}>To</div>
-                    <div className={styles.detailVal}>{short(selected.to_addr)}</div>
-                  </div>
+                <div className="banner">
+                  <p className="eyebrow" style={{ margin: 0 }}>Simulation</p>
+                  <p style={{ marginTop: 6, color: "var(--muted)" }}>{plainAction(selected.simulated_result)}</p>
                 </div>
-
+                <dl className="dl">
+                  <div><dt>From</dt><dd className="mono">{short(selected.from_addr)}</dd></div>
+                  <div><dt>To</dt><dd className="mono">{short(selected.to_addr)}</dd></div>
+                </dl>
                 <a
                   href={`https://etherscan.io/tx/${selected.tx_hash}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 block break-all font-mono text-[11px] text-cyan-300/70 hover:text-cyan-200"
+                  className="addr"
+                  style={{ color: "var(--blue-soft)" }}
                 >
                   {selected.tx_hash} ↗
                 </a>
               </div>
             ) : (
-              <div className="px-5 py-10 text-center text-sm text-white/45">No alert selected.</div>
+              <div className="empty">No alert selected.</div>
             )}
-          </div>
+          </section>
 
-          <div className={styles.panel}>
-            <div className={styles.panelHead}>
-              <p className={styles.panelTitle}>How this stays safe</p>
+          <section className="pn" aria-labelledby="safe">
+            <div className="pn-head"><h2 id="safe">How this stays safe</h2></div>
+            <div className="pn-body" style={{ display: "grid", gap: 10, color: "var(--muted)", fontSize: 14.5, lineHeight: 1.4 }}>
+              <p>Detection reads public chain data only.</p>
+              <p>Responses are proposed and simulated in text, never signed or broadcast.</p>
+              <p>No private keys are loaded anywhere in this process.</p>
             </div>
-            <div className="space-y-3 p-5 text-xs leading-relaxed text-white/55">
-              <p>• Detection reads public chain data only.</p>
-              <p>• Responses are proposed and simulated in text — never signed or broadcast.</p>
-              <p>• No private keys are loaded anywhere in this process.</p>
-              <p>• Set SENTINEL_DETECTOR=0 to stop the loop without redeploying.</p>
-            </div>
-          </div>
+          </section>
         </div>
       </div>
-    </div>
+    </>
   );
 }

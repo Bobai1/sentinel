@@ -8,8 +8,8 @@ RUN npm ci
 
 FROM node:22-bookworm-slim AS builder
 WORKDIR /app
-COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
+COPY --from=dependencies /app/node_modules ./node_modules
 RUN npm run build
 
 FROM node:22-bookworm-slim AS runner
@@ -18,6 +18,8 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV SENTINEL_DATA_DIR=/app/data
+ENV NODE_OPTIONS=--max-old-space-size=384
 RUN groupadd --system --gid 1001 nodejs \
   && useradd --system --uid 1001 --gid nodejs sentinel \
   && mkdir -p /app/data \

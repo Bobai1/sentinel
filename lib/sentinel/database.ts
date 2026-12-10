@@ -1,9 +1,14 @@
 import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 
 type DbGlobal = typeof globalThis & { sentinelDatabase?: Database.Database };
 const dbGlobal = globalThis as DbGlobal;
+
+function sha256hex(v: string): string {
+  return createHash("sha256").update(v).digest("hex");
+}
 
 export type SentinelAlert = {
   id: string;
@@ -20,12 +25,18 @@ export type SentinelAlert = {
   detected_at: string;
 };
 
+export function sentinelDataDir() {
+  const configured = process.env.SENTINEL_DATA_DIR?.trim();
+  if (configured) return path.resolve(configured);
+  return path.join(process.cwd(), "data");
+}
+
 function createDatabase() {
   // Build workers must not contend for the file lock.
-  if (process.env.HELLOPANDA_BUILD === "1") {
+  if (process.env.HELLOPANDA_BUILD === "1" || process.env.NEXT_PHASE === "phase-production-build") {
     return new Database(":memory:");
   }
-  const databasePath = path.join(process.cwd(), "data", "sentinel.sqlite");
+  const databasePath = path.join(sentinelDataDir(), "sentinel.sqlite");
   mkdirSync(path.dirname(databasePath), { recursive: true });
   const instance = new Database(databasePath);
   instance.pragma("journal_mode = WAL");
@@ -98,6 +109,63 @@ function initialize() {
       hop INTEGER NOT NULL,
       expires_block INTEGER NOT NULL
     );
+
+    /* ---------- Stablecoin compliance ---------- */
+    CREATE TABLE IF NOT EXISTS sentinel_risk_addresses (
+      address TEXT NOT NULL,
+      chain TEXT NOT NULL,
+      token TEXT NOT NULL,
+      reason TEXT NOT NULL,
+      source TEXT NOT NULL,
+      detail TEXT NOT NULL DEFAULT '',
+      first_seen TEXT NOT NULL,
+      last_seen TEXT NOT NULL,
+      PRIMARY KEY (address, chain, reason)
+    );
+    CREATE INDEX IF NOT EXISTS idx_risk_addr ON sentinel_risk_addresses(address, chain);
+
+    CREATE TABLE IF NOT EXISTS sentinel_freeze_events (
+      id TEXT PRIMARY KEY,
+      chain TEXT NOT NULL,
+      token TEXT NOT NULL,
+      event TEXT NOT NULL,
+      address TEXT NOT NULL,
+      tx_hash TEXT NOT NULL,
+      block_number INTEGER NOT NULL,
+      detected_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_freeze_time ON sentinel_freeze_events(detected_at DESC);
+
+    CREATE TABLE IF NOT EXISTS sentinel_clients (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      api_key_hash TEXT NOT NULL,
+      plan TEXT NOT NULL DEFAULT 'meter',
+      checks_limit INTEGER NOT NULL DEFAULT 1000,
+      checks_used INTEGER NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sentinel_client_addresses (
+      client_id TEXT NOT NULL,
+      address TEXT NOT NULL,
+      chain TEXT NOT NULL,
+      label TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (client_id, address, chain)
+    );
+
+    CREATE TABLE IF NOT EXISTS sentinel_checks (
+      id TEXT PRIMARY KEY,
+      client_id TEXT NOT NULL,
+      address TEXT NOT NULL,
+      chain TEXT NOT NULL,
+      decision TEXT NOT NULL,
+      score INTEGER NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_checks_client ON sentinel_checks(client_id, created_at DESC);
   `);
 
   // Gradual migration: existing databases predate the chain column.
@@ -401,4 +469,172 @@ export function seedWatchlistFromEnv() {
   db.transaction((rows: typeof endpoints) =>
     rows.forEach((row) => insertEndpoint.run(row.address, row.label, row.chain, now)),
   )(endpoints);
+}
+
+/* ---------- Stablecoin compliance CRUD ---------- */
+
+export type RiskAddress = {
+  address: string;
+  chain: Chain;
+  token: string;
+  reason: string;
+  source: string;
+  detail: string;
+  first_seen: string;
+  last_seen: string;
+};
+
+export type FreezeEvent = {
+  id: string;
+  chain: Chain;
+  token: string;
+  event: string;
+  address: string;
+  tx_hash: string;
+  block_number: number;
+  detected_at: string;
+};
+
+export type ComplianceClient = {
+  id: string;
+  name: string;
+  api_key_hash: string;
+  plan: string;
+  checks_limit: number;
+  checks_used: number;
+  active: number;
+  created_at: string;
+};
+
+export function upsertRiskAddresses(rows: RiskAddress[]) {
+  if (rows.length === 0) return;
+  const db = getSentinelDb();
+  const stmt = db.prepare(`
+    INSERT INTO sentinel_risk_addresses
+      (address, chain, token, reason, source, detail, first_seen, last_seen)
+    VALUES
+      (@address, @chain, @token, @reason, @source, @detail, @first_seen, @last_seen)
+    ON CONFLICT(address, chain, reason) DO UPDATE SET
+      token = excluded.token, source = excluded.source, detail = excluded.detail,
+      last_seen = excluded.last_seen
+  `);
+  db.transaction((items: RiskAddress[]) => items.forEach((r) => stmt.run(r)))(rows);
+}
+
+export function getRiskAddresses(chain?: Chain): RiskAddress[] {
+  const db = getSentinelDb();
+  return (chain
+    ? db.prepare('SELECT * FROM sentinel_risk_addresses WHERE chain = ?').all(chain)
+    : db.prepare('SELECT * FROM sentinel_risk_addresses').all()) as RiskAddress[];
+}
+
+export function getRiskAddress(address: string, chain: Chain): RiskAddress | undefined {
+  const key = normalize(address, chain);
+  return getSentinelDb()
+    .prepare('SELECT * FROM sentinel_risk_addresses WHERE address = ? AND chain = ? ORDER BY reason LIMIT 1')
+    .get(key, chain) as RiskAddress | undefined;
+}
+
+export function insertFreezeEvents(rows: FreezeEvent[]) {
+  if (rows.length === 0) return;
+  const db = getSentinelDb();
+  const stmt = db.prepare(`
+    INSERT OR IGNORE INTO sentinel_freeze_events
+      (id, chain, token, event, address, tx_hash, block_number, detected_at)
+    VALUES (@id, @chain, @token, @event, @address, @tx_hash, @block_number, @detected_at)
+  `);
+  db.transaction((items: FreezeEvent[]) => items.forEach((r) => stmt.run(r)))(rows);
+  db.prepare(`DELETE FROM sentinel_freeze_events WHERE id NOT IN (
+    SELECT id FROM (SELECT id FROM sentinel_freeze_events ORDER BY detected_at DESC LIMIT 1000)
+  )`).run();
+}
+
+export function readFreezeEvents(limit = 100): FreezeEvent[] {
+  return getSentinelDb()
+    .prepare('SELECT * FROM sentinel_freeze_events ORDER BY detected_at DESC LIMIT ?')
+    .all(Math.min(Math.max(limit, 1), 1000)) as FreezeEvent[];
+}
+
+export function getComplianceClientByKeyHash(hash: string): ComplianceClient | undefined {
+  return getSentinelDb()
+    .prepare('SELECT * FROM sentinel_clients WHERE api_key_hash = ? AND active = 1')
+    .get(hash) as ComplianceClient | undefined;
+}
+
+export function recordCheck(clientId: string, address: string, chain: Chain, decision: string, score: number) {
+  const db = getSentinelDb();
+  const now = new Date().toISOString();
+  db.transaction(() => {
+    db.prepare('UPDATE sentinel_clients SET checks_used = checks_used + 1 WHERE id = ?').run(clientId);
+    db.prepare(
+      'INSERT INTO sentinel_checks (id, client_id, address, chain, decision, score, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    ).run(`${clientId}:${now}:${address}`.slice(0, 200), clientId, normalize(address, chain), chain, decision, score, now);
+  })();
+}
+
+export function getClientAddresses(clientId: string): Array<{ address: string; chain: Chain; label: string }> {
+  return getSentinelDb()
+    .prepare('SELECT address, chain, label FROM sentinel_client_addresses WHERE client_id = ?')
+    .all(clientId) as Array<{ address: string; chain: Chain; label: string }>;
+}
+
+export function seedComplianceFromEnv() {
+  const db = getSentinelDb();
+  const now = new Date().toISOString();
+  const insertRisk = db.prepare(`
+    INSERT OR IGNORE INTO sentinel_risk_addresses
+      (address, chain, token, reason, source, detail, first_seen, last_seen)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const parse = (raw: string, chain: Chain, token: string, reason: string, source: string) =>
+    raw.split(',').map((s) => s.trim()).filter(Boolean).map((address) => ({
+      address: normalize(address, chain), chain, token, reason, source,
+      detail: `Seeded from ${source}`, now,
+    }));
+  const rows = [
+    ...parse(process.env.SENTINEL_OFAC_ADDRESSES || '', 'ethereum', 'MULTI', 'SANCTION', 'OFAC'),
+    ...parse(process.env.SENTINEL_OFAC_TRON_ADDRESSES || '', 'tron', 'USDT', 'SANCTION', 'OFAC'),
+    ...parse(process.env.SENTINEL_SCAM_ADDRESSES || '', 'ethereum', 'MULTI', 'SCAM', 'scam-cluster'),
+    ...parse(process.env.SENTINEL_SCAM_TRON_ADDRESSES || '', 'tron', 'USDT', 'SCAM', 'scam-cluster'),
+  ];
+  db.transaction((items: typeof rows) =>
+    items.forEach((r) => insertRisk.run(r.address, r.chain, r.token, r.reason, r.source, r.detail, r.now, r.now)),
+  )(rows);
+
+  // Clients: name:rawkey:limit (field 2 is the RAW env key; we store sha256hex(raw) below so lookups by sha256hex match)
+  const clientRaw = process.env.SENTINEL_COMPLIANCE_CLIENTS || '';
+  const insertClient = db.prepare(`
+    INSERT OR IGNORE INTO sentinel_clients
+      (id, name, api_key_hash, plan, checks_limit, checks_used, active, created_at)
+    VALUES (?, ?, ?, ?, ?, 0, 1, ?)
+  `);
+  db.transaction((entries: string[]) =>
+    entries.forEach((entry) => {
+      const [name, hash, limit] = entry.split(':').map((s) => s.trim());
+      if (!name || !hash) return;
+      insertClient.run(name.toLowerCase().replace(/[^a-z0-9-]/g, '-'), name, sha256hex(hash), 'meter', Number(limit) || 1000, now);
+    }),
+  )(clientRaw.split(',').filter(Boolean));
+}
+
+/**
+ * One-time idempotent migration for Gap-1: rows seeded before the sha256 fix
+ * hold the RAW key in api_key_hash. Re-hash them so lookups by sha256hex(rawKey)
+ * succeed. Idempotent: only touches rows whose stored hash is not 64 hex chars.
+ * Returns the number of rows re-hashed.
+ */
+export function migrateComplianceClientHashes(): number {
+  const db = getSentinelDb();
+  const rows = db
+    .prepare("SELECT id, api_key_hash FROM sentinel_clients")
+    .all() as Array<{ id: string; api_key_hash: string }>;
+  const toFix = rows.filter((r) => !/^[0-9a-fA-F]{64}$/.test(r.api_key_hash ?? ""));
+  if (toFix.length === 0) return 0;
+  const update = db.prepare("UPDATE sentinel_clients SET api_key_hash = ? WHERE id = ?");
+  db.transaction(() => {
+    for (const row of toFix) {
+      update.run(sha256hex(row.api_key_hash ?? ""), row.id);
+    }
+  })();
+  return toFix.length;
 }

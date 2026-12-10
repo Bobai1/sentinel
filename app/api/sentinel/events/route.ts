@@ -1,5 +1,5 @@
 import { NextResponse, connection } from "next/server";
-import { countAlerts, getState, readAlerts } from "@/lib/sentinel/database";
+import { countAlerts, getState, readAlerts, readFreezeEvents, getRiskAddresses } from "@/lib/sentinel/database";
 import type { SentinelSnapshot } from "@/lib/sentinel/types";
 
 export async function GET() {
@@ -7,6 +7,8 @@ export async function GET() {
   // prerendering so the client always receives the current detector state.
   await connection();
 
+  const freezeEvents = readFreezeEvents(30);
+  const riskAddresses = getRiskAddresses();
   const snapshot: SentinelSnapshot = {
     alerts: readAlerts(120),
     total: countAlerts(),
@@ -17,7 +19,11 @@ export async function GET() {
       lastError: getState("lastError") ?? "",
       blocksScanned: Number(getState("blocksScanned") || "0"),
       txScanned: Number(getState("txScanned") || "0"),
+      complianceLastRunAt: getState("complianceLastRunAt") ?? "",
+      complianceError: getState("complianceError") ?? "",
+      complianceFreezes: Number(getState("complianceFreezes") || "0"),
     },
+    compliance: { freezeEvents, riskAddresses: riskAddresses.length },
   };
 
   return NextResponse.json(snapshot, {
