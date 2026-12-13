@@ -855,6 +855,25 @@ export const contactServices = [
   { value: "general", label: "General Inquiry" },
 ];
 
+export const perseusCodeCapabilities = [
+  {
+    title: "Static analysis",
+    body: "SAST rules across your stack, SBOM generation, and a dedicated scanner for EVM smart contracts.",
+  },
+  {
+    title: "Active testing (Harpe)",
+    body: "Safe, non-destructive checks that prove real exposure — open redirects, access gaps, SQL and command injection points — without ever mutating your data.",
+  },
+  {
+    title: "Owner-gated by design",
+    body: "Every active test requires domain verification, a recorded authorization, and (for the deeper checks) a fresh backup acknowledgment and a testing window you control.",
+  },
+  {
+    title: "Self-hosted",
+    body: "Runs in your own infrastructure. Your code and findings never leave it.",
+  },
+];
+
 export const sentinelCapabilities = [
   {
     title: "Live dashboard",

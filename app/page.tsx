@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { StudyMark } from "@/components/perseus/mark";
+import { AlphaSignupForm } from "@/components/perseus/alpha-signup-form";
 import { pageMetadata } from "@/lib/perseus/metadata";
 import {
   additionalServices,
   caseStudies,
+  perseusCodeCapabilities,
   securityServices,
   sentinelCapabilities,
   team,
@@ -128,6 +130,44 @@ export default function HomePage() {
                 security@perseus.ltd
               </a>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" className="border-b border-line bg-raised/40">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="kicker">Product · Alpha</p>
+            <h2 className="display mt-3 text-4xl">Perseus Code</h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
+              A self-hosted security scanner you run in your own infrastructure. Static analysis
+              and active testing, built so findings are proven, not guessed — and your code never
+              leaves your servers.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a className="btn btn-primary" href="https://scan.perseus.ltd/">
+                Sign in to Perseus Code
+              </a>
+            </div>
+            <div className="mt-10 max-w-lg">
+              <p className="text-sm font-semibold text-text">Request alpha access</p>
+              <p className="mt-1 text-sm text-muted">
+                We&apos;re bringing in early users gradually. Leave your email and we&apos;ll reach out.
+              </p>
+              <div className="mt-4">
+                <AlphaSignupForm />
+              </div>
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {perseusCodeCapabilities.map((item) => (
+                <li key={item.title} className="panel p-5">
+                  <p className="font-semibold text-text">{item.title}</p>
+                  <p className="mt-2 text-sm text-muted">{item.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
