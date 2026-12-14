@@ -19,12 +19,14 @@ export function pageMetadata({
       description,
       url: path,
       type: "website",
+      images: [{ url: "/og.png", alt: SITE.name }],
     },
     twitter: {
       card: "summary_large_image",
       site: SITE.twitterHandle,
       title,
       description,
+      images: ["/og.png"],
     },
   };
 }

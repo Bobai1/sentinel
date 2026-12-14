@@ -217,9 +217,9 @@ export const securityServices: Service[] = [
 export const additionalServices: Service[] = [
   {
     id: "smart-contracts",
-    name: "Full-Stack Engineering",
+    name: "Smart Contract Engineering",
     tagline:
-      "Design, implementation, testing, and security-first delivery",
+      "Design, implementation, testing, and security-first delivery for on-chain code",
     description:
       "End-to-end product engineering with security assurance. We design, implement, test, and secure production-grade SaaS platforms and APIs.",
     group: "additional",
@@ -260,9 +260,9 @@ export const additionalServices: Service[] = [
   },
   {
     id: "rwa-tokenization",
-    name: "Platform Integration",
+    name: "Real-World Asset Tokenization",
     tagline:
-      "Architecture, lifecycle management, and scaling readiness",
+      "Architecture, lifecycle management, and scaling readiness for tokenized assets",
     description:
       "Connect your SaaS product to the systems around it. We handle integrations, data pipelines, and lifecycle management end to end.",
     group: "additional",
@@ -303,9 +303,9 @@ export const additionalServices: Service[] = [
   },
   {
     id: "fund-tokenization",
-    name: "Data & Analytics",
+    name: "Fund Tokenization",
     tagline:
-      "Data pipelines, dashboards, and reporting mechanics",
+      "Token mechanics, governance, and reporting for on-chain funds",
     description:
       "Turn product usage into decisions. We design the complete infrastructure for data pipelines, reporting, and automated analytics.",
     group: "additional",
@@ -346,9 +346,9 @@ export const additionalServices: Service[] = [
   },
   {
     id: "nft-programs",
-    name: "Custom Software",
+    name: "NFT Programs",
     tagline:
-      "Product design, feature pipelines, and brand-ready experience",
+      "Collection design, minting infrastructure, and brand-ready launches",
     description:
       "Ship custom software with purpose-built features and professional design. From concept to launch, we handle the complete product lifecycle.",
     group: "additional",
@@ -389,9 +389,9 @@ export const additionalServices: Service[] = [
   },
   {
     id: "crypto-custody",
-    name: "Access & Identity",
+    name: "Crypto Custody",
     tagline:
-      "Policy design, key management, identity, and operational runbooks",
+      "Policy design, key management, and operational runbooks for digital-asset custody",
     description:
       "Institutional-grade access and identity infrastructure. We design and implement secure key management and identity systems tailored to your operational requirements.",
     group: "additional",
@@ -473,8 +473,8 @@ export const additionalServices: Service[] = [
   },
   {
     id: "fiat-ramps",
-    name: "Third-Party Integrations",
-    tagline: "Compliant payment and data flows",
+    name: "Fiat On/Off-Ramps",
+    tagline: "Compliant fiat-to-crypto conversion flows",
     description:
       "Seamless third-party integration infrastructure. We design and implement compliant flows that connect your SaaS product to external systems.",
     group: "additional",
@@ -514,9 +514,9 @@ export const additionalServices: Service[] = [
   },
   {
     id: "crypto-atm",
-    name: "Cloud Deployments",
+    name: "Crypto ATM Deployments",
     tagline:
-      "Software, cloud, and network deployment with monitoring and compliance hooks",
+      "Firmware, fleet management, and compliance for crypto ATM networks",
     description:
       "Complete cloud deployment and management. From infrastructure to fleet monitoring, we deliver turnkey SaaS deployments.",
     group: "additional",
@@ -559,8 +559,8 @@ export const services: Service[] = [...securityServices, ...additionalServices];
 export const caseStudies: CaseStudy[] = [
   {
     id: "index-fund",
-    title: "SaaS Analytics Platform",
-    serviceTags: ["Analytics", "Security Reviews"],
+    title: "On-Chain Index Fund",
+    serviceTags: ["Fund Tokenization", "Security Reviews"],
     summary:
       "Designed and launched a SaaS analytics platform with automated reporting and transparent governance.",
     challenge:
@@ -578,8 +578,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "rwa-tokenization",
-    title: "Customer Portal Platform",
-    serviceTags: ["Platform", "Security Reviews", "Access"],
+    title: "Real-World Asset Tokenization Platform",
+    serviceTags: ["Real-World Asset Tokenization", "Security Reviews", "Crypto Custody"],
     summary:
       "Structured and deployed a compliant customer portal enabling self-service accounts and automated onboarding.",
     challenge:
@@ -597,8 +597,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "nft-launch",
-    title: "Marketplace Launch",
-    serviceTags: ["Custom Software", "Security Reviews"],
+    title: "NFT Collection Launch",
+    serviceTags: ["NFT Programs", "Security Reviews"],
     summary:
       "Executed a complete marketplace go-to-market strategy from concept to launch, including product design and growth.",
     challenge:
@@ -616,8 +616,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "crypto-atm-network",
-    title: "Multi-Site Cloud Deployment",
-    serviceTags: ["Cloud Deployments", "Integrations", "Access"],
+    title: "Multi-City Crypto ATM Network",
+    serviceTags: ["Crypto ATM Deployments", "Fiat On/Off-Ramps", "Crypto Custody"],
     summary:
       "Deployed and managed a 50-node cloud network with integrated payment rails and centralized monitoring.",
     challenge:
@@ -635,8 +635,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "payment-enablement",
-    title: "Enterprise Payment Integration",
-    serviceTags: ["Payments & Billing", "Access", "Integrations"],
+    title: "Crypto Payment Enablement for E-Commerce",
+    serviceTags: ["Payments & Billing", "Crypto Custody", "Fiat On/Off-Ramps"],
     summary:
       "Enabled a major e-commerce platform to accept payments with automated settlement and reconciliation.",
     challenge:

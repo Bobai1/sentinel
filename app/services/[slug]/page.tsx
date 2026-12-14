@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService, relatedServices, services } from "@/lib/perseus/content";
 import { pageMetadata } from "@/lib/perseus/metadata";
+import { metaTruncate } from "@/lib/perseus/truncate";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.id }));
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!service) return { title: "Page not found — Perseus" };
   return pageMetadata({
     title: `${service.name} — Perseus`,
-    description: service.description,
+    description: metaTruncate(service.description),
     path: `/services/${service.id}`,
   });
 }

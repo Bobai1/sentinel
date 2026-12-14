@@ -10,7 +10,7 @@ import { getSentinelDb, getTrackedWallets } from "@/lib/sentinel/database";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Sentinel — Perseus",
+    title: "Sentinel — on-chain wallet monitoring | Perseus",
     description:
       "Sentinel watches Ethereum and Tron wallets, follows funds across hops and flags arrivals at labelled exchange endpoints.",
     path: "/sentinel",
