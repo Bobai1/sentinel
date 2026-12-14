@@ -4,7 +4,9 @@ import { getBlockNumber, getLogsByTopic, type RpcLog } from "./rpc";
 import {
   getSentinelDb,
   getRiskAddresses,
-  getRiskAddress,
+  getRiskAddressMatches,
+  removeRiskAddress,
+  isValidAddress,
   upsertRiskAddresses,
   insertFreezeEvents,
   readFlows,
@@ -54,8 +56,43 @@ function short(address: string) {
   return address.length > 14 ? `${address.slice(0, 8)}…${address.slice(-6)}` : address;
 }
 
-function padAddress(topic: string) {
-  return `0x${topic.slice(-40).toLowerCase()}`;
+const EVM_ADDRESS = /^0x[0-9a-f]{40}$/;
+const TRON_ADDRESS = /^T[1-9A-HJ-NP-Za-km-z]{33}$/;
+const BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+/**
+ * Account address carried by a stablecoin blacklist log.
+ * USDC emits Blacklisted(address indexed _account) -> topics[1].
+ * USDT (Tether) emits AddedBlackList(address _user) with NO indexed field -> the address is the
+ * first 32-byte word of log.data. Reading only topics[1] used to yield "0x" for every USDT event.
+ * Returns lowercase 0x + 40 hex, or null when the log does not carry a valid address.
+ */
+export function addressFromLog(log: Pick<RpcLog, "topics" | "data">): string | null {
+  const raw = log.topics?.[1] ?? `0x${String(log.data ?? "").replace(/^0x/i, "").slice(0, 64)}`;
+  const word = raw.replace(/^0x/i, "");
+  if (!/^[0-9a-fA-F]{64}$/.test(word)) return null;
+  const address = `0x${word.slice(-40).toLowerCase()}`;
+  return EVM_ADDRESS.test(address) ? address : null;
+}
+
+/** TronGrid returns event addresses as hex (41-prefixed or bare 20 bytes); convert to base58check "T..." form. */
+export function tronAddress(raw: string): string | null {
+  const value = raw.trim();
+  if (TRON_ADDRESS.test(value)) return value;
+  let hex = value.replace(/^0x/i, "").toLowerCase();
+  if (/^[0-9a-f]{40}$/.test(hex)) hex = `41${hex}`;
+  if (!/^41[0-9a-f]{40}$/.test(hex)) return null;
+  const payload = Buffer.from(hex, "hex");
+  const check = createHash("sha256").update(createHash("sha256").update(payload).digest()).digest().subarray(0, 4);
+  let n = BigInt(`0x${Buffer.concat([payload, check]).toString("hex")}`);
+  let out = "";
+  const base = BigInt(58);
+  const zero = BigInt(0);
+  while (n > zero) {
+    out = BASE58[Number(n % base)] + out;
+    n /= base;
+  }
+  return TRON_ADDRESS.test(out) ? out : null;
 }
 
 export type RiskAssessment = {
@@ -77,8 +114,7 @@ export function assessAddress(rawAddress: string, chain: Chain): RiskAssessment 
   const hops: RiskAssessment["hops"] = [];
   let score = 0;
 
-  const direct = getRiskAddress(address, chain);
-  if (direct) {
+  for (const direct of getRiskAddressMatches(address, chain)) {
     matched.push({ reason: direct.reason, source: direct.source, token: direct.token, detail: direct.detail });
     if (direct.reason === "FROZEN") {
       score += 90;
@@ -150,8 +186,8 @@ export async function pollEthereumFreezes(): Promise<{ events: FreezeEvent[]; er
         // head block"); the poll window stays bounded by from.
         const logs = await getLogsByTopic(hexFrom, "latest", token.address, topic);
         for (const log of logs) {
-          const address = padAddress(log.topics[1] ?? "");
-          if (!address.startsWith("0x")) continue;
+          const address = addressFromLog(log);
+          if (!address) continue; // never store an empty / malformed address ("0x")
           events.push({
             id: `eth:${log.transactionHash}:${log.logIndex}:${topic}`.slice(0, 200),
             chain: "ethereum",
@@ -225,7 +261,10 @@ export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?
         }));
         const json = JSON.parse(text) as { data?: Array<Record<string, unknown>> };
         for (const item of json.data ?? []) {
-          const address = String(item.address ?? item._user ?? item.user ?? "");
+          // TronGrid event rows carry the account in item.result (hex), e.g. result._user.
+          const result = (item.result ?? {}) as Record<string, unknown>;
+          const rawAddress = String(result._user ?? result._blackListedUser ?? result._account ?? result["0"] ?? item.address ?? item._user ?? item.user ?? "");
+          const address = tronAddress(rawAddress);
           const txHash = String(item.transaction_id ?? item.txID ?? "");
           if (!address || !txHash) continue;
           events.push({
@@ -251,9 +290,16 @@ export async function pollTronFreezes(): Promise<{ events: FreezeEvent[]; error?
 export function applyFreezeEvents(events: FreezeEvent[]) {
   seedComplianceFromEnv();
   migrateComplianceClientHashes();
-  const active = events.filter((e) => !/removed|unblack/i.test(e.event));
+  // Drop anything without a well-formed address (the old "0x" rows came from here).
+  const valid = events
+    .map((e) => ({ ...e, address: normalize(e.address, e.chain) }))
+    .filter((e) => isValidAddress(e.address, e.chain));
+  const removed = valid.filter((e) => /removed|unblack/i.test(e.event));
+  const active = valid.filter((e) => !/removed|unblack/i.test(e.event));
+  // An issuer un-freeze clears the FROZEN flag (sanction/scam rows are untouched).
+  for (const e of removed) removeRiskAddress(e.address, e.chain, "FROZEN", e.token);
+  if (valid.length > 0) insertFreezeEvents(valid);
   if (active.length === 0) return;
-  insertFreezeEvents(events);
   const now = new Date().toISOString();
   upsertRiskAddresses(
     active.map((e) => ({
@@ -268,9 +314,6 @@ export function applyFreezeEvents(events: FreezeEvent[]) {
     })),
   );
 
-  const watched = getSentinelDb()
-    .prepare("SELECT client_id, label FROM sentinel_client_addresses WHERE address = ? AND chain = ?")
-    .all() as Array<{ client_id: string; label: string }>;
   const alerts: SentinelAlert[] = [];
   for (const event of active) {
     const rows = getSentinelDb()
@@ -294,5 +337,4 @@ export function applyFreezeEvents(events: FreezeEvent[]) {
     }
   }
   if (alerts.length) insertAlerts(alerts);
-  void watched;
 }

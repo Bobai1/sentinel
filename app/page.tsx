@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { StudyMark } from "@/components/perseus/mark";
+import { LinkedInLink } from "@/components/perseus/linkedin-link";
 import { pageMetadata } from "@/lib/perseus/metadata";
 import {
   additionalServices,
@@ -24,7 +25,7 @@ const jsonLd = {
   "@id": "https://perseus.ltd/#organization",
   name: "Perseus Ltd",
   url: "https://perseus.ltd/",
-  logo: "https://perseus.ltd/logo.png",
+  logo: "https://perseus.ltd/logo.png?v=2",
   description:
     "SaaS security and consulting: security audits, reviews, incident response, and monitoring.",
   email: "security@perseus.ltd",
@@ -300,7 +301,10 @@ export default function HomePage() {
                     .join("")}
                 </p>
                 <h3 className="mt-3 font-semibold">{person.name}</h3>
-                <p className="mt-1 text-sm text-muted">{person.role}</p>
+                <div className="mt-1 flex items-center gap-2">
+                  <p className="text-sm text-muted">{person.role}</p>
+                  <LinkedInLink href={person.linkedin} name={person.name} />
+                </div>
               </li>
             ))}
           </ul>

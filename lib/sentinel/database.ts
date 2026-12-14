@@ -506,7 +506,16 @@ export type ComplianceClient = {
   created_at: string;
 };
 
-export function upsertRiskAddresses(rows: RiskAddress[]) {
+const EVM_ADDRESS_RE = /^0x[0-9a-f]{40}$/;
+const TRON_ADDRESS_RE = /^T[1-9A-HJ-NP-Za-km-z]{33}$/;
+
+/** Strict address check used before anything is written to the risk/freeze tables. */
+export function isValidAddress(address: string, chain: Chain): boolean {
+  return chain === 'tron' ? TRON_ADDRESS_RE.test(address) : EVM_ADDRESS_RE.test(address);
+}
+
+export function upsertRiskAddresses(input: RiskAddress[]) {
+  const rows = input.filter((r) => isValidAddress(r.address, r.chain));
   if (rows.length === 0) return;
   const db = getSentinelDb();
   const stmt = db.prepare(`
@@ -535,7 +544,23 @@ export function getRiskAddress(address: string, chain: Chain): RiskAddress | und
     .get(key, chain) as RiskAddress | undefined;
 }
 
-export function insertFreezeEvents(rows: FreezeEvent[]) {
+/** Every reason an address is flagged (FROZEN, SANCTION, ...), so a sanctioned+frozen address reports both. */
+export function getRiskAddressMatches(address: string, chain: Chain): RiskAddress[] {
+  const key = normalize(address, chain);
+  return getSentinelDb()
+    .prepare('SELECT * FROM sentinel_risk_addresses WHERE address = ? AND chain = ? ORDER BY reason')
+    .all(key, chain) as RiskAddress[];
+}
+
+export function removeRiskAddress(address: string, chain: Chain, reason: string, token?: string) {
+  const key = normalize(address, chain);
+  const db = getSentinelDb();
+  if (token) db.prepare('DELETE FROM sentinel_risk_addresses WHERE address = ? AND chain = ? AND reason = ? AND token = ?').run(key, chain, reason, token);
+  else db.prepare('DELETE FROM sentinel_risk_addresses WHERE address = ? AND chain = ? AND reason = ?').run(key, chain, reason);
+}
+
+export function insertFreezeEvents(input: FreezeEvent[]) {
+  const rows = input.filter((r) => isValidAddress(r.address, r.chain));
   if (rows.length === 0) return;
   const db = getSentinelDb();
   const stmt = db.prepare(`

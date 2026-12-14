@@ -1130,3 +1130,45 @@
     })(0);
   }
 })();
+
+;/* constellation background for Next pages (canvas.rain inside .ap-head): load /preview/constellation.js only AFTER React has hydrated (inserting the SVG earlier causes a hydration error, React #418),
+     and again after client-side navigation. Also fixes .px .ap-head>*:not(canvas){position:relative} turning the SVG into a block that pushes the hero content down. Added 2026-12-11. */
+(function () {
+  var SRC = "/preview/constellation.js?v=1";
+  function css() {
+    if (document.getElementById("pc-next-fix")) return;
+    var s = document.createElement("style"); s.id = "pc-next-fix";
+    s.textContent = ".px .ap-head>.pc-sky{position:absolute;z-index:0}";
+    document.head.appendChild(s);
+  }
+  function need() {
+    var cs = document.querySelectorAll("canvas.rain");
+    for (var i = 0; i < cs.length; i++) { var h = cs[i].parentElement; if (h && !h.querySelector(".pc-sky")) return true; }
+    return false;
+  }
+  var busy = false, timer = 0;
+  function load() {
+    if (busy || !need()) return;
+    busy = true; css();
+    var s = document.createElement("script"); s.src = SRC;
+    var done = function () { busy = false; if (s.parentNode) s.parentNode.removeChild(s); };
+    s.onload = done; s.onerror = done;
+    document.body.appendChild(s);
+  }
+  function hydrated() {
+    var h = document.querySelector("h1");
+    if (!h) return false;
+    for (var k in h) { if (k.indexOf("__reactFiber") === 0) return true; }
+    return false;
+  }
+  function start() {
+    new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(load, 300); }).observe(document.body, { childList: true, subtree: true });
+    setTimeout(load, 300);
+  }
+  function whenReady() {
+    var n = 0;
+    (function poll() { if (hydrated() || n++ > 100) { setTimeout(start, 300); return; } setTimeout(poll, 50); })();
+  }
+  if (document.readyState === "complete") whenReady(); else window.addEventListener("load", whenReady, { once: true });
+})();
+
