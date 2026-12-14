@@ -630,7 +630,6 @@
   .px.px-hd .nav.open .dd-menu{display:grid}
 }
 
-
 /* ===== 2026-12-11 mobile menu: same compact drawer as perseus.ltd (PR #2 site-nav.css); desktop untouched ===== */
 @media (max-width:1180px){
   .px.px-hd .nav.open .links{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;gap:10px;padding:14px var(--pad) 22px;font-size:15px}
