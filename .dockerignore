@@ -1,0 +1,8 @@
+node_modules
+.next
+data
+.git
+*.tsbuildinfo
+.env
+.env.local
+deploy/*.tar.gz

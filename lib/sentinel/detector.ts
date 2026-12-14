@@ -3,11 +3,13 @@ import { getBlockNumber, getBlock, getTransferLogs } from "./rpc";
 import { detectBlock } from "./detect";
 import { traceBlock } from "./trace";
 import { traceTronBlock } from "./trace-tron";
+import { pollEthereumFreezes, pollTronFreezes, applyFreezeEvents } from "./compliance";
 
 type DetectorGlobal = typeof globalThis & {
   sentinelDetectorStarted?: boolean;
   sentinelDetectorTimer?: ReturnType<typeof setInterval>;
   sentinelTronTimer?: ReturnType<typeof setInterval>;
+  sentinelComplianceTimer?: ReturnType<typeof setInterval>;
 };
 
 const detectorGlobal = globalThis as DetectorGlobal;
@@ -129,6 +131,26 @@ export function startDetector() {
     void tronTick();
     detectorGlobal.sentinelTronTimer = setInterval(tronTick, tronPoll);
     detectorGlobal.sentinelTronTimer.unref?.();
+  }
+
+  // Stablecoin compliance: poll freeze/blacklist events on both chains.
+  if (process.env.SENTINEL_COMPLIANCE !== "0") {
+    const compliancePoll = Math.max(15000, Number(process.env.SENTINEL_COMPLIANCE_POLL_MS || 30000));
+    const complianceTick = async () => {
+      try {
+        const [eth, tron] = await Promise.all([pollEthereumFreezes(), pollTronFreezes()]);
+        applyFreezeEvents([...eth.events, ...tron.events]);
+        setState("complianceLastRunAt", new Date().toISOString());
+        setState("complianceError", eth.error || tron.error || "");
+        setState("complianceFreezes", String(Number(getState("complianceFreezes") || "0") + eth.events.length + tron.events.length));
+      } catch (error) {
+        setState("complianceError", error instanceof Error ? error.message : String(error));
+        setState("complianceLastRunAt", new Date().toISOString());
+      }
+    };
+    void complianceTick();
+    detectorGlobal.sentinelComplianceTimer = setInterval(complianceTick, compliancePoll);
+    detectorGlobal.sentinelComplianceTimer.unref?.();
   }
 
   console.log(

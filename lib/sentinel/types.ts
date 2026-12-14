@@ -23,6 +23,22 @@ export type SentinelSnapshot = {
     lastError: string;
     blocksScanned: number;
     txScanned: number;
+    complianceLastRunAt?: string;
+    complianceError?: string;
+    complianceFreezes?: number;
+  };
+  compliance?: {
+    freezeEvents: Array<{
+      id: string;
+      chain: string;
+      token: string;
+      event: string;
+      address: string;
+      tx_hash: string;
+      block_number: number;
+      detected_at: string;
+    }>;
+    riskAddresses: number;
   };
 };
 
